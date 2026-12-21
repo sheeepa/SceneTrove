@@ -150,7 +150,12 @@ mod tests {
         });
         assert!(check_edition(SMART_VERSION, &entries).is_ok());
         assert!(check_edition("1.0.0-beta.9", &entries).is_err());
-        for release in ["1.0.0-beta.14.preview", "1.0.0-beta.14"] {
+        for release in [
+            "1.0.0-beta.14.preview",
+            "1.0.0-beta.14",
+            "1.0.0-beta.15.preview",
+            "1.0.0-beta.15",
+        ] {
             assert!(check_edition(release, &entries).is_err());
             assert!(check_edition(release, &entries[..1]).is_err());
         }

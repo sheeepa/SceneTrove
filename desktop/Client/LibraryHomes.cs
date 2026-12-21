@@ -9,8 +9,13 @@ namespace Shijing.Client;
 /// opened PB library may be remembered. No fallback to creating a missing saved library.
 public sealed class LibraryHomes : ILibraryHomes
 {
-    internal const string Stamp="Shijing.Light14";
-    internal static bool Older(string folder)=>Path.Exists(Path.Combine(folder,"Shijing.Light13")) ||
+    internal const string Stamp="Shijing.Light15";
+    internal static bool Older(string folder)=>Path.Exists(Path.Combine(folder,"Shijing.Platform15Studio")) ||
+        Path.Exists(Path.Combine(folder,"Shijing.Platform15Formats")) ||
+        Path.Exists(Path.Combine(folder,"Shijing.Platform15Packs")) ||
+        Path.Exists(Path.Combine(folder,"Shijing.Platform15")) ||
+        Path.Exists(Path.Combine(folder,"Shijing.Light14")) ||
+        Path.Exists(Path.Combine(folder,"Shijing.Light13")) ||
         Path.Exists(Path.Combine(folder,"Shijing.PublicBeta1"));
     readonly string local;
     readonly string pointer;
@@ -25,7 +30,7 @@ public sealed class LibraryHomes : ILibraryHomes
         var bin=Local(application);
         var identity=SHA256.HashData(Encoding.UTF8.GetBytes(bin.ToUpperInvariant()));
         var slot=Convert.ToHexString(identity.AsSpan(0,12));
-        pointer=Path.Combine(local,"Shijing","Light14","Locations",slot+".json");
+        pointer=Path.Combine(local,"Shijing","Light15","Locations",slot+".json");
         installed=hasReceipt;
         portable=Path.Combine(bin,"LibraryData");
         DefaultParent=installed?Path.Combine(local,"Shijing","Libraries","Beta 1 - "+slot[..8]):bin;

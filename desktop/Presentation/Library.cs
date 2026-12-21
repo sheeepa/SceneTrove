@@ -16,7 +16,30 @@ public sealed partial class Workspace
     public Task CompleteDetailsAsync(IEnumerable<string> sourceIds)=>ProcessAsync(sourceIds,false);
     public Task ScanAsync(string sourceId)=>ProcessAsync([sourceId],true);
 
-    async Task ProcessAsync(IEnumerable<string> ids,bool discover)
+    public async Task<bool> DetectChangesAsync()
+    {
+        if(!Local || client is not IPacks || !Sources.Any(s=>s.State=="active") ||
+            Scanning || BackingUp || Saving || ChangingProvider || PendingOperation!=null ||
+            ObservedIndex is {Running:true})return false;
+        var generation=sessionEpoch;
+        var signal=await Packs.CheckChangesAsync(lifetime.Token);
+        if(signal.SourceId==null || signal.Ticket==null || generation!=sessionEpoch || !Local)return false;
+        var item=Sources.FirstOrDefault(s=>s.SourceId==signal.SourceId);
+        if(item?.Revision!=signal.Revision){await LoadSourcesAsync();return false;}
+        if(item is not {State:"active",Phase:"complete",CanContinue:false} || Scanning || BackingUp)return false;
+        try
+        {
+            await ProcessAsync([item.SourceId],true,signal.Ticket);
+            return generation==sessionEpoch && Local;
+        }
+        catch(CoreError e) when(e.Code is "RevisionConflict" or "Busy" or "ScopeChanged")
+        {
+            await LoadSourcesAsync();
+            return false;
+        }
+    }
+
+    async Task ProcessAsync(IEnumerable<string> ids,bool discover,string? ticket=null)
     {
         if(!Local)return;
         if(Scanning || BackingUp){Notify(TextOf("已有处理任务，请稍候。"));return;}
@@ -41,7 +64,8 @@ public sealed partial class Workspace
                 var source=item;
                 if(discover)
                 {
-                    p=await service.StartScanAsync(item,op,lifetime.Token);
+                    p=ticket==null?await service.StartScanAsync(item,op,lifetime.Token):
+                        await Packs.ScanChangesAsync(item,op,ticket,lifetime.Token);
                     if(p.SourceId!=id || p.Operation!=op)throw new InvalidDataException();
                     bool shown=false;
                     while(p.Phase=="scanning" && Valid())
@@ -73,6 +97,7 @@ public sealed partial class Workspace
                     if(!Valid())return;
                     if(batch.Completed==0)break;
                     parsed+=batch.Completed;metadata+=batch.Completed;
+                    previews+=batch.Previews;images+=batch.Images;pictures+=batch.Previews;
                     activity.Progress(new(op,id,ScanPart.Packages,metadata,source.Files));
                     if(parsed==batch.Completed && Page?.Total==0)await RefreshAsync(false);
                     await Task.Yield();
@@ -217,6 +242,7 @@ public sealed partial class Workspace
         static string Number(uint? n)=>n?.ToString("N0")??TextOf("未知");
         static string Axis(int? n)=>n.HasValue?$"{n.Value/1000m:0.###}":TextOf("未知");
         var axes=string.Join(" × ",p.XyzMm.Select(Axis));
+        if(p.Representation is {} r)return FormatDescription(p,r,axes);
         return Phrase($"包内近似尺寸  X / Y / Z  (m)\n{axes}\n三角形  {Number(p.Triangles)}\nLOD  {Number(p.Lods)}    材质槽  {Number(p.Slots)}");
     }
     public async Task LoadSourcesAsync()

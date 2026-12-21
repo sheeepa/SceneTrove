@@ -61,7 +61,9 @@ public sealed partial class Workspace
         if(client is not IDirectories reader || !Online || Page==null)return;
         var generation=++treeGeneration;
         var session=sessionEpoch;
-        var level=await reader.FoldersAsync(null,null,Local && !ProjectView,lifetime.Token);
+        var level=Filter.Pack is {} pack
+            ?await Packs.PackFoldersAsync(pack,null,null,Local && !ProjectView,lifetime.Token)
+            :await reader.FoldersAsync(null,null,Local && !ProjectView,lifetime.Token);
         if (generation==treeGeneration && session==sessionEpoch && level.ScopeEpoch==Page?.ScopeEpoch &&
             level.CatalogRev==Page.CatalogRev) Folders=Nodes(level,generation);
     }
@@ -69,7 +71,9 @@ public sealed partial class Workspace
     {
         if(branch.Generation!=treeGeneration || branch.Loaded || client is not IDirectories reader || !Online)return;
         var session=sessionEpoch;
-        var level=await reader.FoldersAsync(branch.SourceId,branch.Folder,Local && !ProjectView,lifetime.Token);
+        var level=Filter.Pack is {} pack
+            ?await Packs.PackFoldersAsync(pack,branch.SourceId,branch.Folder,Local && !ProjectView,lifetime.Token)
+            :await reader.FoldersAsync(branch.SourceId,branch.Folder,Local && !ProjectView,lifetime.Token);
         if(session!=sessionEpoch || branch.Generation!=treeGeneration || branch.Loaded || !Online)return;
         if(Page?.ScopeEpoch!=level.ScopeEpoch || Page.CatalogRev!=level.CatalogRev)
         {
@@ -83,7 +87,7 @@ public sealed partial class Workspace
     public async Task ToggleProjectAsync()
     {
         if(!Local)return;
-        await SearchAsync(new("",Filter.SourceIds,Folder:Filter.Folder),project:!ProjectView);
+        await SearchAsync(new("",Filter.SourceIds,Folder:Filter.Folder,Pack:Filter.Pack),project:!ProjectView);
         await LoadTreeAsync();
     }
     public Task<WorkList> JobsAsync() => ((IReview)client).JobsAsync(lifetime.Token);

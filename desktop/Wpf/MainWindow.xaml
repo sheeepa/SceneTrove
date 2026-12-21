@@ -94,6 +94,7 @@
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Name="RailFoot">
                         <Border Height="1" Background="{StaticResource Divider}" Margin="3,6"/>
+                        <local:StudioButton x:Name="WorkshopButton" Visibility="Collapsed" Symbol="{StaticResource ModuleGlyph}" Content="{ll:Word '制作台'}" Click="WorkshopClick"/>
                         <local:StudioButton x:Name="TaskButton" Symbol="{StaticResource TaskGlyph}" Content="{ll:Word '后台任务'}" Click="Jobs"/>
                         <local:StudioButton x:Name="Manage" Symbol="{StaticResource GearGlyph}" Content="{ll:Word '管理来源与备份'}" Click="ManageSources"/>
                         <DockPanel Margin="2,3,2,1">
@@ -309,7 +310,7 @@
                         <TextBlock Name="EmptyWorkHelp" Text="{ll:Word '想缩小范围？先解除上方的链接，再单独选择需要的子目录。'}"
                                    Foreground="{StaticResource Subtle}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,9,0,1" Visibility="Collapsed"/>
                         <StackPanel Name="Welcome" MaxWidth="390" HorizontalAlignment="Center">
-                            <TextBlock Text="{ll:Word '选择解压后的 UE 资产目录。拾景只在本机记录索引和选材，不移动原件，也不会启动编辑器。'}"
+                            <TextBlock Text="{ll:Word '选择含 UE 资产包、三维模型或图片的目录。一次链接，自动分包并生成图库。原件保留在原位。'}"
                                        TextWrapping="Wrap" TextAlignment="Center" LineHeight="24" Foreground="{StaticResource Subtle}" Margin="0,12"/>
                             <WrapPanel HorizontalAlignment="Center">
                                 <Button Name="LinkFirst" Content="{ll:Word '仅链接目录'}" Style="{StaticResource Primary}" Click="ChooseFolder"/>
@@ -338,7 +339,9 @@
                 <DockPanel Margin="8,0,7,13">
                     <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ll:Word '全部物件'}" Click="All"/>
                     <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ll:Word '刷新'}" Click="PacksClick"/>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Name="PackHeader" Text="{ll:Word '资产包'}"/>
+                    <CheckBox DockPanel.Dock="Right" Name="IncludeResources" Margin="4,0,10,0" VerticalAlignment="Center" Foreground="{StaticResource Ink}"
+                              Content="{ll:Word '包括资源包'}" Click="PacksClick"/>
+                    <TextBlock TextTrimming="CharacterEllipsis" FontSize="20" FontWeight="SemiBold" Name="PackHeader" Text="{ll:Word '资产包'}"/>
                 </DockPanel>
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                               Name="PackScroll">
@@ -389,6 +392,9 @@
                             <WrapPanel Margin="-3,2,0,0">
                                 <Button Name="FindSimilar" Content="{ll:Word '找相似或改款'}" Click="Similar" Visibility="Collapsed" Foreground="{StaticResource Accent}" FontSize="13"/>
                                 <Button Name="PlanItem" Content="{ll:Word '建方案'}" Click="PlanItemClick" FontSize="13"/>
+                                <Button Name="RelationsButton" Visibility="Collapsed" Content="{ll:Word '关联与版本'}" Click="RelationsClick" FontSize="13"/>
+                                <Button Name="SourceCreditsButton" Visibility="Collapsed" Content="{ll:Word '来源与许可'}" Click="SourceCreditsClick" FontSize="13"/>
+                                <Button Name="SourceUnit" Visibility="Collapsed" Content="{ll:Word '来源单位'}" Click="ChooseUnit" FontSize="13"/>
                                 <Button Name="EditCorrection" Content="{ll:Word '更正标注'}" Click="Correct" FontSize="13"/>
                             </WrapPanel>
                             <TextBlock Name="Annotation" Margin="1,6,0,3" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
@@ -401,6 +407,7 @@
                                     <TextBox Text="{Binding Detail.Item.ObjectKey,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                                              Foreground="{StaticResource Subtle}" FontSize="12" Margin="0,5" AutomationProperties.Name="{ll:Word '相对路径'}"/>
                                     <TextBlock Name="PreviewEvidence" Foreground="{StaticResource Subtle}" TextWrapping="Wrap" Margin="1,6" FontSize="13"/>
+                                    <Button Name="ValidateItem" Content="{ll:Word '只读扩展'}" Click="ExtensionsClick" Visibility="Collapsed" HorizontalAlignment="Left" FontSize="13"/>
                                     <TextBlock Name="PackageEvidence" Foreground="{StaticResource Subtle}" TextWrapping="Wrap" FontSize="13" Margin="1,2,0,9" LineHeight="20"/>
                                     <Button Name="PinCurrent" Visibility="Collapsed" Content="{ll:Word '固定为包封面'}" Click="PinCurrentClick"/>
                                 </StackPanel>

@@ -1,6 +1,6 @@
 # 从源码构建 / Build from source
 
-这是 1.0.0-beta.14 原生 Windows 应用的独立源码快照。包含 Rust 核心及 SQLite 迁移、C# / WPF 客户端、离线推理适配器、组件清单和安装引导程序源文件。官方 Logo 和图标不在开源范围，桌面模板使用通用网格图形。官方安装器和便携包沿用官方标志。
+这是 1.0.0-beta.15 原生 Windows 应用的独立源码快照。包含 Rust 核心及 SQLite 迁移、C# / WPF 客户端、离线推理适配器、组件清单和安装引导程序源文件。官方 Logo 和图标不在开源范围，桌面模板使用通用网格图形。官方安装器和便携包沿用官方标志。
 
 ## Windows x64
 
@@ -24,3 +24,6 @@
 Use Windows x64 with PowerShell 7, stable Rust with the MSVC target and Rust 2024 support, the MSVC C++ toolchain, Windows SDK, .NET 10 SDK and Windows Desktop Runtime. Run the two commands above from this directory. Initial dependency restore needs crates.io and NuGet. Start with an independent library.
 
 This builds the desktop app and core, with a generic source-build glyph. The official installer uses separately reserved artwork and a private .NET runtime. Weights, private release infrastructure, engine tools and user assets are excluded. See [dependencies and sources](DEPENDENCIES.md) and [brand rights](TRADEMARKS.md).
+
+
+[独立数值检查示例](examples/checks/Guide.md) · [Check package example](examples/checks/Guide.en.md)

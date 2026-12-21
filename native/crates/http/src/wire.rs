@@ -35,8 +35,15 @@ struct Filter {
 #[derive(Default, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Scope {
+    packs: Option<Vec<PackScope>>,
     #[serde(default)]
     source_ids: Vec<String>,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct PackScope {
+    pack_id: String,
+    generation: String,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -77,6 +84,7 @@ pub fn read(body: &[u8], request: &str, demo: bool) -> Result<(ScopeSpec, usize)
             && (!mode.assessed() || q.filter.without.trim().is_empty()))
         || q.sort.is_some_and(|s| s != "nameAsc")
         || q.scope.source_ids.len() > 128
+        || q.scope.packs.as_ref().is_some_and(|p| p.len() > 128)
         || q.filter
             .ids
             .as_ref()
@@ -94,6 +102,23 @@ pub fn read(body: &[u8], request: &str, demo: bool) -> Result<(ScopeSpec, usize)
     let mut spec = ScopeSpec {
         objects_only: q.filter.objects_only,
         sources: q.scope.source_ids.into_iter().map(SourceId).collect(),
+        packs: q
+            .scope
+            .packs
+            .map(|xs| {
+                xs.into_iter()
+                    .map(|p| {
+                        if !identifier(&p.pack_id) {
+                            return Err(Error::InvalidInput);
+                        }
+                        Ok((
+                            p.pack_id,
+                            p.generation.parse().map_err(|_| Error::InvalidInput)?,
+                        ))
+                    })
+                    .collect::<Result<Vec<_>>>()
+            })
+            .transpose()?,
         name: q.filter.name,
         kind: q.filter.kind,
         max_height_mm: q.filter.max_height_mm,

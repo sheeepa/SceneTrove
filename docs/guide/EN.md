@@ -1,44 +1,39 @@
-[← 拾景中文首页](../../README.md)　 /　 English
+[中文首页](../../README.md) · [Release notes](../../CHANGELOG.md) · [Feature roadmap](ROADMAP.md)
 
-# Shijing for Unreal Engine artists
+# Shijing for 3D artists
 
-Search your own local UE asset folders in English or Chinese, or start with a reference image. Compare similar props across packs and save the choices for your next session.
+Link one parent folder to browse your UE packs, models and textures. Find props by name, in English or Chinese, or with a reference image. Compare dimensions, keep alternatives and prepare copies for a project.
 
-<a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe"><img width="342" src="../images/setup-en.png" alt="Download Shijing for Windows x64, 78 MB"></a>
+<a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Shijing-Setup.exe"><img width="342" src="../images/setup-en.png" alt="Download Shijing beta.15 for Windows x64, about 79 MB"></a>
 
-[Portable ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-win-x64.zip) · [English manual](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Guide-en.html) · [Release and checksums](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.14)
+[Portable ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Shijing-win-x64.zip) · [All files](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.15) · [Checksums](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/SHA256SUMS.txt) · [Offline guide](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Guide-en.html)
 
-**Unsigned public beta 1.0.0-beta.14.** Windows may show an unknown publisher warning. Check the source and hashes, and follow your device policy. Independent clean-machine and end-to-end public download testing are still pending.
+![The English gallery inspecting a glTF armchair from Poly Haven](../images/gallery-15-en.png)
 
-![The chair selected in Shijing with dimensions and source on the right](../images/detail-en.png)
-
-The screenshots show Shijing with a demo catalog built from nine [Poly Haven models](CREDITS.md). We rendered the previews in Blender and measured the meshes offline. Shijing does not open glTF files directly or include these assets. Use the language button to switch between English and Chinese.
+The nine [Poly Haven models](CREDITS.md) were read directly by Shijing beta.15. Bring your own files. No sample library is installed.
 
 ## Your first folder
 
-1. Run Setup or fully extract the portable ZIP and open `Try/Shijing.Wpf.exe`. You do not need to download source code, Python or a separate .NET runtime.
-2. Create a library in an empty folder separate from your assets. Back up before upgrading. Use Setup to copy a closed older library instead of modifying the original.
-3. Link a folder of unpacked UE assets. Files remain in place. Try part of a known name. Press F1 for help.
-4. Enable Smart Search when ready. Review the terms and confirm. Runtime files come from GitHub and PyPI. Weights come from ModelScope or Hugging Face. Search becomes available in batches. Check Tasks for progress.
+1. Download **Setup** or extract the entire portable ZIP and open `Try/Shijing.Wpf.exe`. Both include the required .NET runtime. This is an unsigned Windows x64 beta. Verify the release and follow your device policy.
+2. Create a new library outside your asset folders and UE projects. Upgrading from beta.14? Back up and keep the previous app and library for existing plans and favorites. Relink folders in the new library. You can reuse compatible AI components.
+3. Start with name search. Link one folder of unpacked assets. Open **Asset packs** to review covers, counts and grouping. Manage a pack to split, merge, correct or pause it. Pausing retains folder scope. To link only a child, unlink its parent first.
+4. Select **All assets** to search across packs. Use **Compare** for two to four candidates. Save confirmed choices and alternatives in a scene plan. In Details, check the source, record permissions and review similar items. No automatic deletion occurs.
 
-## What needs AI?
+## Optional AI
 
-Browsing, name searches, picks and scene plans work without models. Smart Search adds about 1.87 GB and supports Chinese, English and reference pictures. Allow an extra 80 GiB of free space for indexing. Large libraries can take hours. Queries run on your CPU. Local image captions are optional and add about 1.95 GB. You can search by image without installing captions.
+Name search, previews and Workshop work without AI. Smart Search adds about 1.87 GB for EmbeddingGemma 2 text and image search. Confirm the download to obtain runtime files from GitHub and PyPI, and weights from ModelScope or Hugging Face. No manual assembly is needed. Local queries use the CPU. Keep an additional 80 GiB free for indexing. Large libraries may take hours. Completed batches are searchable while indexing continues.
 
-Try `brown leather lounge chair` or choose a PNG or JPEG up to 2,048 pixels per side and 8 MiB. A short instruction can refine the reference. Results come from your library. Check the source item for dimensions and parts. Matches and generated captions can be wrong.
+Qwen3-VL 2B descriptions add about 1.95 GB and extra indexing time. They are optional and can be inaccurate. A GPU pack is not included in this release. Try Fast first, then Deep. Use filters for hard constraints. Results can be empty or miss relevant items. For external image search use one PNG or JPEG up to 8 MiB and 2048 pixels per side.
 
-## A window seat for a riverside café
+## Formats and Workshop
 
-![Comparing the dimensions of a black armchair and a brown lounge chair](../images/compare-en.png)
+- Static glTF 2.0 / GLB, OBJ with MTL and selected FBX 7.x meshes. Keep original relative dependencies. If OBJ units are unknown, set the source unit only after checking with the author. Skins, animation, compression and complex materials have limited support.
+- Common static PNG, JPEG, TGA, scanline EXR and RGBE HDR images. Check linked textures in Project files. Model limits are 48 MiB per primary file, 96 MiB total and 500,000 triangles.
+- Open **Workshop** from the current selection, basket or a saved plan. Review policy and suggestions. For packed maps, confirm the inputs, alpha and channel order. Preview every destination and write only when you have permission. Outputs go to a new folder under WorkshopCopies. Use History to inspect, withdraw or restore intact batches. Back up the files separately.
+- UE project checks are read-only. Use a saved plan and choose a .uproject. Non-UE inputs require conversion. Material suggestions do not create UE assets. Confirm loading and dynamic references in the editor.
 
-Select two to four items to compare. You have 90 cm of space beside the window. At their original scale, the black armchair measures about 82 cm across, while the brown lounge chair needs 101 cm. Pick the black armchair and keep the other for a wider corner. Add your reasons and save a scene plan. Reopen it from Scene Plans. Select an existing project descriptor for a read-only dependency check of the saved choices. This build cannot import into UE or modify a project.
+## Help and development
 
-![The saved café plan with the armchair selected and the lounge chair kept as an alternative](../images/plan-en.png)
+[Write a read-only check package](../../examples/checks/Guide.en.md) · [Build from source](../../BUILD.md) · [Third-party software](../../DEPENDENCIES.md) · [Privacy](../native/LIGHT_PRIVACY.md)
 
-Pausing retains folder scope and verified progress. To link just a subfolder, unlink the parent first. Check affected plans before doing so. Originals stay on disk. Use the matching old program and library to roll back.
-
-## Feedback and development
-
-[Roadmap](ROADMAP.md#english) · [Changelog](../../CHANGELOG.md) · [Contributing](../../CONTRIBUTING.md#english) · [Security](../../SECURITY.md) · [Privacy](../native/LIGHT_PRIVACY.md) · [Build from source](../../BUILD.md) · [Apache-2.0](../../LICENSE) · [Brand rights](../../TRADEMARKS.md) · [Third-party terms](../../DEPENDENCIES.md)
-
-[Choose a feedback form](https://github.com/sheeepa/Shijing/issues/new/choose) with the version, steps, expected behavior and actual result. Remove personal paths, credentials, logs and private assets.
+Local install and startup were checked. Independent PC and end-to-end internet setup remain unverified. For rollback close beta.15 and start the original version with its own library. [Report a problem](https://github.com/sheeepa/Shijing/issues/new/choose) with version and reproduction steps. Remove private paths, assets and credentials. [Report security issues privately](../../SECURITY.md).

@@ -2,7 +2,7 @@ use super::{Api, wire};
 use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use shijing_domain::{AssetId, Error, Result, SourceId};
+use shijing_domain::{AssetId, Error, Result};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
@@ -13,6 +13,14 @@ struct Pin {
 }
 
 impl Api {
+    pub(super) fn pack_for(&self, id: &str) -> Result<Value> {
+        let lib = self
+            .library
+            .as_ref()
+            .and_then(|l| l.covers.as_ref())
+            .ok_or(Error::CapabilityDenied)?;
+        Ok(json!({"packId":lib.catalog.containing(&AssetId(id.to_string()))?}))
+    }
     pub(super) fn packs(&self) -> Result<Value> {
         let service = self
             .library
@@ -22,7 +30,7 @@ impl Api {
         let (scope, catalog, rows) = service.catalog.packs()?;
         Ok(
             json!({"scopeEpoch":scope.to_string(),"catalogRev":catalog.to_string(),"items":rows.into_iter().map(|p|
-            json!({"sourceId":p.source.0,"meshes":p.meshes,"blueprints":p.blueprints,
+            json!({"packId":p.id,"category":p.category,"hidden":p.hidden,"paused":p.paused,"name":p.name,"path":p.path,"generation":p.generation.to_string(),"layout":p.boundary,"review":p.review,"counts":p.counts,"total":p.total,"sourceId":p.source.0,"meshes":p.meshes,"blueprints":p.blueprints,
             "images":p.images,"revision":p.revision.to_string(),"pinned":p.pinned})).collect::<Vec<_>>()}),
         )
     }
@@ -40,7 +48,7 @@ impl Api {
             _ => return Err(Error::InvalidInput),
         };
         lib.covers.as_ref().ok_or(Error::CapabilityDenied)?.change(
-            &SourceId(id.to_owned()),
+            id,
             choice,
             cmd.expected.parse().map_err(|_| Error::InvalidInput)?,
             operation,
@@ -57,7 +65,7 @@ impl Api {
             .ok_or(Error::InvalidInput)?;
         let lib = self.library.as_ref().ok_or(Error::CapabilityDenied)?;
         let cover = lib.covers.as_ref().ok_or(Error::CapabilityDenied)?.render(
-            &SourceId(id.into()),
+            id,
             scope.parse().map_err(|_| Error::InvalidInput)?,
             version.parse().map_err(|_| Error::InvalidInput)?,
             lib.media.as_ref().ok_or(Error::CapabilityDenied)?,

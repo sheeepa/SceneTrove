@@ -59,6 +59,7 @@ public static partial class ProjectText
     static IEnumerable<string> Summary(ProjectReview data)
     {
         yield return TextOf("只读预查。未启动 UE，未写入工程。清单不能授权导入、定位或撤回。");
+        if(data.Conversion is {Length:>0} pending)yield return TextOf("需先转换为 UE 资产")+"  × "+pending.Length;
         if(data.Failure is {} failure)yield return Problem(failure.Reason);
         if(data.Modules.Length>0)yield return TextOf("目标声明了代码模块。请核对构建环境。未运行项目代码。");
         if(data.Ambiguous is {Length:>0} duplicates)
@@ -76,6 +77,7 @@ public static partial class ProjectText
     {
         if(data.Ambiguous==null)return string.Join("\n",data.Notes);
         var lines=new List<string>(Summary(data));
+        foreach(var item in data.Conversion??[])lines.Add(TextOf("待转换")+"   "+item.Format+"  ·  "+item.Name);
         if(data.Failure?.Chain is {Length:>0} chain)lines.Add(string.Join(" → ",chain));
         lines.AddRange(data.Ambiguous);
         if(!IsEnglish)lines.AddRange(data.Notes);

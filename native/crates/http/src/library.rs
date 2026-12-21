@@ -16,9 +16,24 @@ struct Choice {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
+struct Measure {
+    asset_id: String,
+    revision: String,
+    catalog_rev: String,
+    unit: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 struct Start {
     source_id: String,
     revision: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+struct ScanRequest {
+    source_id: String,
+    revision: String,
+    ticket: Option<String>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -34,6 +49,8 @@ fn progress(p: shijing_application::discovery::Progress) -> Value {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 struct Directory {
+    pack_id: Option<String>,
+    generation: Option<String>,
     source_id: Option<String>,
     folder: Option<String>,
     objects_only: bool,
@@ -48,11 +65,34 @@ impl Api {
         {
             return Err(Error::InvalidInput);
         }
-        let level = self.read.folders(
-            q.source_id.map(shijing_domain::SourceId).as_ref(),
-            q.folder.as_deref().unwrap_or_default(),
-            q.objects_only,
-        )?;
+        let src = q.source_id.map(shijing_domain::SourceId);
+        let parent = q.folder.as_deref().unwrap_or_default();
+        let level = match (q.pack_id, q.generation) {
+            (None, None) => self.read.folders(src.as_ref(), parent, q.objects_only)?,
+            (Some(id), Some(generation)) if wire::identifier(&id) => {
+                let spec = shijing_domain::catalog::ScopeSpec {
+                    packs: Some(vec![(
+                        id,
+                        generation.parse().map_err(|_| Error::InvalidInput)?,
+                    )]),
+                    sources: src.iter().cloned().collect(),
+                    objects_only: q.objects_only,
+                    ..Default::default()
+                };
+                let view = self.read.view(&spec)?;
+                let mut projection = shijing_application::folders::Projection::new(
+                    src.as_ref(),
+                    parent,
+                    q.objects_only,
+                );
+                for pos in view.positions {
+                    let row = &view.records.rows[pos as usize];
+                    projection.file(&row.source.0, &row.key, &row.kind);
+                }
+                projection.finish(view.version)
+            }
+            _ => return Err(Error::InvalidInput),
+        };
         Ok(
             json!({"scopeEpoch":level.version.scope.to_string(),"catalogRev":level.version.catalog.to_string(),
             "nodes":level.nodes.into_iter().map(|n|json!({"sourceId":n.source.0,"name":n.name,
@@ -119,17 +159,38 @@ impl Api {
                 )?;
                 Ok(json!({"changed":true}))
             }
-            ("POST", ["parse"]) if wire::identifier(operation) => {
-                let input: Start = serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
-                let n = library
+            ("POST", ["units"]) if wire::identifier(operation) => {
+                let c: Measure = serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
+                if !wire::identifier(&c.asset_id) {
+                    return Err(Error::InvalidInput);
+                }
+                library
                     .packages
                     .as_ref()
                     .ok_or(Error::CapabilityDenied)?
-                    .next(
+                    .store
+                    .set_unit(
+                        operation,
+                        &shijing_domain::representation::UnitChoice {
+                            id: shijing_domain::AssetId(c.asset_id),
+                            revision: c.revision.parse().map_err(|_| Error::InvalidInput)?,
+                            catalog: c.catalog_rev.parse().map_err(|_| Error::InvalidInput)?,
+                            unit: c.unit,
+                        },
+                    )?;
+                Ok(json!({"changed":true}))
+            }
+            ("POST", ["parse"]) if wire::identifier(operation) => {
+                let input: Start = serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
+                let (n, previews, images) = library
+                    .packages
+                    .as_ref()
+                    .ok_or(Error::CapabilityDenied)?
+                    .batch(
                         &shijing_domain::SourceId(input.source_id),
                         input.revision.parse().map_err(|_| Error::InvalidInput)?,
                     )?;
-                Ok(json!({"completed":n}))
+                Ok(json!({"completed":n,"previews":previews,"images":images}))
             }
             ("POST", ["enrich"]) if wire::identifier(operation) => {
                 let input: Start = serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
@@ -144,12 +205,15 @@ impl Api {
                 Ok(json!({"completed":result.completed,"images":result.images}))
             }
             ("POST", ["scan"]) if wire::identifier(operation) => {
-                let input: Start = serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
+                let input: ScanRequest =
+                    serde_json::from_slice(body).map_err(|_| Error::InvalidInput)?;
                 let scanner = library.scanner.as_ref().ok_or(Error::CapabilityDenied)?;
-                Ok(progress(scanner.start(
+                Ok(progress(scanner.start_at(
                     &shijing_domain::SourceId(input.source_id),
                     input.revision.parse().map_err(|_| Error::InvalidInput)?,
                     operation,
+                    input.ticket.as_deref(),
+                    self.started.elapsed().as_millis() as u64,
                 )?))
             }
             ("POST", ["step"]) if wire::identifier(operation) => {
@@ -165,7 +229,7 @@ impl Api {
                 let (rev, links) = library.store.overview()?;
                 Ok(
                     json!({"catalogRev":rev.to_string(),"items":links.into_iter().map(|(s,work)| json!({
-                    "seen":work.seen,"files":work.files,"pendingPackages":work.pending_packages,"pendingPreviews":work.pending_previews,
+                    "packCount":work.packs,"selectable":work.selectable,"seen":work.seen,"files":work.files,"pendingPackages":work.pending_packages,"pendingPreviews":work.pending_previews,
                     "sourceId":s.id.0,"name":s.origin.name,"parent":s.root.rsplit(['\\','/']).nth(1).unwrap_or_default(),"state":s.state,"layout":s.layout,
                     "revision":s.revision.to_string(),"phase":s.phase
                 })).collect::<Vec<_>>() }),

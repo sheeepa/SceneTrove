@@ -98,6 +98,10 @@ fn controls(d: Arc<Database>, fixture: bool, done: oneshot::Sender<()>) {
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> io::Result<()> {
     let args = std::env::args_os().skip(1).collect::<Vec<_>>();
+    if args.len() == 1 && args[0] == "--validation-worker" {
+        return shijing_providers::extensions::serve(io::stdin().lock(), io::stdout().lock())
+            .map_err(|_| io::ErrorKind::InvalidData.into());
+    }
     if args.len() == 1 && args[0] == "--maintain-image" {
         return distribution::manage().map_err(|e| io::Error::other(format!("{e:?}")));
     }
@@ -272,17 +276,58 @@ async fn main() -> io::Result<()> {
                 reader,
                 d.clone(),
             ));
-            library.packages = Some(shijing_application::packages::Packages::new(
-                d.clone(),
-                Arc::new(shijing_platform::library::WindowsSources),
-                Arc::new(shijing_providers::tables::Tables),
-            ));
+            library.packages = Some(
+                shijing_application::packages::Packages::new(
+                    d.clone(),
+                    Arc::new(shijing_platform::library::WindowsSources),
+                    Arc::new(shijing_providers::tables::Tables),
+                )
+                .with_reader(shijing_application::formats::Host {
+                    reader: Arc::new(shijing_providers::exchange::Local),
+                    decoder: Arc::new(shijing_platform::imaging::Imaging),
+                }),
+            );
+            library.management = Some(d.clone());
             library.covers = Some(shijing_application::packs::Covers::new(
                 d.clone(),
                 Arc::new(shijing_platform::library::WindowsSources),
                 Arc::new(shijing_providers::cover::Panels),
                 Arc::new(shijing_platform::imaging::Imaging),
             ));
+            library.extensions = Some(shijing_application::extensions::Host::new(
+                d.clone(),
+                Arc::new(shijing_providers::extensions::Codec(
+                    shijing_platform::digest,
+                )),
+                Arc::new(shijing_platform::extensions::Local),
+                Arc::new(shijing_platform::library::WindowsSources),
+            ));
+            if let Some(base) = home.parent() {
+                library.workshop = Some(shijing_application::workshop::Bench::new(
+                    d.clone(),
+                    Arc::new(shijing_platform::workshop::Sandbox(base.to_owned())),
+                    Arc::new(shijing_providers::processing::Composer(
+                        shijing_platform::digest,
+                    )),
+                    Arc::new(shijing_platform::imaging::Imaging),
+                    bulk.clone(),
+                    shijing_platform::inbox::now,
+                ));
+            }
+            library.studio = Some(shijing_application::production::Studio {
+                store: d.clone(),
+                disk: Arc::new(shijing_platform::library::WindowsSources),
+                normalize: shijing_platform::normalize,
+            });
+            library.curation = Some(shijing_application::relations::Curation::new(
+                d.clone(),
+                Arc::new(shijing_platform::library::WindowsSources),
+                shijing_platform::digest,
+            ));
+            library.ledger = Some(shijing_application::provenance::Ledger {
+                store: d.clone(),
+                fingerprint: shijing_platform::digest,
+            });
             library.health = Some(d.clone());
             library.media = Some(shijing_application::media::Media::new(
                 d.clone(),

@@ -10,7 +10,7 @@ public static class SearchConditions
 
     public static Search WithoutCondition(this Search filter,ConditionKind kind,string? key=null)=>kind switch
     {
-        ConditionKind.Source=>filter with {SourceIds=[],Folder=null,Ids=null,Collection=null},
+        ConditionKind.Source=>filter with {Pack=null,SourceIds=[],Folder=null,Ids=null,Collection=null},
         ConditionKind.Kind=>filter with {Kind=null},
         ConditionKind.Height=>filter with {MaxHeightMm=null,HeightExclusive=false},
         ConditionKind.Composition=>filter with {ExcludeParts=false},

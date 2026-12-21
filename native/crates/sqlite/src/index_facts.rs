@@ -19,19 +19,20 @@ impl Corpus for Database {
             }
             let mut query = tx
                 .prepare_cached(
-                    "SELECT a.*,d.reason,d.png_digest,p.status,p.exported,t.value
+                    "SELECT a.*,d.reason,d.png_digest,p.status,p.exported,t.value,e.x_mm,e.y_mm,e.z_mm
                 FROM readable a
                 LEFT JOIN derivations d ON a.id=d.asset_id AND a.revision=d.revision
                     AND a.evidence=d.evidence AND d.generator=?2
                 LEFT JOIN packages p ON a.id=p.asset_id AND a.revision=p.revision
                     AND a.evidence=p.evidence AND p.parser=?3
+                LEFT JOIN exchange e ON e.asset_id=a.id AND e.revision=a.revision
                 LEFT JOIN package_tags t ON t.asset_id=p.asset_id AND t.name='ApproxSize'
                 WHERE a.id=?1",
                 )
                 .map_err(db)?;
             let mut facts = Vec::with_capacity(rows.len());
             for requested in rows {
-                let (actual, reason, bytes, status, exported, size) = query
+                let (actual, reason, bytes, status, exported, size, measured) = query
                     .query_row(params![requested.id.0, GENERATOR, PARSER], |row| {
                         Ok((
                             asset(row)?,
@@ -40,6 +41,7 @@ impl Corpus for Database {
                             row.get::<_, Option<String>>("status")?,
                             row.get::<_, Option<String>>("exported")?,
                             row.get::<_, Option<String>>("value")?,
+                            [row.get("x_mm")?,row.get("y_mm")?,row.get("z_mm")?],
                         ))
                     })
                     .optional()
@@ -63,7 +65,7 @@ impl Corpus for Database {
                         .geometry()
                         .axes
                     } else {
-                        [None; 3]
+                        measured
                     };
                 facts.push(IndexFacts {
                     id: actual.id,

@@ -35,6 +35,7 @@ public sealed partial class Tile
         get
         {
             var kind=Asset.Form=="part"?TextOf("部件"):Asset.Kind=="staticMesh"?TextOf("网格"):Type;
+            if(Asset.Kind is "mapImage" or "image")return kind+"  ·  "+TypeName(Asset.Kind);
             if(!Selectable)return kind;
             return kind+"  ·  "+(Asset.HeightMm==null?TextOf("待测"):Size);
         }

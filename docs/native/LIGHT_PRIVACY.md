@@ -15,6 +15,9 @@
 
 ## 文件存放与控制
 
+- 许可依据、作者、核实人、版本关联、检查规则、制作规范与回执保存在本机。请勿在来源网址或备注中填写凭据。只读检查只接收所需测量值。制作台副本可能包含原始素材和元数据，材质建议清单包含所选文件名。请自行核对后再分享。
+- 资料库中的 WorkshopCopies 存放制作副本和保留批次。UsageReports、MaterialReports 保存主动导出的用途清单和材质建议。数据库备份不代替原件与制作副本备份。
+
 - 「管理来源与备份」显示当前 LibraryData 位置。安装版空库默认在当前账户的本地应用数据下，便携版默认在 Try 下。首次自选位置、安装时复制资料或恢复备份会改变实际存放处。
 - 即使使用便携版，显示语言与资料位置记录也可能保存在当前 Windows 账户的本地应用数据中。安装器使用临时解包目录和本机安装凭据。模型组件、索引、备份和导出的 PreflightReports 清单占用独立空间。
 - 断开来源或停用组件会改变可用范围，不等于擦除历史记录或备份。卸载保留用户资料、额外文件和已移出的程序。要长期停用，请先关闭所有窗口并核对自己的备份。请勿删除不确定归属的目录。
@@ -34,6 +37,9 @@
 - The desktop app, core and some inference processes communicate locally and can use temporary ports on 127.0.0.1. No public port is required. This version has no cloud inference, automatic in-app updates or automatic diagnostic uploads. Windows, security software and user-selected sync folders have their own behavior.
 
 ## Storage and control
+
+- Credits, permission evidence, reviewer names, links, rules, policies and receipts stay local. Do not enter credentials. Read-only checks receive requested measurements. Workshop copies may contain original media and metadata. Material reports contain selected names. Review before sharing.
+- WorkshopCopies stores outputs and retained batches. UsageReports and MaterialReports hold user-requested exports. Back up originals and output files separately from the database.
 
 - “Sources & backups” shows the current LibraryData location. A new installed library defaults to local app data for this Windows account. Portable copies default to Try. Custom storage, copying a previous library and restoring a backup can change the actual location.
 - Even in portable mode, language and library location preferences can be saved in local app data. Setup uses temporary extraction and a local installation receipt. Optional components, indexes, backups and exported PreflightReports occupy additional disk space.

@@ -6,6 +6,12 @@ use std::{
 use windows::Win32::{Foundation::HANDLE, Security::Cryptography::*, Storage::FileSystem::*};
 
 pub(super) fn identity(f: &File) -> Result<Vec<u8>> {
+    file_id(f, false)
+}
+pub(super) fn alias_key(f: &File) -> Result<Vec<u8>> {
+    file_id(f, true)
+}
+fn file_id(f: &File, alias_only: bool) -> Result<Vec<u8>> {
     let h = HANDLE(f.as_raw_handle());
     let mut id = FILE_ID_INFO::default();
     let mut basic = BY_HANDLE_FILE_INFORMATION::default();
@@ -23,7 +29,11 @@ pub(super) fn identity(f: &File) -> Result<Vec<u8>> {
     if id.VolumeSerialNumber == 0
         || id.FileId.Identifier == [0; 16]
         || basic.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT.0 != 0
-        || (basic.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY.0 == 0 && basic.nNumberOfLinks != 1)
+        || if alias_only {
+            basic.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY.0 != 0 || basic.nNumberOfLinks < 2
+        } else {
+            basic.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY.0 == 0 && basic.nNumberOfLinks != 1
+        }
     {
         return Err(Error::Blocked);
     }
@@ -146,4 +156,21 @@ pub(super) fn hash_file(f: &mut File, size: u64) -> Result<[u8; 32]> {
         .ok()
         .map_err(|_| Error::Storage)?;
     Ok(hash)
+}
+
+pub(super) fn fold_filename(value: &str) -> Result<String> {
+    use windows::Win32::Globalization::{NormalizationKC, NormalizeString};
+    let src = value.encode_utf16().collect::<Vec<_>>();
+    if src.is_empty() || src.len() > 4096 || value.chars().any(char::is_control) {
+        return Err(Error::InvalidInput);
+    }
+    let mut output = vec![0u16; src.len() * 20 + 8];
+    // Both bounded slices remain live. The call takes an explicit source length.
+    let n = unsafe { NormalizeString(NormalizationKC, &src, Some(&mut output)) };
+    if n <= 0 {
+        return Err(Error::InvalidInput);
+    }
+    Ok(String::from_utf16(&output[..n as usize])
+        .map_err(|_| Error::InvalidInput)?
+        .to_uppercase())
 }

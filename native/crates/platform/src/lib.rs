@@ -1,9 +1,13 @@
 #![deny(unsafe_code)]
 pub mod compute;
+pub mod extensions;
 #[allow(unsafe_code)]
 mod win;
 #[allow(unsafe_code)]
 mod win_process;
+#[allow(unsafe_code)]
+mod win_watch;
+pub mod workshop;
 use shijing_application::scan::{FileFact, Inspection, SourceReader};
 use shijing_domain::{Error, Result};
 use std::{
@@ -275,4 +279,8 @@ mod shipment;
 /// A fresh opaque grant for an authenticated session. It is never a file name.
 pub fn reference_id() -> shijing_domain::Result<[u8; 32]> {
     win_receipt::random()
+}
+
+pub fn normalize(value: &str) -> Result<String> {
+    win::fold_filename(value)
 }

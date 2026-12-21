@@ -27,7 +27,7 @@ public partial class App : Application
                 var maintenance=new CoreHost.Maintenance(root,hash,Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
                 var programs=Environment.GetFolderPath(Environment.SpecialFolder.Programs);
                 var controller=new Installation(maintenance,
-                    !verify && maintenance.Version.StartsWith("1.0.0-beta.14",StringComparison.Ordinal)?
+                    !verify && maintenance.Version.StartsWith("1.0.0-beta.15",StringComparison.Ordinal)?
                         new StartMenu(programs,"Shijing.Wpf.exe"):null);
                 var pane=new MaintenanceWindow(controller,Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
                 if(verify)
@@ -168,7 +168,11 @@ public partial class App : Application
                 {
                     foreach(var other in others.ToArray()) await Synchronize(other);
                     if(model.ChangingProvider)continue;
-                    if (model.Online){await model.PollAsync();await model.AdvanceAutomaticAsync();}
+                    if (model.Online)
+                    {
+                        await model.PollAsync();await model.AdvanceAutomaticAsync();
+                        await window.CheckFolderChangesAsync();
+                    }
                     else await model.ConnectAsync();
                 }
                 catch (Exception) when (!closed.IsCancellationRequested) { model.Invalidate(); }

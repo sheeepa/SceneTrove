@@ -14,7 +14,7 @@ body:
     id: environment
     attributes:
       label: "拾景与系统版本 / App and Windows versions"
-      placeholder: "例如 beta.14 便携版、Windows 11。不确定可以说明。"
+      placeholder: "例如 beta.15 便携版、Windows 11。不确定可以说明。"
     validations:
       required: true
   - type: textarea

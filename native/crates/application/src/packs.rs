@@ -8,6 +8,17 @@ use shijing_domain::{AssetId, Error, Result, SourceId, catalog::Asset, media::Or
 use std::sync::{Arc, Mutex};
 
 pub struct Pack {
+    pub id: String,
+    pub path: String,
+    pub name: String,
+    pub boundary: String,
+    pub review: bool,
+    pub generation: u64,
+    pub counts: std::collections::BTreeMap<String, usize>,
+    pub total: usize,
+    pub category: String,
+    pub hidden: bool,
+    pub paused: bool,
     pub source: SourceId,
     pub meshes: usize,
     pub blueprints: usize,
@@ -16,6 +27,8 @@ pub struct Pack {
     pub pinned: bool,
 }
 pub struct Options {
+    pub source: SourceId,
+    pub stale: bool,
     pub pinned: Option<(AssetId, Vec<u8>)>,
     pub maps: Vec<Asset>,
     pub models: Vec<Asset>,
@@ -30,8 +43,9 @@ pub trait Composer: Send + Sync {
 }
 pub trait CoverStore: CatalogRead + LinkStore {
     fn packs(&self) -> Result<(u64, u64, Vec<Pack>)>;
-    fn choices(&self, id: &SourceId) -> Result<Options>;
-    fn pin(&self, id: &SourceId, a: Option<&Asset>, expected: u64, op: &str) -> Result<()>;
+    fn containing(&self, asset: &AssetId) -> Result<String>;
+    fn choices(&self, id: &str) -> Result<Options>;
+    fn pin(&self, id: &str, a: Option<&Asset>, expected: u64, op: &str) -> Result<()>;
 }
 pub struct CoverImage {
     pub origin: Option<Origin>,
@@ -62,7 +76,7 @@ impl Covers {
     }
     pub fn change(
         &self,
-        id: &SourceId,
+        id: &str,
         choice: Option<(AssetId, u64)>,
         expected: u64,
         op: &str,
@@ -70,7 +84,7 @@ impl Covers {
     ) -> Result<()> {
         let asset = if let Some((target, rev)) = choice {
             let a = self.catalog.detail(&target)?;
-            if a.source != *id || a.rev.0 != rev {
+            if a.rev.0 != rev || self.catalog.containing(&target)? != id && a.source.0 != id {
                 return Err(Error::RevisionConflict);
             }
             media.thumbnail(&a.id, rev)?;
@@ -80,13 +94,7 @@ impl Covers {
         };
         self.catalog.pin(id, asset.as_ref(), expected, op)
     }
-    pub fn render(
-        &self,
-        id: &SourceId,
-        scope: u64,
-        version: u64,
-        media: &Media,
-    ) -> Result<CoverImage> {
+    pub fn render(&self, id: &str, scope: u64, version: u64, media: &Media) -> Result<CoverImage> {
         let _gate = self.gate.lock().map_err(|_| Error::Busy)?;
         let valid = || -> Result<()> {
             let current = self.catalog.state()?.version;
@@ -96,14 +104,14 @@ impl Covers {
             Ok(())
         };
         valid()?;
+        let opts = self.catalog.choices(id)?;
         let link = self
             .catalog
             .list()?
             .1
             .into_iter()
-            .find(|s| s.id == *id && s.state == "active")
+            .find(|s| s.id == opts.source && s.state == "active")
             .ok_or(Error::NotVisible)?;
-        let opts = self.catalog.choices(id)?;
         let result = self.choose(&link, opts, media);
         valid()?;
         Ok(result)
@@ -113,7 +121,7 @@ impl Covers {
             let data = media.thumbnail(&a.id, a.rev.0).ok()?;
             self.decoder.pixels(&data, false)
         };
-        let mut stale = false;
+        let mut stale = opts.stale;
         if let Some((id, expected)) = opts.pinned {
             if let Ok(asset) = self.catalog.detail(&id)
                 && asset.source == link.id

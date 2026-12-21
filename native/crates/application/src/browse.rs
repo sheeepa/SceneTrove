@@ -24,6 +24,7 @@ pub struct Page {
     pub index: Option<u64>,
     pub trace: Option<Arc<crate::screen::Trace>>,
     reference: Option<shijing_domain::binding::Digest>,
+    pack_scoped: bool,
 }
 pub enum Position {
     Cursor(String),
@@ -39,6 +40,7 @@ struct List {
     index: Option<u64>,
     trace: Option<Arc<crate::screen::Trace>>,
     reference: Option<shijing_domain::binding::Digest>,
+    pack_scoped: bool,
 }
 impl List {
     fn page(&self, start: usize) -> Page {
@@ -61,6 +63,7 @@ impl List {
             index: self.index,
             trace: self.trace.clone(),
             reference: self.reference,
+            pack_scoped: self.pack_scoped,
             next: (end < total).then(|| format!("{}-{end}", self.id)),
         }
     }
@@ -111,7 +114,14 @@ impl Browse {
             return Err(Error::InvalidInput);
         }
         let data = self.catalog.view(spec)?;
-        self.freeze(data, limit, now, Coverage::NameOnly, None, (None, None))
+        self.freeze(
+            data,
+            limit,
+            now,
+            Coverage::NameOnly,
+            None,
+            (None, None, spec.packs.is_some()),
+        )
     }
 
     pub fn semantic(
@@ -149,7 +159,7 @@ impl Browse {
             clock() / 1000,
             coverage,
             index,
-            (trace, spec.reference),
+            (trace, spec.reference, spec.packs.is_some()),
         )
     }
     pub fn ranked(
@@ -184,7 +194,7 @@ impl Browse {
             clock() / 1000,
             coverage,
             matches!(coverage, Coverage::Partial | Coverage::Fixture).then_some(1),
-            (None, None),
+            (None, None, spec.packs.is_some()),
         )
     }
     fn freeze(
@@ -194,9 +204,10 @@ impl Browse {
         now: u64,
         coverage: Coverage,
         index: Option<u64>,
-        (trace, reference): (
+        (trace, reference, pack_scoped): (
             Option<crate::screen::Trace>,
             Option<shijing_domain::binding::Digest>,
+            bool,
         ),
     ) -> Result<Page> {
         if data.records.bytes + data.positions.capacity() * size_of::<u32>() > MAX_BYTES {
@@ -215,6 +226,7 @@ impl Browse {
             index,
             trace: trace.map(Arc::new),
             reference,
+            pack_scoped,
             touched: now,
         };
         let page = list.page(0);
@@ -223,7 +235,13 @@ impl Browse {
         self.check(page, now)
     }
     fn check(&self, page: Page, now: u64) -> Result<Page> {
-        self.validate(&page.version, page.index, page.reference, now)?;
+        self.validate(
+            &page.version,
+            page.index,
+            page.reference,
+            page.pack_scoped,
+            now,
+        )?;
         Ok(page)
     }
     fn validate(
@@ -231,6 +249,7 @@ impl Browse {
         version: &Version,
         index: Option<u64>,
         reference: Option<shijing_domain::binding::Digest>,
+        pack_scoped: bool,
         now: u64,
     ) -> Result<()> {
         if let Some(t) = reference {
@@ -243,6 +262,9 @@ impl Browse {
         let current = self.catalog.current_version()?;
         if current.scope != version.scope {
             return Err(Error::ScopeChanged);
+        }
+        if pack_scoped && version.catalog != current.catalog {
+            return Err(Error::ListExpired);
         }
         if index.is_some()
             && (version.catalog != current.catalog
@@ -265,13 +287,14 @@ impl Browse {
         let version = list.data.version.clone();
         let index = list.index;
         let reference = list.reference;
+        let pack_scoped = list.pack_scoped;
         let position = list
             .data
             .positions
             .iter()
             .position(|&n| list.data.records.rows[n as usize].id.0 == asset_id);
         drop(pool);
-        self.validate(&version, index, reference, now)?;
+        self.validate(&version, index, reference, pack_scoped, now)?;
         Ok(position)
     }
     pub fn page(&self, id: &str, position: Position, now: u64) -> Result<Page> {

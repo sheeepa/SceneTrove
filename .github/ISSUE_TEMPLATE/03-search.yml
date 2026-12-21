@@ -52,6 +52,6 @@ body:
     id: context
     attributes:
       label: "版本、范围和筛选 / Version, scope and filters"
-      placeholder: "例如 beta.14，全部物件，仅静态网格。无需提供路径或包名。"
+      placeholder: "例如 beta.15，全部物件，仅静态网格。无需提供路径或包名。"
     validations:
       required: false

@@ -1,5 +1,7 @@
 //! Bounded, restartable discovery. A new pass rechecks each file stamp and keeps unchanged evidence.
 use crate::library::{Link, LinkStore};
+use crate::monitoring::{Listener, Ready, Tracker};
+use crate::pack_edits::Limits;
 use shijing_domain::{AssetId, Error, Result, SourceId};
 use std::{
     collections::HashMap,
@@ -14,7 +16,13 @@ pub struct Entry {
     pub size: u64,
     pub problem: Option<&'static str>,
 }
+pub struct Marker {
+    pub path: String,
+    pub kind: &'static str,
+    pub identity: Vec<u8>,
+}
 pub struct Batch {
+    pub markers: Vec<Marker>,
     pub artwork: Vec<String>,
     pub folders: Vec<String>,
     pub entries: Vec<Entry>,
@@ -24,7 +32,13 @@ pub trait Walker: Send {
     fn next(&mut self) -> Result<Batch>;
 }
 pub trait Discovery: Send + Sync {
-    fn walk(&self, source: &Link) -> Result<Box<dyn Walker>>;
+    fn subscribe(&self, _: &Link) -> Result<Box<dyn Listener>> {
+        Err(Error::CapabilityDenied)
+    }
+    fn sample(&self, _: &Link, _: &std::collections::BTreeSet<String>) -> Result<Vec<u8>> {
+        Err(Error::CapabilityDenied)
+    }
+    fn walk(&self, source: &Link, limits: Limits) -> Result<Box<dyn Walker>>;
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Progress {
@@ -38,8 +52,14 @@ pub struct Progress {
     pub phase: String,
 }
 pub trait ScanStore: Send + Sync {
+    fn limits(&self, _: &SourceId) -> Result<Limits> {
+        Ok(Limits::default())
+    }
     fn progress(&self, op: &str) -> Result<Option<Progress>>;
     fn begin(&self, op: &str, source: &Link) -> Result<Progress>;
+    fn begin_limited(&self, op: &str, source: &Link, _: &Limits) -> Result<Progress> {
+        self.begin(op, source)
+    }
     fn advance(&self, old: &Progress, batch: Batch) -> Result<Progress>;
     fn pause(&self, old: &Progress, failed: bool) -> Result<Progress>;
 }
@@ -52,6 +72,7 @@ pub struct Scanner {
     disk: Arc<dyn Discovery>,
     store: Arc<dyn ScanStore>,
     active: Mutex<HashMap<String, Active>>,
+    tracker: Mutex<Tracker>,
 }
 impl Scanner {
     pub fn new(
@@ -64,9 +85,45 @@ impl Scanner {
             disk,
             store,
             active: Mutex::new(HashMap::new()),
+            tracker: Mutex::new(Tracker::default()),
         }
     }
+    pub fn forget(&self, id: &SourceId) -> Result<()> {
+        self.tracker.lock().map_err(|_| Error::Storage)?.forget(id);
+        Ok(())
+    }
+    pub fn poll(&self, now: u64, ticket: &str) -> Result<Option<Ready>> {
+        let mut items = vec![];
+        for link in self
+            .sources
+            .list()?
+            .1
+            .into_iter()
+            .filter(|l| l.state == "active")
+        {
+            let limits = self.store.limits(&link.id)?;
+            if limits.watch {
+                items.push((link, limits));
+            }
+        }
+        Ok(self.tracker.lock().map_err(|_| Error::Storage)?.poll(
+            &items,
+            self.disk.as_ref(),
+            now,
+            ticket,
+        ))
+    }
     pub fn start(&self, id: &SourceId, revision: u64, op: &str) -> Result<Progress> {
+        self.start_at(id, revision, op, None, 0)
+    }
+    pub fn start_at(
+        &self,
+        id: &SourceId,
+        revision: u64,
+        op: &str,
+        ticket: Option<&str>,
+        now: u64,
+    ) -> Result<Progress> {
         let mut active = self.active.try_lock().map_err(|_| Error::Busy)?;
         if let Some(run) = self.store.progress(op)? {
             if &run.source != id || revision.checked_add(1) != Some(run.revision) {
@@ -87,8 +144,23 @@ impl Scanner {
         if source.revision != revision || source.state != "active" {
             return Err(Error::RevisionConflict);
         }
-        let walk = self.disk.walk(&source)?;
-        let state = self.store.begin(op, &source)?;
+        let mut limits = self.store.limits(id)?;
+        self.tracker.lock().map_err(|_| Error::Storage)?.begin(
+            &source,
+            &mut limits,
+            self.disk.as_ref(),
+            ticket,
+            now,
+        )?;
+        let walk = self.disk.walk(&source, limits.clone()).inspect_err(|_| {
+            let _ = self.forget(id);
+        })?;
+        let state = self
+            .store
+            .begin_limited(op, &source, &limits)
+            .inspect_err(|_| {
+                let _ = self.forget(id);
+            })?;
         active.insert(
             op.to_owned(),
             Active {
@@ -143,6 +215,7 @@ mod tests {
     impl Walker for Empty {
         fn next(&mut self) -> Result<Batch> {
             Ok(Batch {
+                markers: vec![],
                 artwork: vec![],
                 folders: vec![],
                 entries: vec![],
@@ -152,7 +225,7 @@ mod tests {
     }
     struct Stub;
     impl Discovery for Stub {
-        fn walk(&self, _: &Link) -> Result<Box<dyn Walker>> {
+        fn walk(&self, _: &Link, _: Limits) -> Result<Box<dyn Walker>> {
             Ok(Box::new(Empty))
         }
     }

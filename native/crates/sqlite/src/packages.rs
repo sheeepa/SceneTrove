@@ -9,9 +9,11 @@ impl PackageStore for Database {
     fn unparsed(&self, id: &SourceId) -> Result<Vec<Asset>> {
         self.read(|tx|{
             tx.prepare("SELECT a.* FROM readable a LEFT JOIN packages p ON p.asset_id=a.id AND p.revision=a.revision
-              AND p.evidence=a.evidence AND p.parser=? WHERE a.source_id=? AND p.asset_id IS NULL
+              AND p.evidence=a.evidence AND p.parser=?1
+              LEFT JOIN exchange x ON x.asset_id=a.id AND x.revision=a.revision AND x.parser=?3
+              WHERE a.source_id=?2 AND p.asset_id IS NULL AND x.asset_id IS NULL AND NOT EXISTS(SELECT 1 FROM pack_limits x WHERE x.source_id=a.source_id AND substr(a.object_key,1,length(x.path))=x.path)
               ORDER BY a.object_key LIMIT 32").map_err(db)?
-                .query_map(params![PARSER,id.0],asset).map_err(db)?.collect::<rusqlite::Result<_>>().map_err(db)
+                .query_map(params![PARSER,id.0,shijing_application::formats::REVISION],asset).map_err(db)?.collect::<rusqlite::Result<_>>().map_err(db)
         })
     }
     fn write_metadata(&self, s: &Link, rows: &[(Asset, Metadata)]) -> Result<()> {
@@ -72,12 +74,19 @@ impl PackageStore for Database {
 }
 
 impl shijing_application::inspection::Catalog for Database {
-    fn candidates(&self, source: &SourceId) -> Result<Vec<(String, AssetId)>> {
+    fn mount_root(&self, asset: &Asset) -> Result<Option<String>> {
+        self.read(|tx|tx.query_row("SELECT m.physical FROM album_members m JOIN readable a ON a.id=m.asset_id
+            JOIN links l ON l.source_id=a.source_id
+            WHERE m.verified=1 AND a.id=? AND a.source_id=? AND a.revision=? AND l.phase='complete'",
+            params![asset.id.0,asset.source.0,asset.rev.0],|r|r.get(0)).optional().map_err(db))
+    }
+    fn candidates(&self, source: &SourceId, physical: &str) -> Result<Vec<(String, AssetId)>> {
         self.read(|tx|{
             let mut stmt=tx.prepare("SELECT p.candidate,a.id FROM readable a JOIN packages p ON p.asset_id=a.id
                AND p.revision=a.revision AND p.evidence=a.evidence AND p.parser=?
-               WHERE a.source_id=? AND length(p.candidate)>0 ORDER BY p.candidate,a.id LIMIT 100001").map_err(db)?;
-            let rows=stmt.query_map(params![PARSER,source.0],|r|Ok((r.get(0)?,AssetId(r.get(1)?))))
+               JOIN album_members m ON m.asset_id=a.id AND m.verified=1
+               WHERE a.source_id=? AND m.physical=? AND length(p.candidate)>0 ORDER BY p.candidate,a.id LIMIT 100001").map_err(db)?;
+            let rows=stmt.query_map(params![PARSER,source.0,physical],|r|Ok((r.get(0)?,AssetId(r.get(1)?))))
                  .map_err(db)?.collect::<rusqlite::Result<Vec<_>>>().map_err(db)?;
             if rows.len()>100_000{return Err(Error::Blocked)}
             Ok(rows)

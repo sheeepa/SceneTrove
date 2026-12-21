@@ -15,7 +15,7 @@ public sealed record Change(string Seq, string Topic, string Revision);
 public sealed record EventBatch(string InstanceId, string ThroughSeq, bool ResetRequired, Change[] Events);
 public sealed record Search(string Name, string[] SourceIds, string? Kind = null, int? MaxHeightMm = null,
     bool ExcludeParts = false,bool Description = false,string? Folder = null,string[]? Ids = null, string? Collection = null,bool ObjectsOnly=false,bool HeightExclusive=false,
-    string Mode="raw",string Without="",string[]? ExcludeIds=null,string? Reference=null);
+    string Mode="raw",string Without="",string[]? ExcludeIds=null,string? Reference=null,PackScope? Pack=null);
 public sealed record DirectoryNode(string SourceId,string Name,string? Folder,int Count,bool Children);
 public sealed record DirectoryPage(string ScopeEpoch,string CatalogRev,DirectoryNode[] Nodes);
 public sealed record ItemPosition(string ListId,int? Position);

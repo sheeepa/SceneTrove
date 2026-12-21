@@ -60,7 +60,7 @@ public sealed partial class CoreClient : IBrowse, IDirectories, IPositions, IDis
         }
         if (operation != null) message.Headers.Add("Operation-Id", operation);
         using var limit=CancellationTokenSource.CreateLinkedTokenSource(ct);
-        limit.CancelAfter(path=="search/references"?TimeSpan.FromSeconds(95):path is "sources/backup" or "projects/inspect" or "projects/plan" or "projects/rehearse" or "projects/verify" or "projects/arm" or "projects/execute" or "projects/status" or "projects/history" or "projects/load" or "projects/activity" or "projects/locate"?TimeSpan.FromMinutes(5):TimeSpan.FromSeconds(8));
+        limit.CancelAfter(path.StartsWith("production/",StringComparison.Ordinal)?TimeSpan.FromMinutes(2):path=="search/references"?TimeSpan.FromSeconds(95):path is "sources/backup" or "projects/inspect" or "projects/plan" or "projects/rehearse" or "projects/verify" or "projects/arm" or "projects/execute" or "projects/status" or "projects/history" or "projects/load" or "projects/activity" or "projects/locate"?TimeSpan.FromMinutes(5):TimeSpan.FromSeconds(8));
         using var registration=path is "lists" or "search/references"?limit.Token.Register(()=>{_=CancelSearchAsync(request);}):default;
         using var response = await http.SendAsync(message, limit.Token).ConfigureAwait(false);
         using var doc = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false));
@@ -106,7 +106,7 @@ public sealed partial class CoreClient : IBrowse, IDirectories, IPositions, IDis
     public Task<Page> OpenAsync(Search search, CancellationToken ct) =>
         Send<Page>("lists", ct, requestId => new
         {
-            requestId, scope = new { search.SourceIds },
+            requestId, scope = new { search.SourceIds, packs=search.Pack is {} p?new[]{new {p.PackId,p.Generation}}:null },
             filter = new { search.Name, search.Kind, search.MaxHeightMm, search.ExcludeParts, search.Description, search.Folder, search.Ids, search.ObjectsOnly, search.HeightExclusive,
                 mode=search.Description?search.Mode:"raw", without=search.Description?search.Without:"",
                 excludeIds=search.ExcludeIds??Array.Empty<string>(), search.Reference },

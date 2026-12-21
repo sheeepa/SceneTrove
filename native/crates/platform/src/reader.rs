@@ -16,6 +16,9 @@ struct Pinned {
     remaining: usize,
 }
 impl Package for Pinned {
+    fn check_streams(&self) -> Result<()> {
+        win::plain_stream(&self.file, false)
+    }
     fn size(&self) -> u64 {
         self.size
     }
@@ -46,12 +49,18 @@ impl Access for WindowsSources {
         {
             return Err(Error::Blocked);
         }
+        self.relative(root, &asset.key, &asset.evidence)
+    }
+    fn relative(&self, root: &Link, key: &str, expected: &[u8]) -> Result<Box<dyn Package>> {
+        if key.contains(['\\', ':', '\0']) || key.split('/').any(|p| matches!(p, "" | "." | "..")) {
+            return Err(Error::Blocked);
+        }
         let _guard = guard_root(root)?;
-        let path = Path::new(&root.root).join(&asset.key);
+        let path = Path::new(&root.root).join(key);
         check_path(&path)?;
         let handles = pin(path.parent().ok_or(Error::Blocked)?)?;
         let file = open(&path, false)?;
-        if stamp(&file)? != asset.evidence {
+        if stamp(&file)? != expected {
             return Err(Error::RevisionConflict);
         }
         let size = file.metadata().map_err(|_| Error::Blocked)?.len();
@@ -59,7 +68,13 @@ impl Access for WindowsSources {
             file,
             _handles: handles,
             size,
-            remaining: 16 * 1024 * 1024,
+            remaining: if shijing_domain::representation::Format::candidate(key)
+                == Some(shijing_domain::representation::Format::Unreal)
+            {
+                16 * 1024 * 1024
+            } else {
+                shijing_application::formats::MAX_FILE
+            },
         }))
     }
     fn digest(&self, bytes: &[u8]) -> Result<[u8; 32]> {

@@ -1,15 +1,34 @@
 #![forbid(unsafe_code)]
 pub mod art;
 pub mod caption;
+mod channels;
 pub mod cover;
 pub mod embedded;
 pub mod encoding;
+pub mod exchange;
+mod exr;
+pub mod extensions;
+mod fbx;
+mod fbx_data;
+mod fbx_transform;
+mod gltf;
+mod gltf_data;
 mod header;
 pub mod hybrid;
+mod inflate;
+mod linear_output;
+mod mesh;
+mod obj;
 pub mod package;
 pub mod plan;
 pub mod png;
+mod polygons;
+pub mod processing;
+mod radiance;
 pub mod rank;
+mod raster;
+mod surface;
 pub mod tables;
+mod texels;
 
 pub mod query_worker;

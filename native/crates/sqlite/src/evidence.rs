@@ -9,7 +9,7 @@ impl EvidenceStore for Database {
             tx.prepare(
                 "SELECT a.* FROM readable a LEFT JOIN derivations d ON a.id=d.asset_id
                 AND a.evidence=d.evidence AND a.revision=d.revision AND d.generator=?1
-                WHERE a.source_id=?2 AND d.asset_id IS NULL ORDER BY a.object_key LIMIT ?3",
+                WHERE a.source_id=?2 AND d.asset_id IS NULL AND NOT EXISTS (SELECT 1 FROM pack_limits x WHERE x.source_id=a.source_id AND substr(a.object_key,1,length(x.path))=x.path) ORDER BY a.object_key LIMIT ?3",
             )
             .map_err(db)?
             .query_map(params![GENERATOR, id.0, LIMIT], asset)

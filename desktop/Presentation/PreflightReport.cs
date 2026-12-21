@@ -39,7 +39,7 @@ public static partial class ProjectText
             a.Name==b.Name && a.Engine==b.Engine && a.DescriptorHash==b.DescriptorHash &&
             a.ContentIdentity==b.ContentIdentity && a.Status==b.Status && a.Message==b.Message &&
             a.Failure?.Reason==b.Failure?.Reason && Same(a.Failure?.Chain,b.Failure?.Chain) &&
-            a.Estimate==b.Estimate && Same(a.Ambiguous,b.Ambiguous) && Same(a.Approved,b.Approved) &&
+            a.Estimate==b.Estimate && Same(a.Ambiguous,b.Ambiguous) && Same(a.Approved,b.Approved) && Same(a.Conversion,b.Conversion) &&
             Same(a.Plugins,b.Plugins) && Same(a.Modules,b.Modules) && Same(a.Notes,b.Notes) &&
             a.Ledger.Length==b.Ledger.Length && a.Ledger.Zip(b.Ledger).All(p=>Item(p.First,p.Second));
     }
@@ -55,7 +55,9 @@ public static partial class ProjectText
     public static string Redacted(ProjectReview review)
     {
         if(!review.ReadOnly || review.Status is not ("blocked" or "conflict" or "needsValidation") ||
-            review.Ambiguous==null || review.Ledger.Length is 0 or >1024 ||
+            review.Ambiguous==null || review.Ledger.Length>1024 ||
+            (review.Ledger.Length==0 && (review.Status!="blocked" || review.Approved.Length==0 ||
+             review.Conversion==null || !review.Conversion.Select(c=>c.AssetId).SequenceEqual(review.Approved))) ||
             review.Ledger.Any(p=>p.Checks==null || p.Checks.Length!=p.Warnings.Length) ||
             !ulong.TryParse(review.Revision,NumberStyles.None,CultureInfo.InvariantCulture,out var revision))
             throw new CoreError("Blocked",TextOf("仍有证据需要核实。"));

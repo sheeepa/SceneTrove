@@ -7,12 +7,25 @@ public sealed partial class Tile(Asset asset) : ObservableObject
 {
     public Asset Asset { get; } = asset;
     public string Size => Asset.HeightMm is int h ? $"{h / 1000d:0.00} m" : TextOf("尺寸待核对");
-    public bool Selectable => Asset.Kind is "staticMesh" or "blueprint";
+    public bool Selectable => Asset.Kind is "staticMesh" or "blueprint" or "model" or "image";
     public string Role => Asset.Form switch {"part"=>TextOf("部件"),"group"=>TextOf("成组"),"whole"=>TextOf("整件"),_=>TextOf("完整性待核对")};
-    public string Type => TypeName(Asset.Kind);
+    public string Type => Asset.Kind is "model" or "image" or "mapImage"?System.IO.Path.GetExtension(Asset.ObjectKey).ToUpperInvariant() switch
+    {
+        ".GLTF"=>"glTF",
+        ".GLB"=>"GLB",
+        ".OBJ"=>"OBJ",
+        ".FBX"=>"FBX",
+        ".PNG"=>"PNG",
+        ".JPG" or ".JPEG"=>"JPEG",
+        ".TGA"=>"TGA",
+        ".HDR"=>"HDR",
+        ".EXR"=>"EXR",
+        _=>TypeName(Asset.Kind)
+    }:TypeName(Asset.Kind);
     public static string TypeName(string kind) => kind switch
     {
-        "staticMesh"=>TextOf("静态网格"),"blueprint"=>TextOf("组合蓝图"),"blueprintClass"=>TextOf("蓝图类"),"skeletalMesh"=>TextOf("骨骼网格"),
+        "image"=>TextOf("独立图片"),"mapImage"=>TextOf("配套贴图"),
+        "model"=>TextOf("三维模型"),"staticMesh"=>TextOf("静态网格"),"blueprint"=>TextOf("组合蓝图"),"blueprintClass"=>TextOf("蓝图类"),"skeletalMesh"=>TextOf("骨骼网格"),
         "skeleton"=>TextOf("骨架"),"material"=>TextOf("材质"),"texture"=>TextOf("纹理"),"animation"=>TextOf("动画"),"map"=>TextOf("地图"),
         "levelObject"=>TextOf("关卡外部对象"),"redirector"=>TextOf("重定向器"),"other"=>TextOf("其他工程资产"),
         "unverified"=>TextOf("对象待核对"),_=>TextOf("类型待核对")
@@ -64,7 +77,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
     public IReadOnlySet<string> Selected => selected;
     public static string[] Kinds(bool project)=>project?
         ["","staticMesh","blueprint","blueprintClass","map","levelObject","material","texture","skeletalMesh",
-            "skeleton","animation","redirector","other","unverified"]:["","staticMesh","blueprint"];
+            "skeleton","animation","redirector","other","unverified","model","image","mapImage"]:["","staticMesh","blueprint","model","image"];
     public Search Filter { get; private set; } = new("", []);
     public bool Local => Online && connection.Current?.Capabilities.Contains("localLibrary")==true;
     public bool Demo => Online && connection.Current?.Capabilities.Contains("syntheticReview")==true;
@@ -156,6 +169,8 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         if(project.HasValue)ProjectView=project.Value;
         search = ResolveCollection(search) with {ObjectsOnly=Local && !ProjectView && search.Collection==null};
         if(!search.Description)search=search with {Mode="raw",Without=""};
+        bool packChanged=Filter.Pack!=search.Pack;
+        if(packChanged){Folders=[]; ++treeGeneration;}
         Filter = search;
         HighlightFolder();
         Anchor = pivot = null;
@@ -173,9 +188,18 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
             if(current==epoch && picture is {} active && !await active.Input.ConfirmAsync(request.Token))
                 throw Expired();
             cancel.ThrowIfCancellationRequested();
-            if (current == epoch && Online) Apply(first);
+            if (current == epoch && Online)
+            {
+                Apply(first);
+                if(packChanged)await LoadTreeAsync();
+            }
         }
         catch (Exception) when (current != epoch) { }
+        catch (CoreError e) when (search.Pack!=null && e.Code=="ScopeChanged")
+        {
+            Folders=[];
+            QueryProblem=Status=TextOf("包内物件已变化，请回到资产包重新选择。");
+        }
         catch (CoreError e) when (search.Reference==null && search.Description && search.Without.Length>0 && e.Code=="ProviderUnavailable")
         {
             Results=TextOf("排除描述暂时无法核验");
@@ -431,6 +455,14 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
             await ForgetPictureAsync(Filter,true);
             Status=TextOf("范围或资料已刷新，临时参考图已移除。");
             return;
+        }
+        if(Filter.Pack is {} pack && Local)
+        {
+            var gen=sessionEpoch;
+            var results=await Packs.PacksAsync(lifetime.Token);
+            if(gen!=sessionEpoch || !Online || Filter.Pack!=pack)return;
+            var revised=results.Items.FirstOrDefault(p=>p.PackId==pack.PackId);
+            if(revised!=null)Filter=Filter with {Pack=revised.Scope};
         }
         await SearchAsync(Filter, false);
         if (Page is not {} page || page.Total == 0) return;

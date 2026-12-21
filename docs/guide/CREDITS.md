@@ -18,15 +18,13 @@
 
 ## 展示图是怎么做的
 
-- **封面**　用 Blender 布置并渲染咖啡馆休息区，两把椅子一起入镜方便看款式。窗边净宽 90 厘米是教程给定的选材条件。
-- **软件截图**　使用拾景 beta.14 的实际中英文界面。物件图由 Blender 离线渲染。尺寸来自原始比例下的模型包围盒，取整到厘米。三角形数取自 glTF 网格，套装按整组统计。图库使用简短的演示名称。
-- **使用范围**　我们把图像、模型尺寸和三角形数写入专用演示记录，供截图用。未提供的 UE 版本、LOD 和材质槽显示为未知。这些记录不含可加载的 UE 网格。截图演示浏览、手动比较和方案保存，不代表智能搜索结果或 UE 导入测试。
-- **自己上手**　请链接已有的 UE 资产目录。拾景 beta.14 不直接读取 glTF，也不自带这套模型或自动连接 Poly Haven。示例模型沿用 CC0，与拾景源代码的 Apache-2.0 许可分开。
+- 横幅为 Blender 离线布置和渲染的咖啡馆一角。窗边净宽 90 厘米是教程给定的条件。
+- beta.15 主页、包列表、对比和制作台使用上表原始 glTF 模型与配套贴图，连接文件夹后由拾景本机生成预览和尺寸。界面中的物件由手动选择。
+- 教程中部分选材、方案和旧版截图来自 beta.14 的展示库，使用同款模型的离线渲染和简写名称。展示库没有可导入的 UE 资产。
+- 截图用于说明操作，不能用来判断搜索准确率。程序不连接 Poly Haven，安装包不附带这些模型。素材的 CC0 许可独立于软件和品牌政策。
 
-[跟着案例选一把椅子](WORKFLOW.md)　·　[链接自己的资产](START.md)
+[跟着案例选一把椅子](WORKFLOW.md) · [链接自己的资产](START.md)
 
 ## Screenshot credits
 
-The nine CC0 models listed above come from [Poly Haven](https://polyhaven.com/). We staged and rendered the header in Blender. For the actual Shijing beta.14 UI screenshots we used a demonstration catalog containing locally rendered thumbnails, measured dimensions and triangle counts. Labels are shortened for the walkthrough. Unknown UE-specific details are left blank or marked unknown.
-
-The catalog illustrates browsing, comparison and saving a scene plan. It contains no usable UE mesh data. Shijing does not directly load glTF, include these assets or connect to Poly Haven at runtime. Use your own UE asset folders for normal work.
+The nine CC0 assets listed above are from Poly Haven. Blender was used for the banner. Beta.15 gallery, pack, comparison and Workshop screenshots show local glTF files read directly by Shijing. Some plan and selection examples use the earlier beta.14 demonstration catalog with rendered previews and shortened names. These are manually selected examples. The app does not include these models or connect to Poly Haven.

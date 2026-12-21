@@ -4,6 +4,15 @@
 
 这里记录公开版本与用户可见的文档变化。未来计划见路线图。每个版本的下载文件与校验值以对应的 GitHub Release 为准。
 
+## [1.0.0-beta.15](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.15) · 2026-12-22
+
+- 一次链接父目录，自动分包、生成封面、检查新增和变更。支持手动纠正、拆合、暂停和恢复。
+- 在同一图库里查找静态 glTF、GLB、OBJ、部分 FBX、常用图片和 UE 物件。加入来源许可、关系与版本管理和重复建议。
+- 制作台提供规格检查、通道打包、法线方向转换、命名副本与批次恢复。只读扩展提供可自定义的测量检查。UE 工程仍为只读预查。
+- [推荐安装版](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Shijing-Setup.exe)约 79 MB。请备份旧库并为新版新建资料库。未签名，格式有[范围限制](docs/guide/FEATURES.md)。
+
+Beta.15 adds automatic pack discovery, static mesh and image formats, version links, permission records, local copy workflows and read-only checks. Create a separate library and keep your previous app and library. [English guide](docs/guide/EN.md).
+
 ## 文档与社区 / Documentation and community
 
 以下改动仅涉及项目页面和协作方式，已安装 beta.14 的用户无需重新下载。

@@ -9,10 +9,16 @@ use std::sync::{Arc, Mutex};
 pub const GENERATOR: u32 = 2;
 pub const LIMIT: usize = 24;
 pub trait Package {
+    fn check_streams(&self) -> Result<()> {
+        Err(Error::CapabilityDenied)
+    }
     fn size(&self) -> u64;
     fn read(&mut self, offset: u64, length: usize) -> Result<Vec<u8>>;
 }
 pub trait Access: Send + Sync {
+    fn relative(&self, _root: &Link, _key: &str, _stamp: &[u8]) -> Result<Box<dyn Package>> {
+        Err(Error::CapabilityDenied)
+    }
     fn open(&self, root: &Link, asset: &Asset) -> Result<Box<dyn Package>>;
     fn digest(&self, bytes: &[u8]) -> Result<[u8; 32]>;
 }
@@ -23,6 +29,9 @@ pub struct Pixels {
     pub rgb: Vec<[u8; 3]>,
 }
 pub trait ImageDecoder: Send + Sync {
+    fn picture(&self, bytes: &[u8]) -> Option<Pixels> {
+        self.pixels(bytes, false)
+    }
     fn pixels(&self, bytes: &[u8], embedded: bool) -> Option<Pixels>;
 }
 pub struct Analysis {
@@ -38,6 +47,9 @@ impl Analysis {
     }
 }
 pub trait Inspector: Send + Sync {
+    fn contract(&self) -> shijing_domain::representation::Contract {
+        shijing_domain::representation::Contract::BUILTIN
+    }
     fn analyze(
         &self,
         asset: &Asset,
@@ -51,7 +63,7 @@ pub struct Proof {
     pub result: Analysis,
     pub digest: Option<[u8; 32]>,
 }
-pub trait EvidenceStore: CatalogRead + LinkStore {
+pub trait EvidenceStore: CatalogRead + LinkStore + crate::formats::Store {
     fn pending(&self, id: &SourceId) -> Result<Vec<Asset>>;
     fn store(&self, link: &Link, proofs: &[Proof]) -> Result<()>;
     fn status(&self, asset: &Asset) -> Result<(String, Option<Vec<u8>>)>;
@@ -101,6 +113,11 @@ impl Media {
         let mut size = 0;
         let mut images = 0;
         for target in targets {
+            use shijing_domain::representation::{Contract, Format, PREVIEW};
+            if Format::candidate(&target.key).is_some_and(|f| f != Format::Unreal) {
+                continue;
+            }
+            Contract::BUILTIN.negotiate(self.reader.contract(), PREVIEW)?;
             let result = match self.disk.open(&link, &target) {
                 Ok(mut file) => self
                     .reader
@@ -134,6 +151,26 @@ impl Media {
             images,
         })
     }
+    fn hold(&self, asset: &Asset) -> Result<Vec<Box<dyn Package>>> {
+        let link = self.source(&asset.source)?;
+        let mut pins = vec![
+            self.disk
+                .open(&link, asset)
+                .map_err(|_| Error::NotVisible)?,
+        ];
+        if let Some((_, refs)) = self.index.exchange(asset)? {
+            for entry in refs {
+                if let Some(stamp) = entry.stamp {
+                    pins.push(
+                        self.disk
+                            .relative(&link, &entry.path, &stamp)
+                            .map_err(|_| Error::NotVisible)?,
+                    );
+                }
+            }
+        }
+        Ok(pins)
+    }
     pub fn check_reference(&self, id: &AssetId, rev: u64, expected: &[u8; 32]) -> Result<()> {
         let asset = self.index.detail(id)?;
         if asset.rev.0 != rev
@@ -141,10 +178,7 @@ impl Media {
         {
             return Err(Error::NotVisible);
         }
-        let _guard = self
-            .disk
-            .open(&self.source(&asset.source)?, &asset)
-            .map_err(|_| Error::NotVisible)?;
+        let _guard = self.hold(&asset)?;
         Ok(())
     }
     pub fn decode_external(&self, bytes: &[u8]) -> Result<Pixels> {
@@ -160,10 +194,7 @@ impl Media {
         }
         let (_, hash) = self.index.status(&asset)?;
         let digest = hash.ok_or(Error::NotVisible)?;
-        let _guard = self
-            .disk
-            .open(&self.source(&asset.source)?, &asset)
-            .map_err(|_| Error::NotVisible)?;
+        let _guard = self.hold(&asset)?;
         let bytes = self.index.thumbnail(id, rev)?;
         if !self.reader.valid(&bytes) || self.disk.digest(&bytes)?.as_slice() != digest {
             return Err(Error::Blocked);

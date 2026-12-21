@@ -4,7 +4,7 @@ public sealed record RootCheck(string Ticket,string Name,string Layout,int Neste
     int Loose,string Relation,string Revision,string? RelatedSource=null);
 public sealed record Linked(string SourceId);
 public sealed record SourceItem(string SourceId,string Name,string State,string Layout,string Revision,string Phase,string Parent,
-    int Seen=0,int Files=0,int PendingPackages=0,int PendingPreviews=0)
+    int Seen=0,int Files=0,int PendingPackages=0,int PendingPreviews=0,int PackCount=0,int Selectable=0)
 {
     public bool NeedsDetails=>State=="active" && Phase=="complete" && (PendingPackages>0 || PendingPreviews>0);
     public bool CanContinue=>State=="active" && (Phase is "paused" or "ready" or "failed" || NeedsDetails);
@@ -15,14 +15,22 @@ public sealed record ScanProgress(string Operation,string SourceId,string Revisi
 public sealed record Enriched(int Completed,int Images);
 public sealed record ChangedSource(bool Changed);
 public sealed record LocalBackup(string Folder,string Bytes);
-public sealed record Parsed(int Completed);
+public sealed record Parsed(int Completed,int Previews=0,int Images=0);
+public sealed record FormatPart(string Role,string Label);
+public sealed record ReferenceInfo(string Role,string Key,bool Available);
+public sealed record Representation(string Format,string Version,string Unit,string Basis,int? Width,int? Height,
+    int? Depth,bool? Alpha,string Space,ReferenceInfo[] References,FormatPart[] Parts);
 public sealed record PackageInfo(string Revision,string Status,string Mount,string Candidate,string Raw,string Registered,
     string Exported,string Engine,int Ue4,int Ue5,int Names,int Imports,int Exports,int Registrations,
-    string[] Hard,string[] Soft,int Components,bool Scripted,Dictionary<string,string> Tags,string[] Meshes,int?[] XyzMm,uint? Triangles,uint? Slots,uint? Lods);
+    string[] Hard,string[] Soft,int Components,bool Scripted,Dictionary<string,string> Tags,string[] Meshes,int?[] XyzMm,uint? Triangles,uint? Slots,uint? Lods,Representation? Representation=null);
 public sealed record HealthGroup(string Engine,string Kind,int Files,int Previews,int Selectable);
 public sealed record SourceHealth(string SourceId,string ScopeEpoch,string CatalogRev,int Discovered,int Visible,int Matched,
     int Previews,int Selectable,int Unknown,int LevelOwned,int Stale,int Absent,int Skipped,int Conflict,
     int UncertainMount,int Pending,int Unresolved,HealthGroup[] Groups,Dictionary<string,int> Reasons);
+public interface IMeasurements
+{
+    Task<ChangedSource> SetUnitAsync(string assetId,string revision,string catalogRev,string unit,CancellationToken ct);
+}
 public interface ILibrary
 {
     Task<ChangedSource> SetSourceAsync(SourceItem item,bool enabled,string operation,CancellationToken ct);

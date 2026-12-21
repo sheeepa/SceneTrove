@@ -120,7 +120,7 @@ public partial class MainWindow
                 var slash=original.ObjectKey.LastIndexOf('/');
                 string? parent=slash<0?null:original.ObjectKey[..(slash+1)];
                 Query.Clear();
-                await Model.SearchAsync(new("",[original.SourceId],Folder:parent),project:true);
+                await Model.SearchAsync(new("",[original.SourceId],Folder:parent,Pack:Model.Filter.Pack),project:true);
                 await Model.LoadTreeAsync();
                 await Model.LocateAsync(id);
                 Restore();

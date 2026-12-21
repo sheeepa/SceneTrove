@@ -1,6 +1,13 @@
 #![forbid(unsafe_code)]
 use shijing_domain::{AssetId, Result, Revision, require_revision};
 
+pub mod extensions;
+pub mod formats;
+pub mod processing;
+pub mod production;
+pub mod provenance;
+pub mod relations;
+pub mod workshop;
 pub trait AssetRevision {
     fn current(&self, id: &AssetId) -> Result<Revision>;
 }
@@ -47,6 +54,7 @@ pub mod inspection;
 pub mod intake;
 pub mod maintenance;
 pub mod matrix;
+pub mod pack_edits;
 pub mod packages;
 pub mod packs;
 pub mod plan;
@@ -68,6 +76,7 @@ pub mod delivery;
 pub mod discovery;
 pub mod folders;
 pub mod media;
+pub mod monitoring;
 
 pub mod activity;
 pub mod observer;

@@ -1,17 +1,23 @@
 #![forbid(unsafe_code)]
 #[cfg(feature = "controlled-review")]
 mod delivery;
+mod extensions;
 mod imports;
 mod inspection;
 mod library;
+mod pack_edits;
 mod packs;
+mod production;
+mod provenance;
 mod queries;
 mod reference;
+mod relations;
 mod selection;
 mod shipment;
 mod smart;
 mod targets;
 mod wire;
+mod workshop;
 use axum::{
     Json, Router,
     body::{Body, to_bytes},
@@ -252,6 +258,12 @@ impl Api {
             return Err(Error::CapabilityDenied);
         }
         match (method, path, query) {
+            (verb, ["", "v1", "production", rest @ ..], None) => {
+                self.production(verb, rest, body, operation, request)
+            }
+            (verb, ["", "v1", "extensions", rest @ ..], None) => {
+                self.extensions(verb, rest, body, operation)
+            }
             ("GET", ["", "v1", kind @ ("session" | "state")], None) => {
                 if let Some(lib) = &self.library {
                     lib.verify_roots()?;
@@ -353,6 +365,27 @@ impl Api {
                     .and_then(|l| l.packages.as_ref())
                     .ok_or(Error::CapabilityDenied)?
                     .store;
+                if let Some((facts, refs)) = store.exchange(&asset)? {
+                    let refs = refs
+                        .into_iter()
+                        .map(|r| json!({"role":r.role,"key":r.path,"available":r.digest.is_some()}))
+                        .collect::<Vec<_>>();
+                    let parts = facts
+                        .parts
+                        .into_iter()
+                        .map(|(role, label)| json!({"role":role,"label":label}))
+                        .collect::<Vec<_>>();
+                    return Ok(json!({
+                        "revision":asset.rev.0.to_string(),"status":facts.status,"xyzMm":facts.axes,
+                        "triangles":facts.triangles,"slots":facts.slots,"lods":null,
+                        "mount":"","candidate":"","raw":"","registered":"","exported":"","engine":"",
+                        "ue4":0,"ue5":0,"names":0,"imports":0,"exports":0,"registrations":0,
+                        "hard":[],"soft":[],"components":facts.instances.unwrap_or_default(),"scripted":false,"tags":{},"meshes":[],
+                        "representation":{"format":facts.format,"version":facts.version,"unit":facts.unit,"basis":facts.basis,
+                            "width":facts.width,"height":facts.height,"depth":facts.depth,"alpha":facts.alpha,"space":facts.space,
+                            "references":refs,"parts":parts}
+                    }));
+                }
                 let m = store.metadata(&asset)?.ok_or(Error::NotVisible)?;
                 let geo = m.geometry();
                 Ok(
@@ -371,6 +404,38 @@ impl Api {
                     vec![]
                 };
                 Ok(json!({"item":wire::item(&a),"evidence":evidence,"actions":[]}))
+            }
+            ("GET", ["", "v1", "packs", "for", id], None) if wire::identifier(id) => {
+                self.pack_for(id)
+            }
+            ("GET", ["", "v1", "packs", "manage", source], None) if wire::identifier(source) => {
+                self.pack_panel(source)
+            }
+            ("POST", ["", "v1", "packs", edit @ ("preview" | "change")], None) => self.edit_packs(
+                body,
+                if *edit == "preview" {
+                    request
+                } else {
+                    operation
+                },
+                *edit == "preview",
+            ),
+            ("GET", ["", "v1", "packs", "poll"], None) => {
+                let scanner = self
+                    .library
+                    .as_ref()
+                    .and_then(|l| l.scanner.as_ref())
+                    .ok_or(Error::CapabilityDenied)?;
+                Ok(
+                    match scanner.poll(self.started.elapsed().as_millis() as u64, request)? {
+                        Some(hint) => {
+                            json!({"sourceId":hint.source.0,"revision":hint.revision.to_string(),"ticket":hint.ticket,"reason":hint.reason})
+                        }
+                        None => {
+                            json!({"sourceId":null,"revision":null,"ticket":null,"reason":null})
+                        }
+                    },
+                )
             }
             ("GET", ["", "v1", "packs"], None) => self.packs(),
             ("PUT", ["", "v1", "packs", id, "cover"], None) => self.pin(id, body, operation),
@@ -468,6 +533,9 @@ impl Api {
                     json!({"throughSeq":events.through.to_string(),"resetRequired":events.reset,
                 "events":events.changes.iter().map(|e|json!({"seq":e.seq.to_string(),"topic":e.topic,"revision":e.revision.to_string()})).collect::<Vec<_>>()}),
                 )
+            }
+            (verb, ["", "v1", "library", tail @ ..], None) => {
+                self.register(verb, tail, body, operation)
             }
             (verb, ["", "v1", "sources", tail @ ..], None) => {
                 self.library_route(verb, tail, body, request, operation)

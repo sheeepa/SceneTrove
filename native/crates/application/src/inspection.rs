@@ -13,7 +13,8 @@ use std::{
 };
 
 pub trait Catalog: PackageStore {
-    fn candidates(&self, source: &SourceId) -> Result<Vec<(String, AssetId)>>;
+    fn mount_root(&self, asset: &Asset) -> Result<Option<String>>;
+    fn candidates(&self, source: &SourceId, physical: &str) -> Result<Vec<(String, AssetId)>>;
 }
 pub trait TargetReader: Send + Sync {
     fn open(&self, descriptor: &str) -> Result<Box<dyn TargetGuard>>;
@@ -44,6 +45,7 @@ pub struct Evidence {
     pub version: crate::catalog::Version,
     pub links: Vec<Link>,
     pub approved: Vec<AssetId>,
+    pub conversion: Vec<Asset>,
     pub info: Descriptor,
     pub input: Input,
     pub issues: Vec<String>,
@@ -53,6 +55,7 @@ pub struct Evidence {
 pub struct Review {
     pub version: crate::catalog::Version,
     pub approved: Vec<AssetId>,
+    pub conversion: Vec<Asset>,
     pub info: Descriptor,
     pub status: &'static str,
     pub message: String,
@@ -88,7 +91,7 @@ pub struct ReadOnly {
 }
 type Paths = HashMap<String, Vec<AssetId>>;
 struct Batch {
-    sources: HashMap<SourceId, Paths>,
+    sources: HashMap<(SourceId, Option<String>), Paths>,
     packages: HashMap<AssetId, Package>,
     existing: BTreeMap<String, Parts>,
     touched: HashSet<String>,
@@ -160,8 +163,16 @@ impl ReadOnly {
         }
         let mut batch = Batch::new();
         let mut graphs = Vec::new();
+        let mut conversion = vec![];
         for id in &approved {
             let asset = self.store.detail(id)?;
+            if shijing_domain::representation::Format::candidate(&asset.key)
+                .is_some_and(|f| f != shijing_domain::representation::Format::Unreal)
+            {
+                batch.stop("所选文件需先转换为 UE 资产。".into())?;
+                conversion.push(asset);
+                continue;
+            }
             let link = links
                 .iter()
                 .find(|s| s.id == asset.source && s.state == "active")
@@ -193,6 +204,7 @@ impl ReadOnly {
             version,
             links,
             approved,
+            conversion,
             info,
             input,
             issues: batch.issues,
@@ -210,6 +222,7 @@ impl ReadOnly {
         let Evidence {
             version,
             approved,
+            conversion,
             info,
             input,
             issues: mut notes,
@@ -233,6 +246,8 @@ impl ReadOnly {
                 collisions.len()
             ));
             ("conflict", "发现目标内容冲突".to_owned())
+        } else if !conversion.is_empty() {
+            ("blocked", "部分确定项需先转换为 UE 资产".into())
         } else {
             match transfer::inspect(input) {
                 Ok(cost) if notes.is_empty() => {
@@ -271,6 +286,7 @@ impl ReadOnly {
         Ok(Review {
             version,
             approved,
+            conversion,
             info,
             status,
             message,
@@ -288,12 +304,15 @@ impl ReadOnly {
         link: &Link,
         asset: Asset,
     ) -> Result<SourceGraph> {
-        if !batch.sources.contains_key(&link.id) {
+        let root = (link.id.clone(), self.store.mount_root(&asset)?);
+        if !batch.sources.contains_key(&root) {
             let mut map = Paths::new();
-            for (name, id) in self.store.candidates(&link.id)? {
-                map.entry(name.to_lowercase()).or_default().push(id);
+            if let Some(physical) = &root.1 {
+                for (name, id) in self.store.candidates(&link.id, physical)? {
+                    map.entry(name.to_lowercase()).or_default().push(id);
+                }
             }
-            batch.sources.insert(link.id.clone(), map);
+            batch.sources.insert(root.clone(), map);
         }
         let mut graph = SourceGraph {
             asset: asset.id.clone(),
@@ -316,7 +335,7 @@ impl ReadOnly {
                 if current.source != link.id {
                     return Err(Error::NotVisible);
                 }
-                let p = self.describe(batch, target, link, &current)?;
+                let p = self.describe(batch, target, link, &current, &root)?;
                 batch.packages.insert(id.clone(), p.clone());
                 p
             };
@@ -328,7 +347,7 @@ impl ReadOnly {
                 if !inspection::game_path(to) {
                     continue;
                 }
-                if let Some(found) = batch.sources[&link.id].get(&to.to_lowercase()) {
+                if let Some(found) = batch.sources[&root].get(&to.to_lowercase()) {
                     if let [next] = found.as_slice() {
                         if !visited.contains(next) {
                             pending.push_back(next.clone());
@@ -351,17 +370,19 @@ impl ReadOnly {
         project: &dyn TargetGuard,
         link: &Link,
         asset: &Asset,
+        root: &(SourceId, Option<String>),
     ) -> Result<Package> {
         let meta = self.store.metadata(asset)?.ok_or(Error::Blocked)?;
         let name = &meta.candidate;
         let issue_start = batch.issues.len();
         let mut checks = Vec::new();
-        let safe =
-            inspection::game_path(name) && matches!(meta.mount.as_str(), "relative" | "matched");
+        let safe = root.1.is_some()
+            && inspection::game_path(name)
+            && matches!(meta.mount.as_str(), "relative" | "matched");
         if !safe {
             batch.stop(format!("内容挂载未核实  {}", asset.key))?;
             checks.push(Check::new("unverifiedMount", &asset.key));
-        } else if batch.sources[&link.id]
+        } else if batch.sources[root]
             .get(&name.to_lowercase())
             .is_none_or(|a| a.as_slice() != std::slice::from_ref(&asset.id))
         {
@@ -394,7 +415,7 @@ impl ReadOnly {
         for (kind, to) in &package.edges {
             if *kind == transfer::Edge::Hard
                 && inspection::game_path(to)
-                && !batch.sources[&link.id].contains_key(&to.to_lowercase())
+                && !batch.sources[root].contains_key(&to.to_lowercase())
             {
                 batch.stop(format!("缺失硬引用  {name} → {to}"))?;
                 checks.push(Check::new("missingHard", to));

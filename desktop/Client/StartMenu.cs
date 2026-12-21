@@ -60,7 +60,7 @@ public sealed class StartMenu(string programs,string applicationName):IStartMenu
 
     public MenuOutcome Apply(InstallationResult result,string version)
     {
-        if(!OperatingSystem.IsWindows() || version is not ("1.0.0-beta.14" or "1.0.0-beta.14.preview"))
+        if(!OperatingSystem.IsWindows() || version is not ("1.0.0-beta.15" or "1.0.0-beta.15.preview"))
             return MenuOutcome.Unchanged;
         var root=result.ProgramDirectory;
         LocalPaths.ValidateLocal(root);

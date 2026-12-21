@@ -2,8 +2,10 @@ using Shijing.Contracts;
 
 namespace Shijing.Client;
 
-public sealed partial class CoreHost : ILibrary
+public sealed partial class CoreHost : ILibrary,IMeasurements
 {
+    public Task<ChangedSource> SetUnitAsync(string assetId,string revision,string catalogRev,string unit,CancellationToken ct)=>
+        Client.SetUnitAsync(assetId,revision,catalogRev,unit,ct);
     public Task<ChangedSource> SetSourceAsync(SourceItem item,bool enabled,string operation,CancellationToken ct) =>
         Client.SetSourceAsync(item,enabled,operation,ct);
     public Task<LocalBackup> BackupAsync(string operation,CancellationToken ct) => Client.BackupAsync(operation,ct);
@@ -21,8 +23,10 @@ public sealed partial class CoreHost : ILibrary
         Client.AdvanceAsync(progress,pause,ct);
     public Task<SourceList> SourcesAsync(CancellationToken ct) => Client.SourcesAsync(ct);
 }
-public sealed partial class CoreClient : ILibrary
+public sealed partial class CoreClient : ILibrary,IMeasurements
 {
+    public Task<ChangedSource> SetUnitAsync(string assetId,string revision,string catalogRev,string unit,CancellationToken ct)=>
+        Send<ChangedSource>("sources/units",ct,_=>new {assetId,revision,catalogRev,unit},Guid.NewGuid().ToString("N"));
     public Task<ScanProgress> StartScanAsync(SourceItem source,string operation,CancellationToken ct) =>
         Send<ScanProgress>("sources/scan",ct,_=>new {source.SourceId,source.Revision},operation);
     public Task<ScanProgress> AdvanceAsync(ScanProgress progress,bool pause,CancellationToken ct) =>

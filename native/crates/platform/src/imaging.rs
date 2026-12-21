@@ -11,7 +11,15 @@ impl Drop for Apartment {
 }
 impl ImageDecoder for Imaging {
     fn pixels(&self, bytes: &[u8], embedded: bool) -> Option<Pixels> {
-        if bytes.len() > 8 * 1024 * 1024 {
+        self.decode(bytes, embedded, 2048, 8 * 1024 * 1024)
+    }
+    fn picture(&self, bytes: &[u8]) -> Option<Pixels> {
+        self.decode(bytes, false, 16384, shijing_application::formats::MAX_FILE)
+    }
+}
+impl Imaging {
+    fn decode(&self, bytes: &[u8], embedded: bool, limit: u32, cap: usize) -> Option<Pixels> {
+        if bytes.len() > cap {
             return None;
         }
         let class = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
@@ -41,7 +49,10 @@ impl ImageDecoder for Imaging {
             let frame = decoder.GetFrame(0).ok()?;
             let (mut width, mut height) = (0, 0);
             frame.GetSize(&mut width, &mut height).ok()?;
-            if !(1..=2048).contains(&width) || !(1..=2048).contains(&height) {
+            if !(1..=limit).contains(&width)
+                || !(1..=limit).contains(&height)
+                || width as usize * height as usize > shijing_application::formats::MAX_PIXELS
+            {
                 return None;
             }
             let converter = factory.CreateFormatConverter().ok()?;

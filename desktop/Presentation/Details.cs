@@ -18,7 +18,7 @@ public sealed partial class Workspace
         int slash=item.ObjectKey.LastIndexOf('/');
         string? path=slash<0?null:item.ObjectKey[..(slash+1)];
         var scope=Page?.ScopeEpoch;
-        await SearchAsync(new("",[item.SourceId],Folder:path),project:!new Tile(item).Selectable);
+        await SearchAsync(new("",[item.SourceId],Folder:path,Pack:Filter.Pack),project:!new Tile(item).Selectable);
         if(Page==null || Page.ScopeEpoch!=scope || Filter.Folder!=path || !Filter.SourceIds.SequenceEqual([item.SourceId]))return false;
         var list=Page.ListId;
         await LoadTreeAsync();
@@ -41,6 +41,7 @@ public sealed partial class Workspace
 
     public static string DimensionsOf(Asset asset,PackageInfo? package)
     {
+        if(package?.Representation is {Width:{} w,Height:{} pixels})return $"{w:N0} × {pixels:N0} px";
         if(package?.XyzMm is {Length:3} axes && axes.Any(mm=>mm!=null))
         {
             static string Axis(int? value)=>value is {} mm?$"{mm/1000m:0.###}":"—";
@@ -51,6 +52,8 @@ public sealed partial class Workspace
     }
     public static string PreviewInfo(Detail detail)=>detail.Evidence.FirstOrDefault() switch
     {
+        "mapped"=>TextOf("动态范围映射预览"),"decoded"=>TextOf("图片预览"),
+        "rendered"=>TextOf("几何与基础色预览"),"simplified"=>TextOf("简化预览"),"previewUnavailable"=>TextOf("几何可读，预览不可用"),
         "embedded"=>TextOf("包内缩略图"),"pending"=>TextOf("待提取"),"unsupportedHeader"=>TextOf("格式暂不支持"),
         "noTable"=>TextOf("原包无缩略图表"),"noMatchingPreview"=>TextOf("未匹配到同名对象"),
         "noValidPixels"=>TextOf("未保存有效图像"),"sourceChanged"=>TextOf("原件有变，请重新扫描"),_=>TextOf("暂无预览")

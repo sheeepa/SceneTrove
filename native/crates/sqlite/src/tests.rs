@@ -496,6 +496,7 @@ fn folder_access_recovery_is_not_a_file_removal() {
         db.advance(
             &state,
             Batch {
+                markers: vec![],
                 artwork: vec![],
                 folders: vec!["parts_01/".into()],
                 entries,
@@ -698,4 +699,76 @@ fn scoped_selection_checks_revisions_and_rolls_back_the_entire_batch() {
     assert_eq!(protected.unavailable, 1);
     assert_eq!(protected.basket, vec![a.id, c.id]);
     assert_eq!(protected.basket_rev, receipt.revision);
+}
+
+#[test]
+fn validation_requests_revoke_late_results_and_quarantine_repeated_failures() {
+    use shijing_application::extensions::Registry;
+    use shijing_domain::extensions::{Change as Config, Check, Manifest, Request};
+    let db = temporary("validators");
+    let src = source("sandbox");
+    let a = sample(&src, "item", Some(2000));
+    db.enroll(&src, std::slice::from_ref(&a)).unwrap();
+    let id = "studio.test";
+    let m = Manifest {
+        id: id.into(),
+        publisher: "studio".into(),
+        version: 1,
+        minor: 0,
+        rules: vec![Check {
+            field: 2,
+            low: 1,
+            high: 1000,
+            required: true,
+        }],
+        data: "bounded".into(),
+        digest: [0; 32],
+    };
+    let edit = |i: u8, action: &str, expected: u64| {
+        db.configure(
+            &format!("change-{i}"),
+            &[i; 32],
+            &Config {
+                id: id.into(),
+                action: action.into(),
+                expected,
+                manifest: (action == "install").then(|| m.clone()),
+            },
+        )
+        .unwrap()
+    };
+    let installed = edit(1, "install", 0);
+    let first = edit(2, "enable", installed);
+    let v = db.current_version().unwrap();
+    let request = |i: u8, generation: u64| Request {
+        operation: format!("test-{i}"),
+        token: "t".into(),
+        scope: v.scope,
+        catalog: v.catalog,
+        revision: a.rev.0,
+        generation,
+        values: [None; 7],
+    };
+    let sample = request(0, first);
+    db.begin_check(id, &a, &sample).unwrap();
+    let gone = edit(3, "disable", first);
+    assert_eq!(
+        db.end_check(id, &a, &sample, Ok(())),
+        Err(Error::CapabilityDenied)
+    );
+    let second = edit(4, "enable", gone);
+    for i in 1..=3 {
+        let q = request(i, second);
+        db.begin_check(id, &a, &q).unwrap();
+        db.end_check(id, &a, &q, Err(Error::ProviderUnavailable))
+            .unwrap();
+    }
+    let state = db.installed().unwrap().pop().unwrap();
+    assert_eq!(state.failures, 3);
+    assert!(!state.enabled);
+    let third = edit(5, "enable", second);
+    let q = request(4, third);
+    db.begin_check(id, &a, &q).unwrap();
+    db.set_state(&src.id, SourceState::Disabled).unwrap();
+    assert_eq!(db.end_check(id, &a, &q, Ok(())), Err(Error::ScopeChanged));
 }

@@ -99,7 +99,7 @@ public sealed partial class Workspace
         if(requested.Name.Length==0 && mode is "split" or "combined")mode="similar";
         else if(requested.Name.Length>0 && mode is not ("split" or "combined"))mode="split";
         bool renew=requested.Name!=original.Name || current.Grant.Mode!=mode ||
-            !original.SourceIds.SequenceEqual(requested.SourceIds) || original.Folder!=requested.Folder ||
+            original.Pack!=requested.Pack || !original.SourceIds.SequenceEqual(requested.SourceIds) || original.Folder!=requested.Folder ||
             original.Collection!=requested.Collection || !(original.Ids??[]).SequenceEqual(requested.Ids??[]);
         try
         {

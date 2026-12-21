@@ -56,7 +56,7 @@ public partial class MainWindow
                 if(h.Reasons.Count>0)group.Children.Add(Text(string.Join("  ·  ",h.Reasons.Select(r=>$"{Reason(r.Key)} {r.Value}")),12));
                 var matrix=new StackPanel();
                 foreach(var row in h.Groups)
-                    matrix.Children.Add(Text(Phrase($"{(row.Engine==""?TextOf("版本未知"):"UE "+row.Engine)}   /   {Tile.TypeName(row.Kind)}    ·    {row.Files} 份    ·    有图 {row.Previews}    ·    可选 {row.Selectable}"),13));
+                    matrix.Children.Add(Text(Phrase($"{(row.Engine==""?TextOf("版本未知"):row.Kind is "model" or "image" or "mapImage" || row.Engine is "glTF" or "GLB" or "OBJ" or "FBX" or "JPEG" or "TGA" or "PNG" or "EXR" or "HDR"?row.Engine:"UE "+row.Engine)}   /   {Tile.TypeName(row.Kind)}    ·    {row.Files} 份    ·    有图 {row.Previews}    ·    可选 {row.Selectable}"),13));
                 group.Children.Add(new Expander{Header=TextOf("按版本与类型展开"),Foreground=Foreground,Content=matrix,Margin=new Thickness(4,6,4,4)});
             }
             content.Children.Add(new Border{Child=group,Background=(Brush)FindResource("Panel"),CornerRadius=new CornerRadius(8),

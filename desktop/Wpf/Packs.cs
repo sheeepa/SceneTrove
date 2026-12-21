@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Shijing.Contracts;
+using Shijing.Presentation;
 
 namespace Shijing.Wpf;
 
@@ -11,6 +12,18 @@ public partial class MainWindow
     readonly List<Grid> coverFrames=[];
     string? lastPack;
     double packOffset;
+    static string PackType(Pack pack)
+    {
+        if(pack.Category.Length!=0)return CategoryTitle(pack.Category);
+        if(pack.Counts.Count==0)return TextOf("资源包");
+        var top=pack.Counts.MaxBy(x=>x.Value);
+        return top.Value*2>pack.Total?Tile.TypeName(top.Key):TextOf("混合资源");
+    }
+    static string Boundary(Pack pack)=>pack.Review?TextOf("需要核对分组"):pack.Layout switch
+    {
+        "plugin"=>TextOf("按插件识别"),"project"=>TextOf("按工程识别"),
+        "content"=>TextOf("独立 Content"),"manual"=>TextOf("手动分组"),_=>TextOf("散装目录")
+    };
     void ArrangeCovers()
     {
         var width=Math.Max(1,PackScroll.ActualWidth-15);
@@ -18,8 +31,10 @@ public partial class MainWindow
         double height=Math.Clamp((width/PackGrid.Columns-18)/1.51,128,260);
         foreach(var frame in coverFrames)frame.Height=height;
     }
-    void HidePacks()
+    long packNavigation;
+    void HidePacks(bool navigation=true)
     {
+        if(navigation)++packNavigation;
         loadingCovers?.Cancel();
         loadingCovers=null;
         PackGrid.Children.Clear();
@@ -27,6 +42,20 @@ public partial class MainWindow
         PackRegion.Visibility=Visibility.Collapsed;
         ItemRegion.Visibility=Visibility.Visible;
         if(IsLoaded)UpdateTools();
+    }
+    public async Task CheckFolderChangesAsync()
+    {
+        if(!IsLoaded || Panel!=null || !Model.Local || Model.HasPicture || Model.Detail!=null)return;
+        var wasVisible=PackRegion.IsVisible;
+        long view=packNavigation;
+        try
+        {
+            if(await Model.DetectChangesAsync() && IsLoaded && wasVisible && view==packNavigation && Model.Local)
+                await DisplayPacksAsync(true);
+        }
+        catch(OperationCanceledException){}
+        catch(CoreError ex){Model.Notify(ex.Message);}
+        catch(System.IO.IOException){Model.Notify(TextOf("目录暂时不可用。请在管理来源中核对位置。"));}
     }
     async void PacksClick(object sender,RoutedEventArgs e)=>await StartPacksAsync();
     public async Task StartPacksAsync()
@@ -39,7 +68,7 @@ public partial class MainWindow
     {
         if(Model.Detail?.Item is not {} item)return;
         await RunAsync(async ()=>{
-            var p=(await Model.ReadPacksAsync()).Items.SingleOrDefault(p=>p.SourceId==item.SourceId);
+            var p=await Model.PackOfAsync(item);
             if(p==null){Model.Notify(TextOf("该来源还没有可选物件。"));return;}
             if(p.Pinned && MessageBox.Show(this,TextOf("用当前物件替换已固定的封面？"),TextOf("包封面"),MessageBoxButton.OKCancel,
                 MessageBoxImage.Question,MessageBoxResult.Cancel)!=MessageBoxResult.OK)return;
@@ -71,14 +100,27 @@ public partial class MainWindow
             ItemRegion.Visibility=Visibility.Collapsed;
             PackRegion.Visibility=Visibility.Visible;
             UpdateTools();
-            PackHeader.Text=Phrase($"资产包   /   {snapshot.Items.Length}");
-            Model.Notify(TextOf("按当前可见来源展示。点击封面查看该包物件。"));
+            int resources=snapshot.Items.Count(p=>p.Selectable==0 || p.Hidden);
+            IncludeResources.Visibility=Visible(resources>0);
+            if(resources==snapshot.Items.Length && snapshot.Items.All(p=>!p.Hidden))IncludeResources.IsChecked=true;
+            var visible=snapshot.Items.Where(p=>IncludeResources.IsChecked==true || (p.Selectable>0 && !p.Hidden)).ToArray();
+            PackHeader.Text=Phrase($"资产包   /   {visible.Length}");
+            PacksButton.Badge=snapshot.Items.Length.ToString("N0");
+            Model.Notify(resources>0 && IncludeResources.IsChecked!=true?
+                Phrase($"{resources} 个包已收起，勾选「包括资源包」查看。"):
+                TextOf("按包浏览。点击封面查看物件，点击「构成」按类型查看。"));
             var jobs=new List<(Pack Pack,Image Image,TextBlock Tag,TextBlock Caption)>();
             Button? prior=null;
-            foreach(var item in snapshot.Items.OrderBy(p=>Model.LabelFor(p.SourceId)))
+            foreach(var item in visible.OrderBy(p=>p.Name,StringComparer.CurrentCultureIgnoreCase))
             {
-                var name=Model.LabelFor(item.SourceId);
-                int total=item.Meshes+item.Blueprints;
+                string name=item.Name;
+                int total=item.Selectable;
+                var source=Model.LabelFor(item.SourceId);
+                var location=item.Path.Length>0?source+"  ›  "+item.Path.TrimEnd('/').Replace("/","  ›  "):source;
+                var kind=PackType(item);
+                string contents=string.Join("\n",item.Counts.OrderByDescending(x=>x.Value)
+                    .Select(k=>Tile.TypeName(k.Key)+"   "+k.Value));
+                string details=location+"\n"+Boundary(item)+"  ·  "+Phrase($"本包共 {item.Total} 个文件")+"\n"+contents;
                 var body=new StackPanel();
                 var header=new Grid{Height=172,Background=(Brush)FindResource("Media"),ClipToBounds=true};
                 coverFrames.Add(header);
@@ -90,7 +132,7 @@ public partial class MainWindow
                 header.Children.Add(image);header.Children.Add(badge);
                 body.Children.Add(header);
                 var line=new DockPanel{Margin=new Thickness(0,6,1,3)};
-                var count=Text(Phrase($"{total} 件"),13);
+                var count=Text(total==0?Phrase($"{item.Total} 个文件"):(total==1 && IsEnglish?"1 item":Phrase($"{total} 件")),13);
                 count.Margin=new Thickness(6,0,0,0);
                 count.Foreground=(Brush)FindResource("Subtle");
                 DockPanel.SetDock(count,Dock.Right);line.Children.Add(count);
@@ -101,17 +143,24 @@ public partial class MainWindow
                 label.TextWrapping=TextWrapping.NoWrap;label.FontWeight=FontWeights.SemiBold;
                 line.Children.Add(label);
                 body.Children.Add(line);
-                async Task Go(bool project)
+                var position=Text((item.Hidden?TextOf("已隐藏"):item.Paused?TextOf("已暂停"):item.Review?TextOf("需要核对分组"):kind)+"  ·  "+location,12);
+                position.Foreground=(Brush)FindResource(item.Review?"Accent":"Subtle");
+                position.TextWrapping=TextWrapping.NoWrap;
+                position.TextTrimming=TextTrimming.CharacterEllipsis;
+                position.ToolTip=details;
+                position.Margin=new Thickness(0,4,0,0);
+                body.Children.Add(position);
+                async Task Go(bool project,string? filter=null)
                 {
-                    if(!PackRegion.IsVisible || snapshot.ScopeEpoch!=Model.Page?.ScopeEpoch)return;
-                    lastPack=item.SourceId;
+                    if(!PackRegion.IsVisible || Model.Page!=null && snapshot.ScopeEpoch!=Model.Page.ScopeEpoch)return;
+                    lastPack=item.PackId;
                     packOffset=PackScroll.VerticalOffset;
                     HidePacks();
-                    await RunAsync(()=>Model.OpenPackAsync(item.SourceId,project));
+                    await RunAsync(()=>Model.OpenPackAsync(item,project,filter));
                 }
                 var b=new Button{Content=body,Padding=new Thickness(0),Margin=new Thickness(0),HorizontalContentAlignment=HorizontalAlignment.Stretch,
-                    Background=Brushes.Transparent,ToolTip=Phrase($"{name}\n静态网格 {item.Meshes}    组合蓝图 {item.Blueprints}\n预览覆盖 {item.Images} / {total}")};
-                if(item.SourceId==lastPack)prior=b;
+                    Background=Brushes.Transparent,ToolTip=details+"\n"+(item.Counts.GetValueOrDefault("model")>0?TextOf("三维模型")+"  "+item.Counts["model"]+"\n":"")+Phrase($"{name}\n静态网格 {item.Meshes}    组合蓝图 {item.Blueprints}\n预览覆盖 {item.Images} / {total}")};
+                if(item.PackId==lastPack)prior=b;
                 System.Windows.Automation.AutomationProperties.SetName(b,Phrase($"{name}，查看 {total} 件物件"));
                 b.Click+=async (_,_)=>await Go(false);
                 var card=new StackPanel{Margin=new Thickness(8,0,8,14)};
@@ -128,11 +177,27 @@ public partial class MainWindow
                     return action;
                 }
                 actions.Children.Add(Action(TextOf("工程目录"),async (_,_)=>await Go(true)));
+                var breakdown=Action(TextOf("构成"),(sender,_)=>{
+                    var target=(Button)sender;
+                    var menu=new ContextMenu{PlacementTarget=target};
+                    foreach(var pair in item.Counts.OrderByDescending(k=>k.Value))
+                    {
+                        var row=new MenuItem{Header=Tile.TypeName(pair.Key)+"   "+pair.Value};
+                        row.Click+=async (_,_)=>await Go(pair.Key is not ("staticMesh" or "blueprint" or "model" or "image"),pair.Key);
+                        menu.Items.Add(row);
+                    }
+                    menu.IsOpen=true;
+                });
+                breakdown.ToolTip=details;
+                actions.Children.Add(breakdown);
                 if(item.Pinned)actions.Children.Add(Action(TextOf("恢复自动"),async (_,_)=>await RunAsync(async ()=>{
                     await Model.PinCoverAsync(item,null);
                     await StartPacksAsync();
                 })));
-                var description=Text(Phrase($"{item.Images} 件有图"),12);
+                actions.Children.Add(Action(TextOf("管理"),async (_,_)=>await RunAsync(()=>PackSettingsAsync(item.SourceId,item))));
+                var description=Text(total==0?TextOf("资源包"):item.Images==1 && IsEnglish?"1 preview":Phrase($"{item.Images} 件有图"),12);
+                description.TextWrapping=TextWrapping.NoWrap;
+                description.TextTrimming=TextTrimming.CharacterEllipsis;
                 description.Margin=new Thickness(2,0,0,0);
                 description.Foreground=(Brush)FindResource("Subtle");
                 jobs.Add((item,image,badge,description));
@@ -165,6 +230,7 @@ public partial class MainWindow
                         job.Tag.VerticalAlignment=VerticalAlignment.Bottom;
                     }
                     job.Caption.Text=label+"   ·   "+job.Caption.Text;
+                    job.Caption.ToolTip=job.Caption.Text;
                 }
                 catch(OperationCanceledException){throw;}
                 catch(Exception) when(!cts.IsCancellationRequested)

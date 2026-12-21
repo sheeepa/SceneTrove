@@ -33,14 +33,15 @@ public partial class MainWindow
     {
         ShowSearchMode();
         SyncIntent();
+        WorkshopButton.Visibility=Visible(Model.CanProduce);
         ComponentButton.Visibility=Visible(Model.CanManagePacks);
         ImportLog.Visibility=Visible(Model.CanImport);
         FileReview.Visibility=Visible(Model.FileTransferAvailable);
         FileReview.IsEnabled=Model.Online && !Model.Saving && !Model.PendingRefresh;
         PacksButton.Visibility=Visible(Model.Local);
-        FindSimilar.Visibility=Visible(Model.SupportsPictures && Model.Detail?.Evidence.Contains("embedded")==true
-            && Model.Detail.Item.Kind is "staticMesh" or "blueprint");
-        PinCurrent.Visibility=Visible(Model.Local && Model.Detail?.Evidence.Contains("embedded")==true);
+        FindSimilar.Visibility=Visible(Model.SupportsPictures && Model.Detail?.Evidence.Any(v=>v is "embedded" or "simplified" or "rendered" or "decoded" or "mapped")==true
+            && Model.Detail?.Item.Kind is "staticMesh" or "blueprint" or "model" or "image");
+        PinCurrent.Visibility=Visible(Model.Local && Model.Detail?.Evidence.Any(v=>v is "embedded" or "simplified" or "rendered" or "decoded" or "mapped")==true);
         ViewSwitch.Visibility=Visible(Model.Local);
         ViewSwitch.Content=Model.ProjectView?TextOf("返回选材视图"):TextOf("查看工程文件");
         var desk=Model.Desk;
@@ -53,8 +54,8 @@ public partial class MainWindow
         var available=Model.Folders.Sum(x=>(long)x.Count);
         BasketButton.Badge=(desk?.Basket.Length??0).ToString("N0");
         FavoritesButton.Badge=(desk?.Favorites.Length??0).ToString("N0");
-        PacksButton.Badge=Model.ProjectView?null:Model.Folders.Count(x=>x.Count>0).ToString("N0");
-        AllButton.Badge=Model.ProjectView?null:available.ToString("N0");
+        PacksButton.Badge=Model.Local?Model.Sources.Sum(s=>s.PackCount).ToString("N0"):null;
+        AllButton.Badge=Model.ProjectView?null:(Model.Local?Model.Sources.Sum(s=>(long)s.Selectable):available).ToString("N0");
         PacksButton.Active=packs;
         ViewSwitch.Active=!packs && Model.ProjectView;
         AllButton.Active=!packs && !Model.ProjectView && view.SourceIds.Length==0 && view.Collection==null;
@@ -73,7 +74,7 @@ public partial class MainWindow
         ViewTitle.Text=view.Collection switch
         {
             "basket"=>TextOf("选材篮"),"favorites"=>TextOf("收藏"),_=>view.SourceIds.Length==0?Model.ProjectView?TextOf("工程文件"):TextOf("全部物件"):
-                Model.LabelFor(view.SourceIds[0])+(view.Folder==null?"":" / "+view.Folder.TrimEnd('/').Split('/').Last())
+                (view.Pack?.Name??Model.LabelFor(view.SourceIds[0]))+(view.Folder==null?"":" / "+view.Folder.TrimEnd('/').Split('/').Last())
         };
         ViewTitle.ToolTip=view.Folder??ViewTitle.Text;
         Widen.Visibility=Visible(Model.Local && (view.SourceIds.Length>0 || view.Collection!=null));
@@ -147,6 +148,7 @@ public partial class MainWindow
 
     static string PackageSummary(PackageInfo p)
     {
+        if(p.Representation!=null)return Workspace.GeometryText(p);
         var mount=p.Mount switch
         {
             "relative"=>TextOf("相对路径推导"),"matched"=>TextOf("路径与包头一致"),"ambiguous"=>TextOf("多个挂载候选"),

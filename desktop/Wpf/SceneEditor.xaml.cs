@@ -53,6 +53,7 @@ public partial class SceneEditor : UserControl
     void ShowState()
     {
         if(!IsInitialized) return;
+        ManifestState();
         int chosen=rows.Count(x=>x.Chosen);
         Counts.Text=Phrase($"确定 {chosen}  ·  备选 {rows.Count-chosen}  ·  篮中 {model.Desk?.Basket.Length??0}");
         Version.Text=current.Revision=="0"?TextOf("未保存草稿"):Phrase($"第 {current.Revision} 版");
@@ -65,6 +66,8 @@ public partial class SceneEditor : UserControl
             Feedback.Text=Stale?TextOf("另一窗口已更新方案。当前编辑仍在本窗口，请核对后重新载入。"):TextOf("当前改动尚未保存");
         }
         CheckPlan.Visibility=SyntheticReview.Visibility=model.Demo?Visibility.Visible:Visibility.Collapsed;
+        WorkshopScene.Visibility=model.CanProduce?Visibility.Visible:Visibility.Collapsed;
+        WorkshopScene.IsEnabled=!busy && !Dirty && !Stale && chosen>0 && !model.PendingRefresh && rows.All(r=>!r.Chosen||r.Tile!=null);
         ReviewTarget.Visibility=model.CanInspect?Visibility.Visible:Visibility.Collapsed;
         ReviewTarget.IsEnabled=model.CanInspect && !busy && !Dirty && !Stale && chosen>0 && !model.PendingRefresh &&
             rows.All(r=>!r.Chosen || r.Tile!=null) && model.Desk!=null;

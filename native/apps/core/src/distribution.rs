@@ -55,9 +55,9 @@ pub fn manage() -> Result<()> {
     #[cfg(feature = "public-beta")]
     if image.version()
         != if cfg!(feature = "light-preview") {
-            "1.0.0-beta.14.preview"
+            "1.0.0-beta.15.preview"
         } else if cfg!(feature = "light-edition") {
-            "1.0.0-beta.14"
+            "1.0.0-beta.15"
         } else if cfg!(feature = "smart-edition") {
             shijing_domain::distribution::SMART_VERSION
         } else {

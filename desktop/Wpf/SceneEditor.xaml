@@ -11,6 +11,8 @@
         <StackPanel DockPanel.Dock="Bottom">
         <WrapPanel Margin="0,12,0,0">
             <Button Name="Save" Style="{StaticResource Primary}" Content="{ll:Word '保存方案'}" Click="SaveClick"/>
+            <Button Name="WorkshopScene" Content="{ll:Word '制作台'}" Click="WorkshopSceneClick" Visibility="Collapsed"/>
+            <Button Name="UsageButton" Content="{ll:Word '来源清单'}" Visibility="Collapsed" Click="UsageClick"/>
             <Button Name="ReviewTarget" Visibility="Collapsed" Content="{ll:Word '选择工程并预查…'}" Click="TargetClick"
                     ToolTip="{ll:Word '选择 .uproject，只检查已保存的确定项。不会启动引擎或写入工程。'}"/>
             <Button Name="CheckPlan" Content="{ll:Word '预查 NightStreet'}" Click="ReviewClick"/>
@@ -33,6 +35,11 @@
         </StackPanel>
         <ScrollViewer Name="EditorScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
+        <StackPanel Name="UsageBlock" Visibility="Collapsed" Margin="0,0,0,8">
+            <TextBox Name="UsagePreview" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="185" VerticalScrollBarVisibility="Auto"
+                     AutomationProperties.Name="{ll:Word '脱敏预览'}"/>
+            <Button Name="SaveUsage" Content="{ll:Word '保存此脱敏清单'}" HorizontalAlignment="Right" Click="SaveUsageClick"/>
+        </StackPanel>
         <TextBlock Text="{ll:Word '方案名称'}" Style="{StaticResource Label}"/>
         <TextBox AutomationProperties.Name="{ll:Word '方案名称'}" x:Name="Title" TextChanged="Changed" MaxLength="40"/>
         <TextBlock Text="{ll:Word '选择理由与缺项备忘'}" Style="{StaticResource Label}" Margin="9,9,0,4"/>

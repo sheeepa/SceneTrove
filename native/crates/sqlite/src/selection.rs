@@ -18,7 +18,7 @@ fn ids(tx: &Connection, sql: &str) -> Result<Vec<AssetId>> {
         .collect::<rusqlite::Result<_>>()
         .map_err(db)
 }
-fn scene(tx: &Connection, id: &str) -> Result<Scene> {
+pub(super) fn scene(tx: &Connection, id: &str) -> Result<Scene> {
     let (title, revision, note, project_file) = tx
         .query_row(
             "SELECT title,revision,note,project_file FROM scenes WHERE id=?",

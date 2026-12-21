@@ -202,3 +202,27 @@ pub(crate) fn memory_available() -> Result<u64> {
     unsafe { GlobalMemoryStatusEx(&mut m) }.map_err(|_| Error::Blocked)?;
     Ok(m.ullAvailPageFile)
 }
+
+/// Restrict a new, one-request validator. It cannot send requests before its input pipe is opened.
+pub(super) fn validation_job(child: &Child) -> Result<OwnedHandle> {
+    let handle = supervise(child)?;
+    let job = HANDLE(handle.as_raw_handle());
+    let mut limit = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+    limit.BasicLimitInformation.ActiveProcessLimit = 1;
+    limit.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        | JOB_OBJECT_LIMIT_ACTIVE_PROCESS
+        | JOB_OBJECT_LIMIT_PROCESS_MEMORY;
+    limit.ProcessMemoryLimit = 96 * 1024 * 1024;
+    // The fresh job has a single owner and no inheritable handles. This constrains
+    // process count and private memory, not arbitrary third-party filesystem access.
+    unsafe {
+        SetInformationJobObject(
+            job,
+            JobObjectExtendedLimitInformation,
+            std::ptr::from_ref(&limit).cast(),
+            size_of_val(&limit) as u32,
+        )
+        .map_err(|_| Error::Blocked)?;
+    }
+    Ok(handle)
+}

@@ -19,7 +19,10 @@ public sealed partial class Workspace
         if(!Matches())throw new CoreError("RevisionConflict",TextOf("确定项已更新，请重新读取方案。"));
         var response=await service.InspectAsync(scene.SceneId,scene.Revision,descriptor,lifetime.Token);
         if(!Matches() || response.SceneId!=scene.SceneId || response.Revision!=scene.Revision ||
-            !response.Approved.SequenceEqual(ids) || !response.ReadOnly || response.Ledger.Length==0 ||
+            !response.Approved.SequenceEqual(ids) || !response.ReadOnly || (response.Ledger.Length==0 &&
+                (response.Conversion==null || !response.Conversion.Select(c=>c.AssetId).SequenceEqual(ids))) ||
+            (response.Conversion is {Length:>0} pending && (response.Status=="needsValidation" ||
+                response.Estimate!=null || pending.Any(c=>!ids.Contains(c.AssetId)))) ||
             response.Status is not ("blocked" or "conflict" or "needsValidation"))
             throw new CoreError("RevisionConflict",TextOf("预查依据已变化，请重新读取方案。"));
         return response;

@@ -1,6 +1,6 @@
 //! Small RGB fixture codec. Keep only verified PNG container bytes through IEND.
 const MAGIC: &[u8] = b"\x89PNG\r\n\x1a\n";
-fn crc(bytes: &[u8]) -> u32 {
+pub(super) fn crc(bytes: &[u8]) -> u32 {
     static TABLE: std::sync::LazyLock<[u32; 256]> = std::sync::LazyLock::new(|| {
         std::array::from_fn(|i| {
             (0..8).fold(i as u32, |v, _| {
@@ -16,7 +16,7 @@ fn crc(bytes: &[u8]) -> u32 {
         .iter()
         .fold(!0u32, |v, b| TABLE[((v as u8) ^ b) as usize] ^ (v >> 8))
 }
-fn chunk(out: &mut Vec<u8>, tag: &[u8; 4], data: &[u8]) {
+pub(super) fn chunk(out: &mut Vec<u8>, tag: &[u8; 4], data: &[u8]) {
     out.extend((data.len() as u32).to_be_bytes());
     let start = out.len();
     out.extend(tag);
@@ -42,6 +42,9 @@ pub fn encode(width: u32, height: u32, pixels: &[[u8; 3]]) -> Option<Vec<u8>> {
         data.push(0);
         data.extend(row.as_flattened());
     }
+    finish(out, data)
+}
+pub(super) fn finish(mut out: Vec<u8>, data: Vec<u8>) -> Option<Vec<u8>> {
     let mut compressed = vec![0x78, 1];
     let chunks = data.chunks(65535);
     let count = chunks.len();

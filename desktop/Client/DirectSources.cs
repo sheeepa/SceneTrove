@@ -16,7 +16,7 @@ internal sealed record Piece(Split File,DownloadCatalog.Source[] Sources,string?
 
 public sealed partial class DownloadCatalog
 {
-    const string Tag="v1.0.0-beta.14";
+    const string Tag="v1.0.0-beta.15";
     string? repository;
     string? runtimeDirectory;
     internal bool Separated=>runtimeDirectory!=null;

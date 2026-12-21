@@ -25,7 +25,7 @@ public sealed partial class DownloadCatalog
             PropertyNamingPolicy=JsonNamingPolicy.CamelCase,RespectNullableAnnotations=true,
             RespectRequiredConstructorParameters=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow
         });
-        if(data is not {Version:"1.0.0-beta.14"})throw new InvalidDataException();
+        if(data is not {Version:"1.0.0-beta.15"})throw new InvalidDataException();
         return new(data.Sources);
     }
 

@@ -28,7 +28,7 @@ body:
     id: environment
     attributes:
       label: "系统与拾景版本 / Windows and app version"
-      placeholder: "例如 Windows 11、beta.14 安装版。版本未知可填“不确定”。"
+      placeholder: "例如 Windows 11、beta.15 安装版。版本未知可填“不确定”。"
     validations:
       required: true
   - type: textarea

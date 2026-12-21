@@ -65,6 +65,10 @@ impl Library {
         if enabled {
             care.presence.present(&link)?;
         }
-        care.states.set(&link, to, op)
+        care.states.set(&link, to, op)?;
+        if let Some(scanner) = &self.scanner {
+            scanner.forget(id)?;
+        }
+        Ok(())
     }
 }

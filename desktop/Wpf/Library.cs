@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Shijing.Contracts;
+using Shijing.Presentation;
 
 namespace Shijing.Wpf;
 
@@ -31,6 +32,7 @@ public partial class MainWindow
             if(Model.Storage() is {} size)
                 box.Children.Add(Text(Phrase($"主库 {size.Catalog/1048576d:N1} MiB    索引缓存 {size.Derived/1048576d:N1} MiB    磁盘可用 {size.Free/1073741824d:N1} GiB"),13));
         }
+        if(Model.CanUseExtensions)box.Children.Add(ActionButton(TextOf("管理只读扩展"),ExtensionsClick));
         var active=Model.Sources.Where(s=>s.State!="disabled").ToArray();
         var detached=Model.Sources.Where(s=>s.State=="disabled").ToArray();
         box.Children.Add(Text(Phrase($"已链接的目录   {active.Length}"),20));
@@ -49,6 +51,9 @@ public partial class MainWindow
             else if(item.State=="active" && item.Phase!="scanning")
                 buttons.Children.Add(ActionButton(item.CanContinue?TextOf("继续处理"):TextOf("重新扫描"),
                     async (_,_)=>{w.Close();await RunAsync(()=>Model.ResumeSourceAsync(item));}));
+            if(item.State=="active")buttons.Children.Add(ActionButton(TextOf("管理资产包"),async (_,_)=>{
+                w.Close();await RunAsync(()=>PackSettingsAsync(item.SourceId));
+            }));
             if(item.State!="active")buttons.Children.Add(ActionButton(TextOf("重新连接"),async (_,_)=>{
                 w.Close();
                 await AskReconnectAsync(item);
@@ -127,7 +132,7 @@ public partial class MainWindow
             _=>TextOf("无法确认目录边界。")
         };
         if(note!="")box.Children.Add(Text(note));
-        var w=Sheet(TextOf("拾景 · 核对来源"),550,420,box);
+        var w=Sheet(TextOf("拾景 · 核对来源"),576,500,box);
         bool submitted=false;
         w.Closed+=async (_,_)=>{
             if(submitted) return;
@@ -135,6 +140,13 @@ public partial class MainWindow
             catch(Exception){Model.Notify(TextOf("已关闭，未发送确认。"));}
         };
         var buttons=new WrapPanel();
+        var single=new CheckBox{Content=TextOf("将整个目录作为一个包"),Margin=new Thickness(5,4,5,8)};
+        var watch=new CheckBox{Content=TextOf("自动检查新增和变化的资产"),IsChecked=true,Margin=new Thickness(5,0,5,10)};
+        if(state.Relation is "Distinct" or "SameName")
+        {
+            box.Children.Add(Text(TextOf("默认自动识别多个资产包，不移动原件。"),13));
+            box.Children.Add(single);box.Children.Add(watch);
+        }
         box.Children.Add(buttons);
         if(state.Relation is "Distinct" or "SameName")
         {
@@ -143,10 +155,19 @@ public partial class MainWindow
                 submitted=true;
                 w.Close();
                 await RunAsync(async ()=>{
+                    var first=Model.Sources.All(s=>s.State!="active");
+                    var draft=draftRevision;
                     var id=await Model.LinkSourceAsync(state);
+                    if(single.IsChecked==true)
+                        await Model.ApplyPacksAsync(Workspace.PackEdit(await Model.ReadPackSettingsAsync(id),"single"),true);
+                    if(watch.IsChecked!=true)
+                        await Model.ApplyPacksAsync(Workspace.PackEdit(await Model.ReadPackSettingsAsync(id),"manual"),true);
                     deferred=true;
                     UpdateTools();
                     await Model.ScanAsync(id);
+                    if(first && draft==draftRevision && IsLoaded && Query.Text.Length==0 &&
+                        Model.Detail==null && Model.Sources.Any(s=>s.SourceId==id && s.PackCount>1 && !s.CanContinue))
+                        await StartPacksAsync();
                 });
             });
             confirm.Style=(Style)FindResource("Primary");

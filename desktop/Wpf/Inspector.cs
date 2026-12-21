@@ -25,6 +25,19 @@ public partial class MainWindow
         }
         else DetailPosition.Text=TextOf("物件详情");
     }
+    void ChooseUnit(object sender,RoutedEventArgs e)
+    {
+        if(Model.Detail?.Item is not {} item || !Model.MaySetUnit)return;
+        var menu=new ContextMenu{PlacementTarget=SourceUnit};
+        foreach(var unit in new[]{"","mm","cm","m","in","ft"})
+        {
+            var action=new MenuItem{Header=unit==""?TextOf("单位未知"):unit,
+                IsCheckable=true,IsChecked=unit==Model.Package?.Representation?.Unit};
+            action.Click+=async(_,_)=>await RunAsync(()=>Model.SetUnitAsync(item,unit));
+            menu.Items.Add(action);
+        }
+        menu.IsOpen=true;
+    }
     void UpdateInspector(bool active)
     {
         ShowInspectorState();
@@ -32,10 +45,14 @@ public partial class MainWindow
         var asset=detail.Item;
         var tile=new Tile(asset);
         var desk=Model.Desk;
-        Facts.Text=tile.Type+(tile.Selectable?"   ·   "+tile.Role:"");
+        Facts.Text=tile.Type+(Model.Package is {Representation:not null} data?"   ·   "+Workspace.FormatStatus(data.Status):tile.Selectable?"   ·   "+tile.Role:"");
+        ValidateItem.Visibility=Visible(Model.CanUseExtensions);
+        RelationsButton.Visibility=Visible(Model.CanLinkItems);
+        SourceCreditsButton.Visibility=Visible(Model.CanRegister);
+        SourceUnit.Visibility=Visible(Model.MaySetUnit);
         Dimensions.Text=Workspace.DimensionsOf(asset,Model.Package);
         string preview=Workspace.PreviewInfo(detail);
-        PreviewEvidence.Text=asset.Components is int n?preview+Phrase($"\n{n} 个网格组件 · 完整性待验证"):preview;
+        PreviewEvidence.Text=Model.Package?.Representation==null && asset.Components is int n?preview+Phrase($"\n{n} 个网格组件 · 完整性待验证"):preview;
         PackageEvidence.Text=Model.Package is {} package?PackageSummary(package):"";
         PackageEvidence.Visibility=Visible(PackageEvidence.Text!="");
         var parent=asset.ObjectKey.LastIndexOf('/');

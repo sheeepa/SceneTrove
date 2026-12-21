@@ -21,8 +21,9 @@ impl HealthRead for Database {
                 else {stats.skipped+=n;}
                 stats.reasons.insert(why,n);
             }
-            let mut entries=tx.prepare("SELECT a.object_key,a.kind,p.status,p.engine,p.candidate,p.mount,d.reason,d.png_digest IS NOT NULL
-                FROM readable a LEFT JOIN packages p ON p.asset_id=a.id AND p.evidence=a.evidence AND p.revision=a.revision AND p.parser=?
+            let mut entries=tx.prepare("SELECT a.object_key,a.kind,coalesce(p.status,f.status),coalesce(p.engine,f.format),p.candidate,p.mount,d.reason,d.png_digest IS NOT NULL,m.physical
+                FROM readable a LEFT JOIN album_members m ON m.asset_id=a.id LEFT JOIN packages p ON p.asset_id=a.id AND p.evidence=a.evidence AND p.revision=a.revision AND p.parser=?
+                LEFT JOIN exchange f ON f.asset_id=a.id AND f.revision=a.revision
                 LEFT JOIN derivations d ON d.asset_id=a.id AND d.evidence=a.evidence AND d.revision=a.revision AND d.generator=?
                 WHERE a.source_id=?").map_err(db)?;
             let mut iter=entries.query(params![PARSER,GENERATOR,id.0]).map_err(db)?;
@@ -37,26 +38,26 @@ impl HealthRead for Database {
                 stats.selectable+=usize::from(selectable);
                 stats.pending+=usize::from(status.is_empty()||reason.is_empty());
                 match status.as_str(){
-                    "matched"=>stats.matched+=1,
+                    "matched"|"ready"=>stats.matched+=1,
                     "levelOwned"=>stats.level_owned+=1,
                     ""=>(),
                     _=>{stats.unknown+=1;*stats.reasons.entry(status).or_default()+=1}
                 }
                 if !preview && !reason.is_empty(){*stats.reasons.entry(reason).or_default()+=1}
                 if mount=="conflict"{stats.conflict+=1;}
-                else if !matches!(mount.as_str(),"matched"|"relative"){stats.uncertain_mount+=1;}
-                if !target.is_empty(){*mounts.entry(target.to_lowercase()).or_insert(0usize)+=1;}
+                else if shijing_domain::representation::Format::candidate(&key)==Some(shijing_domain::representation::Format::Unreal) && !matches!(mount.as_str(),"matched"|"relative"){stats.uncertain_mount+=1;}
+                if !target.is_empty(){*mounts.entry((value(8)?,target.to_lowercase())).or_insert(0usize)+=1;}
                 let g=stats.groups.entry((engine,kind)).or_default();
                 g.files+=1;g.previews+=usize::from(preview);g.selectable+=usize::from(selectable);
             }
             stats.conflict+=mounts.values().filter(|&&n|n>1).sum::<usize>();
             let mut unresolved=HashSet::new();
-            let mut edges=tx.prepare("SELECT e.asset_id,e.path FROM package_edges e JOIN packages p ON p.asset_id=e.asset_id
+            let mut edges=tx.prepare("SELECT e.asset_id,e.path,coalesce(m.physical,'') FROM package_edges e LEFT JOIN album_members m ON m.asset_id=e.asset_id JOIN packages p ON p.asset_id=e.asset_id
                 JOIN readable a ON a.id=p.asset_id AND a.evidence=p.evidence AND a.revision=p.revision
                 WHERE a.source_id=? AND p.parser=? AND e.soft=0 AND e.path LIKE '/Game/%'").map_err(db)?;
-            for edge in edges.query_map(params![id.0,PARSER],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?))).map_err(db)?{
-                let (item,path)=edge.map_err(db)?;
-                if mounts.get(&path.to_lowercase())!=Some(&1){unresolved.insert(item);}
+            for edge in edges.query_map(params![id.0,PARSER],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?))).map_err(db)?{
+                let (item,path,physical)=edge.map_err(db)?;
+                if mounts.get(&(physical,path.to_lowercase()))!=Some(&1){unresolved.insert(item);}
             }
             stats.unresolved=unresolved.len();
             stats.stale=tx.query_row("SELECT count(*) FROM corrections c JOIN assets a ON a.id=c.asset_id

@@ -84,7 +84,9 @@ impl SourceProbe for WindowsSources {
             {
                 plugin |= n.to_lowercase().ends_with(".uplugin");
                 chosen.descriptor_count += 1;
-            } else if n.to_lowercase().ends_with(".uasset") || n.to_lowercase().ends_with(".umap") {
+            } else if shijing_domain::representation::Format::candidate(&n)
+                .is_some_and(shijing_domain::representation::Format::enabled)
+            {
                 chosen.loose += 1;
             }
         }

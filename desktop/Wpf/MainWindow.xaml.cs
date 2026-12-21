@@ -73,7 +73,7 @@ public partial class MainWindow : Window
             if (e.PropertyName == nameof(Model.Online) && !Model.Online) Cache.Clear();
             if (e.PropertyName != nameof(Model.Page)) return;
             SyncIntent();
-            if(Model.Page==null)HidePacks();
+            if(Model.Page==null)HidePacks(false);
             if (Model.Page == null) Scroll?.ScrollToTop();
             Previous.IsEnabled = Model.Page?.Offset > 0;
             Next.IsEnabled = Model.Page?.NextCursor != null;

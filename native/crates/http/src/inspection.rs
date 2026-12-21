@@ -55,6 +55,8 @@ impl Api {
             revision,
             &request.descriptor,
         )?;
+        let conversion=report.conversion.into_iter().map(|a|json!({"assetId":a.id.0,"name":a.name,
+                "format":shijing_domain::representation::Format::candidate(&a.key).map(|f|f.name())})).collect::<Vec<_>>();
         let t = report.info;
         let failure = report
             .issue
@@ -75,7 +77,7 @@ impl Api {
             .map(|(n, v)| json!({"name":n,"enabled":v}))
             .collect::<Vec<_>>();
         Ok(
-            json!({"sceneId":request.scene_id,"revision":revision.to_string(),"readOnly":true,
+            json!({"sceneId":request.scene_id,"revision":revision.to_string(),"readOnly":true,"conversion":conversion,
             "scopeEpoch":report.version.scope.to_string(),"catalogRev":report.version.catalog.to_string(),
             "approved":report.approved.into_iter().map(|k|k.0).collect::<Vec<_>>(),
             "name":t.name,"engine":format!("{}.{}",t.engine.0,t.engine.1),

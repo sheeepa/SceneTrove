@@ -162,7 +162,11 @@ fn words(s: &str) -> String {
 fn describe(a: &Asset, correction: Option<&String>, axes: [Option<u32>; 3]) -> String {
     let mut text = correction.map_or_else(|| words(&a.name), |s| s.replace("<|", "＜|"));
     if let Some(n) = a.components {
-        text.push_str(&format!("\n蓝图组件数 {n}"));
+        if a.kind == "model" {
+            text.push_str(&format!("\n网格实例数 {n}"));
+        } else {
+            text.push_str(&format!("\n蓝图组件数 {n}"));
+        }
     }
     if let [Some(x), Some(y), Some(z)] = axes {
         text.push_str(&format!(

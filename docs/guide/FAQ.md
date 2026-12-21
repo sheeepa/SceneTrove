@@ -4,15 +4,15 @@
 
 ## 下载了一堆文件，应该点哪个？
 
-普通安装只需要 [Shijing-Setup.exe](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe)。便携 ZIP 请先完整解压，再运行 `Try/Shijing.Wpf.exe`。下载了 Source code 的话，请回到安装版链接。无需逐个下载 `.sjruntime` 或模型文件。
+普通安装只需要 [Shijing-Setup.exe](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Shijing-Setup.exe)。便携 ZIP 请先完整解压，再运行 `Try/Shijing.Wpf.exe`。下载了 Source code 的话，请回到安装版链接。无需逐个下载 `.sjruntime` 或模型文件。
 
 ## Windows 提示未知发布者怎么办？
 
-这个测试版还没有代码签名。请从[官方发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.14)核对版本和 [SHA-256](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/SHA256SUMS.txt)。无法确认来源或公司策略阻止时，先停止安装并咨询管理员。
+这个测试版还没有代码签名。请从[官方发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.15)核对版本和 [SHA-256](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/SHA256SUMS.txt)。无法确认来源或公司策略阻止时，先停止安装并咨询管理员。
 
 ## 装好只有空窗口，没有素材？
 
-拾景管理你自己的 UE 素材，[截图中的 Poly Haven 物件](CREDITS.md)来自单独制作的演示库，不随安装包提供。拾景不直接读取 glTF 文件。选择「仅链接目录」添加一个已解压的资产包。资料库用另一个空目录存放。看到「全部物件」里的缩略图就可以按名字查了。[看操作截图](START.md)
+请先链接一个已解压的模型、图片或 UE 资产目录。[Poly Haven 截图](CREDITS.md)中的模型不随软件提供。glTF 需要保留对应 .bin 和纹理的相对路径。选择「全部物件」，先用文件名试一次。[安装图解](START.md)
 
 ## 能下载本体，为什么智能搜索下载到一半停了？
 
@@ -41,6 +41,14 @@
 ## 能按名字找到，为什么描述搜不到？
 
 先看「后台任务」中已可搜索的数量，再检查当前目录和筛选范围。已扫描的物件可能还没建完索引。清除排除条件，用最简短的主体词重试。仍不理想时试试参考图，或者直接用「名称路径」。缺图、复杂否定和局部零件都可能影响结果。
+
+## 为什么模型缺图，或者只看到配套贴图？
+
+先检查配套文件是否齐全、是否仍在链接范围内。打开「查看工程文件」核对未解析项与配套贴图。压缩扩展、特殊 FBX、部分动画和复杂材质可能不受支持。请查看[格式表](FEATURES.md)。
+
+## 制作台为什么不能撤回？
+
+先在「记录与恢复」核对现场。有人修改了输出、添加文件、把结果链接回图库或占用了目标位置时，拾景可能拒绝移动。请保留目录和回执，避免重复写入或删除原件。
 
 ## 图片导入失败，或者搜索不是我想要的颜色？
 

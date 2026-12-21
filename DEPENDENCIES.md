@@ -7,7 +7,7 @@ The Apache-2.0 grant covers original project code. Upstream terms remain in forc
 ## 源码与许可获取 / Source availability
 
 - Mozilla Public License 2.0 覆盖的 certifi 2026.11.20 和 tqdm 4.70.1 文件以源代码形式随组件提供。对应的源文件、CA 数据、原始许可和附属声明也随第三方声明压缩包提供。解压后查看 CoveredSource/certifi、CoveredSource/tqdm 和 Notices/MPL-2.0.txt。上游的 MIT 部分继续遵守 MIT 条款。
-- The exact certifi and tqdm source files used in the component are provided under their applicable MPL-2.0 and MIT terms, including the CA bundle. Obtain them at no additional charge from CoveredSource in [the notices archive](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Third-Party-Notices.zip), or in python/packages inside the installed Search component. See [MPL 2.0](https://www.mozilla.org/MPL/2.0/) and the upstream notices.
+- The exact certifi and tqdm source files used in the component are provided under their applicable MPL-2.0 and MIT terms, including the CA bundle. Obtain them at no additional charge from CoveredSource in [the notices archive](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Third-Party-Notices.zip), or in python/packages inside the installed Search component. See [MPL 2.0](https://www.mozilla.org/MPL/2.0/) and the upstream notices.
 - Rust 使用锁定的 Cargo 版本。见 Notices/Components.txt、Notices/Rust 和仓库 native/Cargo.lock。对应版本与来源见下表。SQLite 使用 libsqlite3-sys 附带源码，[SQLite](https://www.sqlite.org/copyright.html) 及绑定库各自适用原条款。
 - Windows Desktop and .NET 10.0.16 ship with upstream terms in Notices/DotNet. [Runtime](https://github.com/dotnet/runtime/tree/v10.0.16) · [WPF](https://github.com/dotnet/wpf/tree/v10.0.16) · [CommunityToolkit.Mvvm](https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.2) 8.4.2, see Notices/MVVM.
 - Search uses [CPython 3.13.4](https://www.python.org/downloads/release/python-3134/), PyTorch CPU and dependencies. Notices/AI/Index.txt lists original notices and provenance. NumPy's license includes the OpenBLAS and GCC runtime terms. Image library and SSL notices are included. This software is based in part on the work of the Independent JPEG Group. See the supplied Pillow and IJG notices. The exact libwebp minor version is not established.
@@ -132,4 +132,4 @@ Cargo.lock records the source checksums. The release may include notices for bui
 
 ## Optional upstream files
 
-See [Components.json](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Components.json) for model and runtime identities. The compatibility metadata for an optional local GPU pack is not a distribution of CUDA or a device driver.
+See [Components.json](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.15/Components.json) for model and runtime identities. The compatibility metadata for an optional local GPU pack is not a distribution of CUDA or a device driver.

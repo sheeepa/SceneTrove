@@ -42,6 +42,8 @@ impl SearchMode {
 pub struct ScopeSpec {
     pub objects_only: bool,
     pub sources: Vec<SourceId>,
+    /// None means all packs; an explicitly empty set never widens a query.
+    pub packs: Option<Vec<(String, u64)>>,
     pub name: String,
     pub kind: Option<String>,
     pub max_height_mm: Option<u32>,
@@ -68,7 +70,7 @@ pub enum Visibility {
 }
 
 pub fn selection_item(key: &str, kind: &str) -> bool {
-    matches!(kind, "staticMesh" | "blueprint")
+    matches!(kind, "staticMesh" | "blueprint" | "model" | "image")
         && !key
             .rsplit_once('.')
             .is_some_and(|(_, e)| e.eq_ignore_ascii_case("umap"))

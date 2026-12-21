@@ -76,9 +76,10 @@ public partial class Comparison : UserControl
             var package=await model.InspectPackageAsync(tile.Asset);
             var bitmap=await image;
             if(!Current)return;
-            var info=package==null?TextOf("暂无包内几何记录"):string.Join("\n",Workspace.GeometryText(package).Split('\n').Skip(2))+
+            var info=package==null?TextOf("暂无包内几何记录"):package.Representation!=null?
+                string.Join("\n",Workspace.GeometryText(package).Split('\n').Skip(2).Take(3)):string.Join("\n",Workspace.GeometryText(package).Split('\n').Skip(2))+
                 "\n"+(package.Engine.Length==0?TextOf("来源版本未知"):"UE "+package.Engine);
-            target.Content=new Slot(id,tile.Asset.Name,tile.Origin,tile.Type+"   ·   "+tile.Role,
+            target.Content=new Slot(id,tile.Asset.Name,tile.Origin,tile.Type+"   ·   "+(package?.Representation!=null?Workspace.FormatStatus(package.Status):tile.Role),
                 Workspace.DimensionsOf(tile.Asset,package),info,bitmap==null?TextOf("暂无预览"):"",bitmap,
                 !model.Local || tile.Selectable);
             Sync();

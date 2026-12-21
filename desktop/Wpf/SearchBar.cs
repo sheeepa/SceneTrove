@@ -63,7 +63,7 @@ public partial class MainWindow
         string scope=filter.Collection switch
         {
             "basket"=>TextOf("选材篮"),"favorites"=>TextOf("收藏"),
-            _ when filter.SourceIds.Length>0=>string.Join(" · ",filter.SourceIds.Select(Model.LabelFor))+
+            _ when filter.SourceIds.Length>0=>(filter.Pack?.Name??string.Join(" · ",filter.SourceIds.Select(Model.LabelFor)))+
                 (filter.Folder!=null?"  ›  "+filter.Folder.TrimEnd('/').Replace("/","  ›  "):""),
             _=>TextOf("所有来源")
         };

@@ -14,11 +14,18 @@ public sealed partial class CoreHost : IInspectionReports
         LocalPaths.ValidateLocal(directory);
         LocalPaths.ValidateLocal(descriptor);
         var project=Path.GetDirectoryName(descriptor)??throw new InvalidDataException();
-        var folder=Path.Combine(directory,"PreflightReports");
         if(!Path.GetExtension(descriptor).Equals(".uproject",StringComparison.OrdinalIgnoreCase) ||
            !Path.GetFileName(directory).Equals("LibraryData",StringComparison.OrdinalIgnoreCase) ||
            Nested(directory,project) || Nested(project,directory))throw new InvalidDataException();
 
+        return SaveLibraryReport("PreflightReports",redactedText);
+    }
+    string SaveLibraryReport(string category,string redactedText)
+    {
+        if(!ReportsAvailable || string.IsNullOrWhiteSpace(redactedText) || Encoding.UTF8.GetByteCount(redactedText)>2*1024*1024 ||
+           !Path.GetFileName(directory).Equals("LibraryData",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
+        LocalPaths.ValidateLocal(directory);
+        var folder=Path.Combine(directory,category);
         // The user cannot supply the output folder or filename. This produces a personal text file,
         // separate from the catalog, receipts, application files, asset roots and selected target.
         LocalPaths.ValidateLocal(folder);

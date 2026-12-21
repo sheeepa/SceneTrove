@@ -32,20 +32,24 @@ impl LinkStore for Database {
         self.read(|tx|{
             let mut result=Vec::new();
             let mut counts=tx.prepare(
-                "SELECT count(*),count(*)-count(p.asset_id),count(*)-count(d.asset_id)
+                "SELECT count(*),count(*)-count(p.asset_id)-count(e.asset_id),count(*)-count(d.asset_id)
                  FROM readable a LEFT JOIN packages p ON p.asset_id=a.id AND p.evidence=a.evidence
                  AND p.revision=a.revision AND p.parser=?1
+                 LEFT JOIN exchange e ON e.asset_id=a.id AND e.revision=a.revision AND e.parser=?4
                  LEFT JOIN derivations d ON d.asset_id=a.id AND d.evidence=a.evidence
-                 AND d.revision=a.revision AND d.generator=?2 WHERE a.source_id=?3"
+                 AND d.revision=a.revision AND d.generator=?2 WHERE a.source_id=?3 AND NOT EXISTS (SELECT 1 FROM pack_limits x WHERE x.source_id=a.source_id AND substr(a.object_key,1,length(x.path))=x.path)"
             ).map_err(db)?;
             for link in sources(tx)? {
                 let mut work=Processing::default();
                 if link.state=="active" {
-                    work.seen=tx.query_row("SELECT seen FROM scans WHERE source_id=? AND revision=? ORDER BY rowid DESC LIMIT 1",
-                        params![link.id.0,link.revision],|r|r.get(0)).optional().map_err(db)?.unwrap_or_default();
+                    (work.packs,work.selectable)=tx.query_row("SELECT count(DISTINCT m.pack_id),coalesce(sum(a.kind IN ('staticMesh','blueprint','model','image')),0)
+                        FROM album_members m JOIN readable a ON a.id=m.asset_id JOIN albums b ON b.id=m.pack_id AND b.live=1 WHERE a.source_id=?",
+                        [&link.id.0],|r|Ok((r.get(0)?,r.get(1)?))).map_err(db)?;
+                    work.seen=tx.query_row("SELECT seen FROM scans WHERE source_id=? ORDER BY rowid DESC LIMIT 1",
+                        [&link.id.0],|r|r.get(0)).optional().map_err(db)?.unwrap_or_default();
                     if link.phase=="complete" {
                         (work.files,work.pending_packages,work.pending_previews)=counts.query_row(
-                            params![shijing_application::packages::PARSER,shijing_application::media::GENERATOR,link.id.0],
+                            params![shijing_application::packages::PARSER,shijing_application::media::GENERATOR,link.id.0,shijing_application::formats::REVISION],
                             |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).map_err(db)?;
                     }
                 }
@@ -95,6 +99,8 @@ impl LinkStore for Database {
                 ],
             )
             .map_err(db)?;
+            tx.execute("INSERT INTO pack_policy VALUES(?,'',1)", [&id.0])
+                .map_err(db)?;
             changed(tx, true)?;
             Ok(id)
         })

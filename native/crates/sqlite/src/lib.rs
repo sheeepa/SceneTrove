@@ -4,11 +4,21 @@ use shijing_application::{AssetRevision, catalog::*};
 use shijing_domain::{AssetId, Error, Result, Revision, SourceId, catalog::*};
 use std::{path::Path, sync::Mutex, time::Duration};
 
+mod albums;
+mod exchange;
+mod extensions;
 mod generations;
 mod index_facts;
+mod memberships;
+mod pack_edits;
 mod projection;
+mod provenance;
+mod recipes;
+mod relations;
+mod units;
 pub mod vectors;
 mod wal;
+mod workshop;
 pub struct Database {
     cache: projection::Cache,
     writer: Mutex<Connection>,
@@ -42,6 +52,15 @@ const STEPS: &[&str] = &[
     include_str!("../migrations/015_covers.sql"),
     include_str!("../migrations/016_index_head.sql"),
     include_str!("../migrations/017_project_file.sql"),
+    include_str!("../migrations/018_albums.sql"),
+    include_str!("../migrations/019_pack_rules.sql"),
+    include_str!("../migrations/020_representations.sql"),
+    include_str!("../migrations/021_units.sql"),
+    include_str!("../migrations/022_provenance.sql"),
+    include_str!("../migrations/023_relations.sql"),
+    include_str!("../migrations/024_validators.sql"),
+    include_str!("../migrations/025_recipes.sql"),
+    include_str!("../migrations/026_workshop.sql"),
 ];
 
 fn configure(cx: &Connection) -> Result<()> {
@@ -115,6 +134,9 @@ fn migrate(cx: &mut Connection, profile: &str, steps: &[&str]) -> Result<()> {
         .map_err(db)?
     {
         return Err(Error::Blocked);
+    }
+    if version < 18 && steps.len() >= 19 {
+        albums::adopt(&tx)?;
     }
     tx.commit().map_err(db)
 }

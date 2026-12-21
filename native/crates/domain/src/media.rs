@@ -12,22 +12,24 @@ impl Origin {
     pub const AUTOMATIC: [Self; 3] = [Self::Showcase, Self::Original, Self::Stage];
 }
 pub fn pack_art(key: &str) -> bool {
-    !key.contains('/')
-        || key.split('/').any(|part| {
-            let part = part.to_lowercase();
-            [
-                "showcase",
-                "preview",
-                "cover",
-                "poster",
-                "banner",
-                "screenshots",
-                "封面",
-                "预览",
-            ]
-            .iter()
-            .any(|label| part.split(['.', ' ', '-', '_']).any(|s| s == *label))
-        })
+    !key.contains('/') || explicit_art(key)
+}
+pub fn explicit_art(key: &str) -> bool {
+    key.split('/').any(|part| {
+        let part = part.to_lowercase();
+        [
+            "showcase",
+            "preview",
+            "cover",
+            "poster",
+            "banner",
+            "screenshots",
+            "封面",
+            "预览",
+        ]
+        .iter()
+        .any(|label| part.split(['.', ' ', '-', '_']).any(|s| s == *label))
+    })
 }
 pub fn showcase(name: &str) -> bool {
     name.to_ascii_lowercase().contains("showcase")

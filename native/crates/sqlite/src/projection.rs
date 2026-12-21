@@ -49,7 +49,11 @@ impl Cache {
             projection_us,
             filter_us: 0,
         };
+        let members = super::packs::members(tx, spec)?;
         for (n, a) in projection.rows.iter().enumerate() {
+            if members.as_ref().is_some_and(|ids| !ids.contains(&a.id.0)) {
+                continue;
+            }
             match spec.visibility(a, SourceState::Active, true, false) {
                 Visibility::Included => found
                     .positions

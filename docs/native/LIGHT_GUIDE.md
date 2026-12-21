@@ -1,4 +1,4 @@
-# 拾景 Shijing · 轻量版 · Windows x64
+# 拾景 Shijing · beta.15 · Windows x64
 
 ## 快速开始
 
@@ -17,6 +17,9 @@
 
 ## 查找和管理
 
+- 链接一个总目录，等待首批结果。打开「资产包」看封面和组成。在「管理」中暂停、改名、排除、拆分、合并或撤销。新增文件需先复制完成，必要时可手动重扫。
+- 保留模型与相对依赖。支持静态 glTF 2.0 / GLB、OBJ / MTL、部分 FBX 7.x 和常用 PNG、JPEG、TGA、EXR、HDR。可对照尺寸、指定未知单位及查看配套贴图。复杂压缩、骨骼与动画可能不受支持。模型读取限主件 48 MiB、累计 96 MiB、50 万个三角形。
+
 - 查看检索模式前先确认智能检索组件已启用。缺少组件时，从本机选择 Shijing-Search-2.sjpack。
 - 点搜索框旁的模式按钮，在名称、快速与深度之间选择。试试「旧木椅」、英文描述，或从一张参考图开始。可修改外观要求，添加类型、尺寸和排除条件。检索可能遗漏或误排，尤其是复杂排除和整件与部件的判断。
 - 先完成的批次可以先搜。「已可搜索 120 / 500 件」表示目前只有 120 件参与智能搜索。没找到时可以按名称查找或等覆盖扩大。暂停保留已核实的进度，重开需重新核对来源和索引。
@@ -25,13 +28,17 @@
 
 ## 选材与工程
 
+- 在详情中登记「来源与许可」，按文件或整包分别核对。通过「关联与版本」比较相似文件、关联和撤销。历史记录不能找回丢失的原件。只读扩展仅接受本机 .sjcheck 数值规则，安装后需另行启用。
+- 打开「制作台」，核对规范、命名和依赖。贴图打包需指定来源通道、Alpha 和方向。确认预览与使用权限后，才在资料库的 WorkshopCopies 新建目录。支持部分 glTF、OBJ 的外链重写。UE 包与带外链的 FBX、GLB 只列建议。每批最多 32 件输入，128 个输出文件，合计 128 MiB。
+- 通过「记录与恢复」核对、继续、撤回或恢复。撤回将本批移入保留区。内容有变或目标被占用时保留现场。不要直接修改工作区内的文件。
+
 - 先将候选加入选材篮，比较两到四件，确定后保存场景方案。重开可继续查看。收藏、选材与更正可在允许时撤销本窗口最近一次操作。
 - 选取已有工程描述文件只做静态依赖预查。检查缺失、冲突和未知项。当前版本不会替你导入 UE、安装插件或修改目标工程。
 
 ## 关闭、卸载与回退
 
 - 关闭窗口前确认任务已保存。升级前建立并核对备份，保留原程序、资料、组件与原始资产。新版安装到独立目录。先在副本上操作。
-- 从 .12、.13.preview 或 .13 升级请用安装器复制已关闭的旧库。在首次授权页选择「从旧资料库复用」，核对并复制旧版中的兼容检索组件。图片说明与显卡加速可在组件中心另选。
+- 从旧版升级请新建独立资料库，重新链接素材。在首次授权页可从旧库复用兼容组件。原有方案和收藏保留在原版。
 - 重新运行对应的安装器，选「卸载」，确认该版安装位置。程序移入保留区，用户资料和新增文件保留。便携版不运行安装卸载，请先核实资料位置。
 - 回退时退出新版，从旧位置运行旧程序，使用配套资料和组件。不要让旧程序写入新版资料。隐私、第三方条款与更新说明见 Notices。
 
@@ -52,6 +59,9 @@
 
 ## Search and sources
 
+- Link a parent folder once. Open Asset packs for covers, counts and controls. Pause or edit individual packs and review automatic changes. Wait for copying to finish before rescanning.
+- Keep relative dependencies together. Static glTF 2.0 / GLB, OBJ / MTL, selected FBX 7.x meshes and common still PNG, JPEG, TGA, EXR and HDR files are supported. Complex compression, skins and animation may be unavailable. Model limits are 48 MiB per primary file, 96 MiB total and 500,000 triangles.
+
 - Check that Smart Search is enabled. If missing, choose Shijing-Search-2.sjpack from this computer.
 - Use the control beside the search box for names, Fast or Deep. Try “worn wooden chair”, a Chinese description or a reference image. Refine the look or filter by type, dimensions and exclusions. Complex exclusions and the distinction between parts and whole objects can be unreliable.
 - Search starts with completed batches. “120 of 500 searchable” means the other 380 items are still waiting. Try names or wait for more coverage. A pause keeps verified progress. Reopening checks the source and index again.
@@ -60,12 +70,16 @@
 
 ## Picks and projects
 
+- Record source permissions and link related versions in Details. Duplicate suggestions never remove originals. History is evidence, not a file backup. Optional local .sjcheck rules must be explicitly enabled.
+- Open Workshop to review project policy, names and dependencies. Check channel inputs, alpha and direction. Only after confirming permissions and the preview will it create a new directory in WorkshopCopies. Selected glTF and OBJ references can be rewritten. UE and externally linked FBX or GLB files are suggestions only. Each batch has a limit of 32 inputs, 128 output files and 128 MiB.
+- History lets you review, resume, withdraw and restore intact batches. Withdrawal moves a batch to a holding area. Preserve the workspace if the contents or destination have changed.
+
 - Add candidates to your basket, compare two to four items, confirm choices and save a scene plan. Reopen the plan to continue. Undo the most recent eligible change to picks, favorites or corrections in this window.
 - Choose a project descriptor for read-only dependency preflight. Check missing, conflicting and unknown items. This version does not import assets, install plugins or change the target project.
 
 ## Closing, uninstalling and going back
 
 - Check task progress before closing. Before an upgrade, create and verify a backup. Keep the original program, data, components and assets. Install separately and work on a copy.
-- For .12, .13.preview or .13, use Setup to copy your closed library first. Choose Reuse from a library when enabling Smart Search. Optional components can be copied separately.
+- Start with a separate new library and relink folders. Reuse compatible components if available. Keep old plans and favorites in the original version.
 - Rerun the matching installer, choose Uninstall and confirm the location. Program files are retained separately. Library data and extra files are preserved. For portable use, check your library location before moving anything.
 - Close the new version, start the previous program from its own folder and use its matching library and components. Keep earlier versions away from newer data. See Notices for privacy, terms and changes.
