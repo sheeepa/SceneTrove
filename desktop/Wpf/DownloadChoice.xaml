@@ -1,0 +1,14 @@
+<UserControl x:Class="Shijing.Wpf.DownloadChoice" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ll="clr-namespace:Shijing.Wpf">
+    <UserControl.Resources><ResourceDictionary Source="/Shijing.Wpf;component/Theme.xaml"/></UserControl.Resources>
+    <StackPanel Margin="0,9,0,0">
+        <DockPanel>
+            <ComboBox Name="Routes" DockPanel.Dock="Left" MinWidth="128" Margin="0,0,12,0"
+                      Style="{StaticResource SearchChoice}" DisplayMemberPath="Name"
+                      AutomationProperties.Name="{ll:Word '下载来源'}" SelectionChanged="Pick"/>
+            <TextBlock Name="Traffic" Foreground="{StaticResource Ink}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+        </DockPanel>
+        <TextBlock Name="Disclosure" Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="20" FontSize="13"
+            Foreground="{StaticResource Subtle}"/>
+    </StackPanel>
+</UserControl>

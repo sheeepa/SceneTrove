@@ -1,0 +1,19 @@
+namespace Shijing.Contracts;
+
+// A location is a selection, never an instruction to import a foreign database.
+public sealed record LibraryChoice(string Folder,string? ExistingId,long FreeBytes);
+
+public interface ILibraryHomes
+{
+    string DefaultParent { get; }
+    LibraryChoice? Current();
+    LibraryChoice Suggest(string parent);
+    LibraryChoice Reconnect(string folder);
+    void Remember(LibraryChoice choice,string connectedId);
+}
+
+public interface ILibraryStorage
+{
+    string Folder { get; }
+    (long Catalog,long Derived,long Free) Sizes();
+}

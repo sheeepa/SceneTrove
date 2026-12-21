@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "CommunityToolkit.Mvvm": {
+        "type": "Transitive",
+        "resolved": "8.4.2",
+        "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
+      },
+      "Shijing.Client": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Contracts": "[1.0.0-beta.14, )"
+        }
+      },
+      "Shijing.Contracts": {
+        "type": "Project"
+      },
+      "Shijing.Presentation": {
+        "type": "Project",
+        "dependencies": {
+          "CommunityToolkit.Mvvm": "[8.4.2, 8.4.2]",
+          "Shijing.Contracts": "[1.0.0-beta.14, )"
+        }
+      }
+    }
+  }
+}

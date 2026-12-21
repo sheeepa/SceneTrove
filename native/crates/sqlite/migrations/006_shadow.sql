@@ -1,0 +1,11 @@
+CREATE TABLE shadow_run(fingerprint BLOB PRIMARY KEY, status TEXT NOT NULL,receipts_verified INTEGER NOT NULL CHECK(receipts_verified=0));
+CREATE TABLE id_map(legacy_id TEXT PRIMARY KEY,new_id TEXT UNIQUE REFERENCES assets(id), fingerprint BLOB NOT NULL REFERENCES shadow_run(fingerprint));
+CREATE TABLE shadow_sources(source_id TEXT PRIMARY KEY REFERENCES sources(id),pack TEXT,engine TEXT,project TEXT,source_type TEXT);
+CREATE TABLE shadow_groups(name TEXT PRIMARY KEY,body TEXT NOT NULL);
+CREATE TABLE shadow_labels(digest TEXT PRIMARY KEY,model TEXT,revision TEXT,original TEXT,correction TEXT);
+CREATE TABLE shadow_covers(pack TEXT PRIMARY KEY,choice TEXT,pinned INTEGER);
+CREATE TABLE shadow_subjects(asset_id TEXT,digest TEXT,version INTEGER,kind TEXT,form TEXT,component TEXT);
+CREATE TABLE shadow_entries(entry_id TEXT PRIMARY KEY,legacy_asset TEXT,old_evidence TEXT);
+CREATE TABLE shadow_issues(kind TEXT,legacy_id TEXT,PRIMARY KEY(kind,legacy_id));
+CREATE TABLE shadow_assets(asset_id TEXT PRIMARY KEY,pack TEXT,raw_type TEXT,old_state TEXT,metadata TEXT);
+ALTER TABLE scenes ADD COLUMN archived INTEGER NOT NULL DEFAULT 0;

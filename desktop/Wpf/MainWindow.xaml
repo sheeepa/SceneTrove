@@ -1,0 +1,465 @@
+<Window x:Class="Shijing.Wpf.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:local="clr-namespace:Shijing.Wpf" xmlns:ll="clr-namespace:Shijing.Wpf" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="{ll:Word '拾景  ·  原生体验'}" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}"
+ FontFamily="{DynamicResource StudioFont}" FontSize="14" Width="1400" Height="920" MinWidth="600" MinHeight="320"
+ WindowStartupLocation="CenterScreen" UseLayoutRounding="True" PreviewKeyDown="OnKey">
+    <Window.Resources>
+        <ResourceDictionary Source="/Shijing.Wpf;component/Theme.xaml"/>
+    </Window.Resources>
+    <Grid Name="Shell">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Name="Toolbar" Background="{StaticResource Panel}" Height="60" LastChildFill="True">
+            <local:StudioButton x:Name="ToggleNavigation" Style="{StaticResource Tool}" Symbol="{StaticResource MenuGlyph}" Content="{ll:Word '目录'}" Click="ToggleSidebar" ToolTip="{ll:Word '展开或收起目录'}" Margin="9,0,5,0" Visibility="Collapsed"/>
+            <StackPanel Name="Brand" Orientation="Horizontal" Width="226">
+                <ContentControl Width="30" Height="29" Margin="18,0,10,0" ContentTemplate="{StaticResource BrandMark}" VerticalAlignment="Center"/>
+                <TextBlock Text="{ll:Word '拾景'}" FontWeight="SemiBold" FontSize="20"/>
+                <TextBlock Name="Edition" Text="{ll:Word '资产库'}" FontSize="13" Margin="10,4,0,0" Foreground="{StaticResource Subtle}"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,14,0">
+                <local:StudioButton x:Name="AddSource" Symbol="{StaticResource AddGlyph}" Content="{ll:Word '链接目录'}" Click="ChooseFolder" ToolTip="{ll:Word '仅链接目录'}" AutomationProperties.Name="{ll:Word '链接目录'}"/>
+                <local:StudioButton x:Name="BasketButton" Margin="5,0,3,0" BorderBrush="{StaticResource Edge}" Background="{StaticResource Raised}" Symbol="{StaticResource BasketGlyph}" Content="{ll:Word '选材篮'}" Click="Basket" ToolTip="{ll:Word '选材篮'}" AutomationProperties.Name="{ll:Word '选材篮'}"/>
+                <local:StudioButton x:Name="MoreButton" Symbol="{StaticResource DotsGlyph}" Style="{StaticResource Tool}" Content="{ll:Word '更多选项'}" Click="MoreTools"/>
+            </StackPanel>
+            <local:StudioButton x:Name="GoBack" Style="{StaticResource Tool}" Symbol="{StaticResource BackGlyph}" Content="{ll:Word '返回'}" Click="Back" ToolTip="{ll:Word '返回   Alt + ←'}"/>
+            <local:StudioButton x:Name="GoNext" Style="{StaticResource Tool}" Symbol="{StaticResource NextGlyph}" Content="{ll:Word '前进'}" Click="GoForward" ToolTip="{ll:Word '前进   Alt + →'}"/>
+            <Border CornerRadius="5" Background="{StaticResource Field}" BorderThickness="1" Height="37" Margin="10,0,0,0">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="{StaticResource Edge}"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{StaticResource Focus}"/></Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <DockPanel>
+                    <Button Name="SmartButton" Style="{StaticResource Quiet}" Click="SearchOptions" Visibility="Collapsed" FontSize="13" ToolTip="{ll:Word '智能搜索和本机模型管理'}"/>
+                    <Border Width="1" Height="20" Background="{StaticResource Divider}" Visibility="{Binding Visibility,ElementName=SmartButton}"/>
+                    <local:StudioButton x:Name="SubmitSearch" Symbol="{StaticResource SearchGlyph}" Style="{StaticResource Tool}" Content="{ll:Word '查找'}" Click="Submit" Margin="2,0"/>
+                    <StackPanel Name="ImageInput" Orientation="Horizontal" Visibility="Collapsed">
+                        <Button Name="ReplaceReference" Style="{StaticResource Quiet}" Padding="1" ToolTip="{ll:Word '更换参考图'}" Click="TopPicture" AutomationProperties.Name="{ll:Word '更换参考图'}">
+                            <Image Name="CurrentImage" Height="26" Width="32" Stretch="Uniform"/>
+                        </Button>
+                        <local:StudioButton x:Name="RemoveImage" Symbol="{StaticResource CloseGlyph}" Style="{StaticResource Tool}" Content="{ll:Word '移除参考图'}" Click="RemoveImageClick" Width="24"/>
+                    </StackPanel>
+                    <local:StudioButton DockPanel.Dock="Right" x:Name="ReferenceButton" Symbol="{StaticResource ImageGlyph}" Style="{StaticResource Tool}" Content="{ll:Word '参考图'}" Click="TopPicture" Margin="0,0,4,0"/>
+                    <local:StudioButton DockPanel.Dock="Right" x:Name="ClearText" Symbol="{StaticResource CloseGlyph}" Style="{StaticResource Tool}" Content="{ll:Word '清空查询'}" Click="ClearQuery" ToolTip="{ll:Word '清空文字，保留范围和筛选'}"/>
+                    <Grid>
+                        <TextBox x:Name="Query" AutomationProperties.Name="{ll:Word '搜索物件名称或路径'}" KeyDown="QueryKey" TextChanged="DraftChanged" MaxLength="128" Padding="0,2" Margin="0" BorderThickness="0" Background="Transparent"/>
+                        <TextBlock Name="SearchHint" Text="{ll:Word '按名称或路径查找   /'}" Foreground="{StaticResource Subtle}" Margin="2,0,4,0" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Query}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+        <StackPanel Grid.Row="1">
+        <Border Name="SourceProgress" Background="{DynamicResource Rail}" Padding="16,6" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Divider}" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                    <Button Name="Pause" Click="PauseScan" Padding="13,7" Content="{ll:Word '暂停并保留'}"/>
+                    <Button Name="ContinueSource" Click="ContinueClick" Padding="13,7" Style="{StaticResource Primary}" Content="{ll:Word '继续处理'}"/>
+                    <Button Name="DetachSource" Click="DetachClick" Padding="12,7" Content="{ll:Word '解除链接…'}" Background="Transparent" Foreground="{DynamicResource Warning}"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <DockPanel>
+                        <TextBlock Name="WorkStep" Foreground="{StaticResource Accent}" FontWeight="SemiBold" Margin="0,0,13,0"/>
+                        <TextBlock Name="WorkSource" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <TextBlock Name="WorkHint" Foreground="{StaticResource Subtle}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Name="SmartProgress" Background="{DynamicResource Rail}" Padding="16,5" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Divider}" Visibility="Collapsed">
+            <DockPanel>
+                <Button Content="{ll:Word '查看进度'}" DockPanel.Dock="Right" Click="Jobs" Padding="12,4"/>
+                <Button Name="HoldIndex" Content="{ll:Word '暂停建库'}" DockPanel.Dock="Right" Click="HoldIndexClick" Padding="12,4" Visibility="Collapsed"/>
+                <TextBlock Foreground="{StaticResource Accent}" Text="{Binding IntelligenceNote}" TextWrapping="Wrap" MaxHeight="62" Margin="0,0,8,0"/>
+            </DockPanel>
+        </Border>
+        </StackPanel>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Name="LeftColumn" Width="226"/><ColumnDefinition/><ColumnDefinition Name="RightColumn" Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Border Name="Sidebar" Panel.ZIndex="3" Background="{StaticResource Rail}" BorderBrush="{StaticResource Field}" BorderThickness="0,0,1,0" Padding="10,12,10,6">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Name="RailFoot">
+                        <Border Height="1" Background="{StaticResource Divider}" Margin="3,6"/>
+                        <local:StudioButton x:Name="TaskButton" Symbol="{StaticResource TaskGlyph}" Content="{ll:Word '后台任务'}" Click="Jobs"/>
+                        <local:StudioButton x:Name="Manage" Symbol="{StaticResource GearGlyph}" Content="{ll:Word '管理来源与备份'}" Click="ManageSources"/>
+                        <DockPanel Margin="2,3,2,1">
+                            <Button DockPanel.Dock="Right" Name="HelpButton" Content="{ll:Word '帮助'}" Click="Help" ToolTip="F1" Style="{StaticResource Quiet}" FontSize="13" Foreground="{StaticResource Subtle}"/>
+                            <WrapPanel>
+                                <Button Name="LanguageButton" Content="English" Click="LanguageClick" ToolTip="中文 / English" Style="{StaticResource Quiet}" Foreground="{StaticResource Subtle}" FontSize="13"/>
+                                <Button Name="NavLanguage" Content="English" Click="LanguageClick" ToolTip="中文 / English" Style="{StaticResource Quiet}" Foreground="{StaticResource Subtle}" FontSize="13"/>
+                            </WrapPanel>
+                        </DockPanel>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Button Content="{ll:Word '关闭目录'}" Name="DismissSidebar" Click="ToggleSidebar" Visibility="Collapsed"/>
+                            <TextBlock Name="LibraryLabel" Text="{ll:Word '我的资料库'}" Style="{StaticResource Label}" Visibility="Collapsed"/>
+                            <local:StudioButton x:Name="PacksButton" Symbol="{StaticResource PackGlyph}" FontSize="14" Content="{ll:Word '资产包'}" Click="PacksClick"/>
+                            <local:StudioButton x:Name="AllButton" Symbol="{StaticResource GridGlyph}" FontSize="14" Content="{ll:Word '全部物件'}" Click="All"/>
+                            <local:StudioButton x:Name="FavoritesButton" Symbol="{StaticResource StarGlyph}" FontSize="14" Content="{ll:Word '收藏'}" Click="Favorites"/>
+                            <local:StudioButton x:Name="ViewSwitch" Symbol="{StaticResource FolderGlyph}" Content="{ll:Word '查看工程文件'}" Click="SwitchView"/>
+                            <Border Height="1" Background="{StaticResource Divider}" Margin="3,10"/>
+                            <local:StudioButton x:Name="NewPlan" Symbol="{StaticResource SceneGlyph}" FontSize="14" Content="{ll:Word '场景方案'}" ToolTip="{ll:Word '＋  从选材篮新建'}" Click="NewScene"/>
+                            <Button Name="DemoLink" Style="{StaticResource Nav}" Content="{ll:Word '雨夜公交站'}" Foreground="{StaticResource Accent}" Click="Demo"/>
+                            <ItemsControl Name="Saved" Margin="16,0,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource Nav}" Click="SavedScene" ToolTip="{Binding Title}" FontSize="13">
+                                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Expander Name="FileGroup" Header="{ll:Word '工程文件交接'}" Visibility="Collapsed" Foreground="{StaticResource Subtle}" Margin="4,9,2,3">
+                                <ItemsControl Name="FileTickets" ItemTemplate="{Binding ItemTemplate,ElementName=Saved}"/>
+                            </Expander>
+                            <Border Height="1" Background="{StaticResource Divider}" Margin="3,12"/>
+                            <TextBlock Text="{ll:Word '来源与目录'}" Style="{StaticResource Label}" FontWeight="SemiBold" FontSize="13"/>
+                            <TreeView Name="Directories" TreeViewItem.Expanded="ExpandedFolder" ItemsSource="{Binding Folders}" Background="Transparent" Foreground="{StaticResource Ink}" BorderThickness="0"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="0,2">
+                                <TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                        <Button ToolTip="{Binding Display}" Click="Folder" FontSize="13" Padding="4,5" HorizontalContentAlignment="Stretch">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource Nav}">
+                                                    <Style.Triggers><DataTrigger Binding="{Binding Current}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                                        <Setter Property="Background" Value="{StaticResource Selected}"/>
+                                                    </DataTrigger></Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" FontSize="12" Margin="6,0,2,0" Foreground="{StaticResource Subtle}"/>
+                                                <Path Margin="0,1,8,0" VerticalAlignment="Center" Width="15" Height="13" Stretch="Uniform" Data="{StaticResource FolderGlyph}" Stroke="{StaticResource Accent}" StrokeThickness="1.2" Fill="#39E9AF59"/>
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                            </DockPanel>
+                                        </Button>
+                                    </HierarchicalDataTemplate>
+                                </TreeView.ItemTemplate>
+                                <TreeView.ItemContainerStyle>
+                                    <Style TargetType="TreeViewItem">
+                                        <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="IsExpanded" Value="{Binding Expanded,Mode=TwoWay}"/>
+                                    </Style>
+                                </TreeView.ItemContainerStyle>
+                            </TreeView>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Column="1" Name="ItemRegion" Margin="12,0,7,0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel>
+                    <DockPanel Name="ListHeader" Margin="8,9,10,9">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Name="UpdateView" Content="{ll:Word '更新'}" Foreground="{StaticResource Accent}" Click="Refresh" Visibility="{Binding PendingRefresh,Converter={StaticResource Visible}}"/>
+                            <Button x:Name="Widen" Content="{ll:Word '全库查找'}" Click="WidenSearch" FontSize="12" Padding="7,5" ToolTip="{ll:Word '保留文字和筛选条件，扩大到所有来源'}"/>
+                            <Button x:Name="Previous" Content="{ll:Word '上一页'}" Click="PreviousPage" Style="{StaticResource Quiet}" FontSize="12" Padding="6,4"/>
+                            <Button x:Name="Next" Content="{ll:Word '下一页'}" Click="NextPage" Style="{StaticResource Quiet}" FontSize="12" Padding="6,4"/>
+                            <local:StudioButton x:Name="FilterButton" AutomationProperties.Name="{ll:Word '筛选'}" Symbol="{StaticResource FilterGlyph}" Content="{ll:Word '筛选'}" Click="Filters"/>
+                            <TextBlock Name="ZoomTitle" Text="{ll:Word '缩略图'}" Margin="11,0,6,0" Foreground="{StaticResource Subtle}" FontSize="12"/>
+                            <Slider Name="Zoom" Width="94" Minimum="168" Maximum="300" Value="205" ValueChanged="ZoomChanged" VerticalAlignment="Center" Margin="0,0,12,0"
+                                    AutomationProperties.Name="{ll:Word '缩略图大小'}" ToolTip="{ll:Word '缩略图大小'}" IsSnapToTickEnabled="True" TickFrequency="12"/>
+                            <local:StudioButton x:Name="Multiple" Symbol="{StaticResource MultiGlyph}" Background="{StaticResource Raised}" Click="ToggleMultiple" Content="{ll:Word '多选'}" ToolTip="{ll:Word '多选'}" AutomationProperties.Name="{ll:Word '多选'}"/>
+                        </StackPanel>
+                        <TextBlock Name="ViewTitle" Text="{ll:Word '全部物件'}" FontSize="20" FontWeight="SemiBold" MaxWidth="230" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Name="ResultCount" Text="{Binding Results}" ToolTip="{Binding Results}" Foreground="{StaticResource Subtle}" Margin="10,3,0,0" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <DockPanel Name="BlockedBasket" Visibility="Collapsed" Margin="7,0,8,7">
+                        <Button DockPanel.Dock="Right" Content="{ll:Word '核对来源'}" Style="{StaticResource Quiet}" Click="ManageSources"/>
+                        <TextBlock Name="BlockedBasketText" TextWrapping="Wrap" Foreground="{StaticResource Warning}" FontSize="13"/>
+                    </DockPanel>
+                    <DockPanel Name="IntentRow" Margin="8,0,8,7" Visibility="Collapsed">
+                        <Button DockPanel.Dock="Right" Name="ClearFilters" Content="{ll:Word '清除筛选'}" Style="{StaticResource Quiet}" Click="ClearFiltersClick"
+                                VerticalAlignment="Top" Foreground="{StaticResource Subtle}" FontSize="13" ToolTip="{ll:Word '清除类型、高度、组成和逐件排除。文字、范围、图片和排除描述保留。'}"/>
+                        <ScrollViewer Name="AppliedScroll" MaxHeight="86" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <WrapPanel Name="Conditions">
+                                <TextBlock Name="ScopeTitle" Foreground="{StaticResource Subtle}" FontSize="13" MaxWidth="240" Margin="1,0,10,0" TextTrimming="CharacterEllipsis"/>
+                                <Button Name="ReselectImage" Style="{StaticResource Quiet}" Click="TopPicture" Content="{ll:Word '重新选图'}" Foreground="{StaticResource Accent}" Visibility="Collapsed"/>
+                                <TextBlock Name="DraftNotice" Foreground="{StaticResource Warning}" MaxWidth="265" TextTrimming="CharacterEllipsis" Visibility="Collapsed" FontSize="12" Margin="1,4,10,4"/>
+                            </WrapPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </StackPanel>
+            <ListBox Grid.Row="1" Name="Gallery" Background="Transparent" Foreground="{StaticResource Ink}"
+                     BorderThickness="0" HorizontalContentAlignment="Stretch" ItemsSource="{Binding Rows}"
+                     ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                     VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLength="2" SizeChanged="Resized" ScrollViewer.ScrollChanged="Scrolled"
+                     AutomationProperties.Name="{ll:Word '物件网格'}">
+                <ListBox.ItemsPanel><ItemsPanelTemplate><local:FixedRowsPanel Unit="{Binding RowHeight,RelativeSource={RelativeSource AncestorType=Window}}"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="MinHeight" Value="140"/>
+                        <Setter Property="Height" Value="{Binding RowHeight,RelativeSource={RelativeSource AncestorType=Window}}"/>
+                        <Setter Property="Focusable" Value="False"/>
+                        <Setter Property="Template">
+                            <Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <local:Strip Rows="1" Columns="{Binding ColumnCount,RelativeSource={RelativeSource AncestorType=Window}}"
+                                     Cards="{Binding Cards}" Loaded="RowLoaded" DataContextChanged="RowChanged">
+                            <local:Strip.Template>
+                                <DataTemplate>
+                                    <Grid Name="TileFrame" Margin="7,1,7,12" ToolTipService.InitialShowDelay="700">
+                                        <Button Name="OpenCard" Padding="0" Margin="0" Background="Transparent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                                AutomationProperties.Name="{Binding Identity}" ToolTip="{Binding Identity}" ContextMenuOpening="CardMenu" Click="Choose">
+                                            <Button.ContextMenu><ContextMenu/></Button.ContextMenu>
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Name="Highlight" Background="{TemplateBinding Background}" CornerRadius="4">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                            <Grid>
+                                                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="27"/><RowDefinition Height="21"/></Grid.RowDefinitions>
+                                                <Border Background="{StaticResource Media}" CornerRadius="4">
+                                                    <Grid ClipToBounds="True">
+                                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding PreviewAbsent,Converter={StaticResource Visible}}">
+                                                            <Path Data="{StaticResource MissingGlyph}" Stroke="{StaticResource Subtle}" StrokeThickness="1.6" HorizontalAlignment="Center" Margin="0,0,0,7"/>
+                                                            <TextBlock Text="{Binding PreviewMessage}" FontSize="12" Foreground="{StaticResource Subtle}"/>
+                                                        </StackPanel>
+                                                        <Image Loaded="PreviewLoaded" Unloaded="PreviewUnloaded" DataContextChanged="PreviewChanged" Stretch="Uniform"/>
+                                                        <Border Background="{StaticResource Accent}" CornerRadius="4" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="{Binding Selected,Converter={StaticResource Visible}}" Padding="5" Margin="6">
+                                                            <Path Stroke="{StaticResource OnAccent}" StrokeThickness="2" StrokeLineJoin="Round" Data="M1 6 L5 10 13 1"/>
+                                                        </Border>
+                                                        <Border Name="ImageRim" CornerRadius="4" BorderThickness="2"/>
+                                                    </Grid>
+                                                </Border>
+                                                <TextBlock Grid.Row="1" Text="{Binding ShortTitle}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="1,5,0,0"/>
+                                                <DockPanel Grid.Row="2" Margin="1,1,1,0">
+                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Measure}" Foreground="{StaticResource Subtle}" FontSize="12" Margin="6,0,0,0"/>
+                                                    <TextBlock Text="{Binding Origin}" Foreground="{StaticResource Subtle}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                                </DockPanel>
+                                            </Grid>
+                                        </Button>
+                                        <StackPanel Name="QuickTools" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,4,0">
+                                            <local:StudioButton x:Name="QuickMore" Style="{StaticResource Quick}" Symbol="{StaticResource DotsGlyph}" Content="{ll:Word '更多选项'}" Click="QuickOptions" Opacity="0" IsHitTestVisible="False"/>
+                                            <local:StudioButton x:Name="QuickBasket" Style="{StaticResource Quick}" Symbol="{StaticResource BasketGlyph}" Click="QuickPick" Content="{Binding BasketVerb}"
+                                                                Active="{Binding InBasket}" Visibility="{Binding CanPick,Converter={StaticResource Visible}}" Opacity="0" IsHitTestVisible="False"/>
+                                            <local:StudioButton x:Name="QuickStar" Style="{StaticResource Quick}" Symbol="{StaticResource StarGlyph}" Click="QuickFavorite" Content="{Binding FavoriteVerb}"
+                                                                Active="{Binding Starred}" Opacity="0" IsHitTestVisible="False"/>
+                                        </StackPanel>
+                                        <Border Name="KeyboardRing" BorderBrush="{StaticResource Ink}" BorderThickness="1" CornerRadius="5" IsHitTestVisible="False" Margin="-3" Visibility="Collapsed"/>
+                                    </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Selected}" Value="True">
+                                            <Setter TargetName="ImageRim" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                            <Setter TargetName="OpenCard" Property="Foreground" Value="{StaticResource Accent}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding InBasket}" Value="True">
+                                            <Setter TargetName="QuickBasket" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickBasket" Property="IsHitTestVisible" Value="True"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Starred}" Value="True">
+                                            <Setter TargetName="QuickStar" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickStar" Property="IsHitTestVisible" Value="True"/>
+                                        </DataTrigger>
+                                        <Trigger SourceName="TileFrame" Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="QuickMore" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickBasket" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickStar" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickMore" Property="IsHitTestVisible" Value="True"/>
+                                            <Setter TargetName="QuickBasket" Property="IsHitTestVisible" Value="True"/>
+                                            <Setter TargetName="QuickStar" Property="IsHitTestVisible" Value="True"/>
+                                        </Trigger>
+                                        <Trigger SourceName="TileFrame" Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter TargetName="KeyboardRing" Property="Visibility" Value="Visible"/>
+                                            <Setter TargetName="QuickMore" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickBasket" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickStar" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="QuickMore" Property="IsHitTestVisible" Value="True"/>
+                                            <Setter TargetName="QuickBasket" Property="IsHitTestVisible" Value="True"/>
+                                            <Setter TargetName="QuickStar" Property="IsHitTestVisible" Value="True"/>
+                                        </Trigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </local:Strip.Template>
+                        </local:Strip>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+                <Border Name="Empty" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" Background="Transparent" Padding="12">
+                    <StackPanel>
+                        <TextBlock Name="EmptyReason" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Name="EmptyWorkHelp" Text="{ll:Word '想缩小范围？先解除上方的链接，再单独选择需要的子目录。'}"
+                                   Foreground="{StaticResource Subtle}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,9,0,1" Visibility="Collapsed"/>
+                        <StackPanel Name="Welcome" MaxWidth="390" HorizontalAlignment="Center">
+                            <TextBlock Text="{ll:Word '选择解压后的 UE 资产目录。拾景只在本机记录索引和选材，不移动原件，也不会启动编辑器。'}"
+                                       TextWrapping="Wrap" TextAlignment="Center" LineHeight="24" Foreground="{StaticResource Subtle}" Margin="0,12"/>
+                            <WrapPanel HorizontalAlignment="Center">
+                                <Button Name="LinkFirst" Content="{ll:Word '仅链接目录'}" Style="{StaticResource Primary}" Click="ChooseFolder"/>
+                                <Button Name="Defer" Content="{ll:Word '稍后'}" Click="SkipWelcome"/>
+                            </WrapPanel>
+                            <Button Name="WelcomeDemo" Content="{ll:Word '先试试演示资料'}" Background="Transparent" Click="OpenDemo" Foreground="{StaticResource Accent}"/>
+                        </StackPanel>
+                        <Button Name="RetryQuery" Content="{ll:Word '重新查找'}" Click="Submit" HorizontalAlignment="Center" Visibility="Collapsed" Margin="0,12,0,0"/>
+                        <Button Name="GoAll" Content="{ll:Word '回到全部物件'}" Click="All" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Border>
+                <WrapPanel Name="Actions" Grid.Row="2" Margin="4,2,0,6" Visibility="Collapsed">
+                    <TextBlock Name="BatchCount" Margin="6,0,12,0" Foreground="{StaticResource Accent}"/>
+                    <Button Name="AddSelected" ToolTip="{ll:Word '包含其他筛选范围已选择的可用物件'}" Content="{ll:Word '加入选材篮'}" Click="AddSelection"/>
+                    <Button Name="Compare" Content="{ll:Word '对比'}" Click="CompareChosen"/>
+                    <Button Name="BuildScene" Content="{ll:Word '所选建方案'}" Click="SelectionScene"/>
+                    <Button Name="RemoveSelected" Click="RemoveSelection" Visibility="Collapsed"/>
+                    <Button Name="BatchStar" Click="BatchFavorite" Visibility="Collapsed"/>
+                    <Button Name="BatchNotes" Content="{ll:Word '批量更正'}" Click="EditSelection" Visibility="Collapsed"/>
+                    <Button Name="ClearBasket" Content="{ll:Word '清空篮子'}" Click="ClearDraft"/>
+                    <Button Name="ClearSelection" Content="{ll:Word '取消选择'}" Click="Unselect"/>
+                </WrapPanel>
+            </Grid>
+            <Grid Grid.Column="1" Margin="12,13,10,0" Name="PackRegion" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+                <DockPanel Margin="8,0,7,13">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ll:Word '全部物件'}" Click="All"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ll:Word '刷新'}" Click="PacksClick"/>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Name="PackHeader" Text="{ll:Word '资产包'}"/>
+                </DockPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Name="PackScroll">
+                    <UniformGrid Name="PackGrid" Columns="3"/>
+                </ScrollViewer>
+            </Grid>
+            <Border Name="DrawerShade" Grid.Column="1" Visibility="Collapsed" Panel.ZIndex="1" Background="#9B101012"
+                    MouseLeftButtonUp="CloseDetails" ToolTip="{ll:Word '收起详情'}"/>
+            <Border Name="DetailPanel" Grid.Column="2" Panel.ZIndex="2" Background="{StaticResource Rail}"
+                    BorderThickness="1,0,0,0" BorderBrush="{StaticResource Divider}" Padding="14,8,12,10">
+                <DockPanel>
+                    <DockPanel Name="InspectorHeader" DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <local:StudioButton x:Name="CloseInspector" DockPanel.Dock="Right" Symbol="{StaticResource CloseGlyph}" Style="{StaticResource Tool}"
+                                            Content="{ll:Word '收起详情'}" ToolTip="{ll:Word '收起详情  Esc'}" Click="CloseDetails"/>
+                        <Button Name="PinInspector" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Padding="7,4" FontSize="12"
+                                Content="{ll:Word '固定'}" Click="PinDetails" ToolTip="{ll:Word '固定右栏或使用浮动抽屉'}"/>
+                        <local:StudioButton x:Name="PrevDetail" Style="{StaticResource Tool}" Content="{ll:Word '上一件'}" Symbol="{StaticResource BackGlyph}" Click="StepBack"/>
+                        <local:StudioButton x:Name="NextDetail" Style="{StaticResource Tool}" Content="{ll:Word '下一件'}" Symbol="{StaticResource NextGlyph}" Click="StepNext"/>
+                        <TextBlock Name="DetailPosition" Text="{ll:Word '物件详情'}" Margin="6,0,0,0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" FontSize="13"/>
+                    </DockPanel>
+                    <ScrollViewer Name="InspectorScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Name="LoadingDetail" Text="{ll:Word '正在核对物件…'}" Foreground="{StaticResource Subtle}" Visibility="Collapsed"/>
+                        <StackPanel Name="Inspect" Visibility="Collapsed">
+                            <Border Name="PhotoWell" Background="{StaticResource Media}" CornerRadius="4" Height="234">
+                                <Grid>
+                                    <TextBlock Name="DetailImageState" HorizontalAlignment="Center" FontSize="13" Foreground="{StaticResource Subtle}"/>
+                                    <Image x:Name="Large" Stretch="Uniform" AutomationProperties.Name="{Binding Detail.Item.Name}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Name="ObjectName" Text="{Binding Detail.Item.Name}" TextWrapping="Wrap" MaxHeight="48" LineHeight="23" TextTrimming="CharacterEllipsis"
+                                       FontWeight="SemiBold" FontSize="17" Margin="1,10,0,3" ToolTip="{Binding Detail.Item.Name}"/>
+                            <TextBlock Name="Facts" Margin="1,0,0,0" TextWrapping="Wrap" Foreground="{StaticResource Subtle}" FontSize="13" LineHeight="21"/>
+                            <TextBlock Name="Dimensions" Margin="1,2,0,4" TextWrapping="Wrap" FontSize="13"/>
+                            <Button Name="AtSource" Style="{StaticResource Quiet}" Padding="1,4" Margin="0,0,0,4" Click="AtSourceClick"
+                                    HorizontalContentAlignment="Stretch" AutomationProperties.Name="{ll:Word '在库内目录定位'}">
+                                <DockPanel>
+                                    <Path Data="{StaticResource FolderGlyph}" Stroke="{StaticResource Accent}" Stretch="Uniform" Width="15" Height="13" Margin="1,0,7,0" StrokeThickness="1.3" VerticalAlignment="Center"/>
+                                    <TextBlock Name="DetailSource" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Accent}" FontSize="13"/>
+                                </DockPanel>
+                            </Button>
+                            <TextBlock Name="OneItem" Foreground="{StaticResource Warning}" FontSize="12" Margin="1,0,0,5" TextWrapping="Wrap" Visibility="Collapsed"/>
+                            <WrapPanel Name="SingleActions" Margin="-3,0,0,0">
+                                <Button Name="InBasket" Click="ToggleBasket" Padding="10,7" Style="{StaticResource Primary}" FontSize="13"/>
+                                <Button Name="Favorite" Click="Star" Padding="9,7" FontSize="13"/>
+                                <Button Name="StartCompare" Click="SelectComparison" Padding="9,7" Content="{ll:Word '对比'}" FontSize="13"/>
+                            </WrapPanel>
+                            <WrapPanel Margin="-3,2,0,0">
+                                <Button Name="FindSimilar" Content="{ll:Word '找相似或改款'}" Click="Similar" Visibility="Collapsed" Foreground="{StaticResource Accent}" FontSize="13"/>
+                                <Button Name="PlanItem" Content="{ll:Word '建方案'}" Click="PlanItemClick" FontSize="13"/>
+                                <Button Name="EditCorrection" Content="{ll:Word '更正标注'}" Click="Correct" FontSize="13"/>
+                            </WrapPanel>
+                            <TextBlock Name="Annotation" Margin="1,6,0,3" Foreground="{StaticResource Accent}" TextWrapping="Wrap"/>
+                            <Button Name="FileReview" Visibility="Collapsed" Content="{ll:Word '新建独立文件交接清单…'}" Click="ReviewFile"
+                                ToolTip="{ll:Word '保存一份仅含本文件的交接清单，不加入选材篮。导入仍须在隔离工程验证。'}"/>
+                            <Border Height="1" Background="{StaticResource Divider}" Margin="0,10,0,6"/>
+                            <Expander Name="MoreFacts" Header="{ll:Word '原件与技术信息'}" Foreground="{StaticResource Ink}" Padding="0,4">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Detail.Item.Name}" TextWrapping="Wrap" Margin="1,6" FontWeight="SemiBold"/>
+                                    <TextBox Text="{Binding Detail.Item.ObjectKey,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                                             Foreground="{StaticResource Subtle}" FontSize="12" Margin="0,5" AutomationProperties.Name="{ll:Word '相对路径'}"/>
+                                    <TextBlock Name="PreviewEvidence" Foreground="{StaticResource Subtle}" TextWrapping="Wrap" Margin="1,6" FontSize="13"/>
+                                    <TextBlock Name="PackageEvidence" Foreground="{StaticResource Subtle}" TextWrapping="Wrap" FontSize="13" Margin="1,2,0,9" LineHeight="20"/>
+                                    <Button Name="PinCurrent" Visibility="Collapsed" Content="{ll:Word '固定为包封面'}" Click="PinCurrentClick"/>
+                                </StackPanel>
+                            </Expander>
+                            <Expander Name="AIGroup" Header="{ll:Word '识图说明与匹配依据'}" Foreground="{StaticResource Ink}" Padding="0,4" Visibility="Collapsed">
+                                <TextBlock Name="AIFields" Visibility="Collapsed" Margin="2,8" TextWrapping="Wrap" Foreground="{StaticResource Subtle}" FontSize="13" LineHeight="21"/>
+                            </Expander>
+                        </StackPanel>
+                        <StackPanel Name="Guide" Visibility="Collapsed">
+                            <TextBlock Text="{ll:Word '选材练习    /    NIGHT STREET'}" FontSize="12" Foreground="{StaticResource Accent}" Margin="2,5,0,11"/>
+                            <TextBlock Text="{ll:Word '雨夜公交站'}" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="{ll:Word '为旧街挑一盏不超过 3 米的路灯，再搭配一座候车雨棚。'}" TextWrapping="Wrap"
+                                       LineHeight="22" Foreground="{DynamicResource Subtle}" Margin="1,9,2,14"/>
+                            <Button Name="FindLamp" Content="{ll:Word '1    按条件找灯'}" Style="{StaticResource Primary}" Click="FindLights"/>
+                            <Button Name="CompareLamps" Content="{ll:Word '2    比较三盏灯'}" Click="CompareLights"/>
+                            <Button Name="DemoScene" Content="{ll:Word '3    组方案并预查'}" Click="Demo"/>
+                            <TextBlock Text="{ll:Word '预查只用合成清单，不写入 UE 工程。'}" FontSize="12" Foreground="{StaticResource Subtle}" TextWrapping="Wrap" Margin="4,12,0,6"/>
+                            <Border Background="{DynamicResource Divider}" Height="1" Margin="0,15"/>
+                            <TextBlock Text="{ll:Word '本机独立通道'}" FontWeight="SemiBold" FontSize="15" Margin="2,3,0,6"/>
+                            <TextBlock Foreground="{StaticResource Subtle}" TextWrapping="Wrap" Text="{ll:Word '收藏、篮子与方案保存在程序旁的 TrialData，可在新窗口继续。'}" LineHeight="22" Margin="2,0,2,15"/>
+                            <TextBlock Text="{ll:Word '操作提示'}" FontWeight="SemiBold" FontSize="15" Margin="2,4,0,6"/>
+                            <TextBlock Foreground="{StaticResource Subtle}" LineHeight="23" TextWrapping="Wrap" Margin="2,0"
+                                       Text="{ll:Word 'Ctrl 加选  ·  Shift 连选&#10;Ctrl+A 仅选已载入的物件&#10;Esc 关闭详情  ·  F1 帮助'}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" Name="MorePanel" Panel.ZIndex="8" Background="{StaticResource Panel}" CornerRadius="5" BorderBrush="{StaticResource Edge}" BorderThickness="1"
+                Margin="0,0,16,0" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed" Padding="6" MinWidth="216">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Button Name="RecentMenu" Style="{StaticResource Nav}" Content="{ll:Word '最近操作'}" Click="RecentActions"/>
+                    <Button Name="Second" Style="{StaticResource Nav}" Content="{ll:Word '新窗口'}" Click="OpenAnother" ToolTip="{ll:Word '共享草稿与收藏'}"/>
+                    <Button Name="Diagnostics" Style="{StaticResource Nav}" Content="{ll:Word '资料库健康'}" Click="OpenHealth"/>
+                    <Button Name="ImportLog" Style="{StaticResource Nav}" Content="{ll:Word '导入历史'}" Visibility="Collapsed" Click="HistoryClicked"/>
+                    <Button Name="ComponentButton" Visibility="Collapsed" Style="{StaticResource Nav}" Content="{ll:Word '离线组件'}" Click="ComponentSettings"/>
+                    <Button Name="SeparateDemo" Style="{StaticResource Nav}" Content="{ll:Word '打开单独演示  ↗'}" Click="OpenDemo"/>
+                    <Button Name="MenuLanguage" Style="{StaticResource Nav}" Content="English" Click="LanguageClick" ToolTip="中文 / English"/>
+                    <Button Style="{StaticResource Nav}" Content="{ll:Word '帮助'}" Click="Help" ToolTip="F1"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <StackPanel Grid.Row="3">
+        <Border Name="FeedbackBar" Padding="15,4" Background="{StaticResource Panel}" BorderBrush="{StaticResource Divider}" BorderThickness="0,1,0,0" Visibility="Collapsed">
+            <DockPanel>
+                <local:StudioButton DockPanel.Dock="Right" x:Name="DismissNotice" Style="{StaticResource Tool}" Symbol="{StaticResource CloseGlyph}" Content="{ll:Word '收起提示'}" Click="DismissNoticeClick"/>
+                <Button DockPanel.Dock="Right" Name="UndoRecent" Content="{ll:Word '撤销'}" ToolTip="Ctrl+Z" Click="UndoClick" Foreground="{StaticResource Accent}" Padding="11,5"/>
+                <Button DockPanel.Dock="Right" Name="CheckReceipt" Content="{ll:Word '核对回执'}" Click="CheckReceiptClick" Foreground="{StaticResource Accent}"/>
+                <Button DockPanel.Dock="Right" Name="RestoreLink" Content="{ll:Word '重新连接…'}" Click="RestoreLinkClick"/>
+                <TextBlock Name="FeedbackMessage" Margin="2,0,10,0" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis" FontSize="13" AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+            </DockPanel>
+        </Border>
+        <DockPanel Name="Footer" Margin="0" Background="{StaticResource Rail}" Height="30">
+            <Button Name="RecentFooter" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{ll:Word '最近操作'}" FontSize="12" Foreground="{StaticResource Subtle}" Margin="2,0,10,0" Padding="7,2" Click="RecentActions" Visibility="Collapsed"/>
+            <TextBlock Name="CountStatus" DockPanel.Dock="Right" Text="{Binding SelectionText}" FontSize="12" Margin="10,0,18,0"/>
+            <TextBlock Name="StatusLine" Text="{Binding Status}" ToolTip="{Binding Status}" FontSize="12" Margin="18,0,0,0" Foreground="{StaticResource Subtle}" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

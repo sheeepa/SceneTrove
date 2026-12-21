@@ -1,0 +1,6 @@
+CREATE TABLE links(
+ source_id TEXT PRIMARY KEY NOT NULL REFERENCES sources(id),
+ root TEXT NOT NULL, label TEXT NOT NULL,
+ layout TEXT NOT NULL, linked_by TEXT UNIQUE NOT NULL,
+ phase TEXT NOT NULL DEFAULT 'ready');
+CREATE UNIQUE INDEX linked_root ON links(root COLLATE NOCASE);

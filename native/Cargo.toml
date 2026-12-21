@@ -1,0 +1,10 @@
+[workspace]
+members = ["apps/core", "crates/domain", "crates/application", "crates/sqlite", "crates/http", "crates/platform", "crates/providers"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "1.0.0"
+
+[profile.dev]
+debug = 1

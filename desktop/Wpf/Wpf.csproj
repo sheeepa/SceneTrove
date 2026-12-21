@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0-beta.14</Version>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Shijing.Wpf</RootNamespace>
+    <AssemblyName>Shijing.Wpf</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>WinExe</OutputType>
+    <DefineConstants Condition="'$(ShijingSmartEdition)' == 'true'">$(DefineConstants);SHIJING_SMART_EDITION;SHIJING_PUBLIC_BETA</DefineConstants>
+    <DefineConstants Condition="'$(ShijingPublicBeta)' == 'true'">$(DefineConstants);SHIJING_PUBLIC_BETA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../docs/native/LIGHT_TERMS.md" LogicalName="Shijing.SmartTerms.md" />
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+    <ProjectReference Include="../Client/Client.csproj" />
+    <ProjectReference Include="../Presentation/Presentation.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NativeCorePath Condition="'$(NativeCorePath)' == ''">../../native/target/$([System.String]::Copy('$(Configuration)').ToLowerInvariant())/shijing-core.exe</NativeCorePath>
+    <ApplicationIcon Condition="'$(TrialIcon)' != ''">$(TrialIcon)</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(NativeCorePath)"
+          Link="shijing-core.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(ShijingSmartEdition)' == 'true'">
+    <EmbeddedResource Include="../../docs/native/LIGHT_GUIDE.md" LogicalName="Shijing.GUIDE.md" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_PRIVACY.md" LogicalName="Shijing.PRIVACY.md" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_CHANGES.md" LogicalName="Shijing.CHANGES.md" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_NOTICES.md" LogicalName="Shijing.NOTICES.md" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ShijingPublicBeta)' == 'true' and '$(ShijingSmartEdition)' != 'true'">
+    <EmbeddedResource Include="../../docs/native/PUBLIC_GUIDE.md" LogicalName="Shijing.GUIDE.md" />
+    <EmbeddedResource Include="../../docs/native/PUBLIC_PRIVACY.md" LogicalName="Shijing.PRIVACY.md" />
+    <EmbeddedResource Include="../../docs/native/PUBLIC_CHANGES.md" LogicalName="Shijing.CHANGES.md" />
+    <EmbeddedResource Include="../../docs/native/PUBLIC_NOTICES.md" LogicalName="Shijing.NOTICES.md" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <Compile Remove="DeliveryPanel.xaml.cs" />
+    <Page Remove="DeliveryPanel.xaml" />
+  </ItemGroup>
+</Project>

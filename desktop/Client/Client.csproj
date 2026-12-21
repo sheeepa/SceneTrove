@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0-beta.14</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Shijing.Client</RootNamespace>
+    <AssemblyName>Shijing.Client</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_PRIVACY.md" LogicalName="Shijing.SmartPrivacy.md" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_NOTICES.md" LogicalName="Shijing.SmartNotices.md" />
+    <EmbeddedResource Include="../../docs/native/LIGHT_TERMS.md" LogicalName="Shijing.SmartTerms.md" />
+    <EmbeddedResource Include="$(ShijingPackageSources)" LogicalName="Shijing.ApprovedSources.json"
+                      Condition="'$(ShijingPackageSources)' != ''" />
+    <EmbeddedResource Include="../../release/PublicComponents.json" LogicalName="Shijing.PublicComponents.json" />
+    <AssemblyMetadata Include="ShijingRepository" Value="$(ShijingRepository)" Condition="'$(ShijingRepository)' != ''"/>
+    <AssemblyMetadata Include="NativeCoreSha256" Value="$(NativeCoreSha256)" Condition="'$(NativeCoreSha256)' != ''"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <Compile Remove="Delivery.cs" />
+  </ItemGroup>
+</Project>

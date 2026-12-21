@@ -1,0 +1,22 @@
+[package]
+name = "shijing-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[features]
+public-beta = []
+smart-edition = ["public-beta"]
+light-edition = ["public-beta"]
+light-preview = ["light-edition"]
+controlled-review = ["shijing-platform/controlled-review","shijing-http/controlled-review"]
+file-lab = ["shijing-platform/file-lab"]
+
+[dependencies]
+shijing-providers = { path = "../../crates/providers" }
+shijing-domain = { path = "../../crates/domain" }
+shijing-application = { path = "../../crates/application" }
+shijing-http = { path = "../../crates/http" }
+shijing-sqlite = { path = "../../crates/sqlite" }
+tokio = { version = "=1.54.2", features = ["macros","rt","net","sync"] }
+shijing-platform = { path = "../../crates/platform" }

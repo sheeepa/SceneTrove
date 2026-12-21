@@ -1,0 +1,8 @@
+[package]
+name = "shijing-application"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+shijing-domain = { path = "../domain" }

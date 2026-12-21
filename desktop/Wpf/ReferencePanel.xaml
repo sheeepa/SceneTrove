@@ -1,0 +1,42 @@
+<UserControl x:Class="Shijing.Wpf.ReferencePanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:ll="clr-namespace:Shijing.Wpf" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources><ResourceDictionary Source="/Shijing.Wpf;component/Theme.xaml"/></UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="4,0,4,14">
+            <TextBlock Text="{ll:Word '本机 CPU 查询'}" DockPanel.Dock="Right" Foreground="{StaticResource Accent}" FontSize="13"/>
+            <TextBlock Text="{ll:Word '用图找物件'}" FontWeight="SemiBold" FontSize="22"/>
+        </DockPanel>
+        <Border Background="{StaticResource Panel}" Padding="12" CornerRadius="9">
+            <DockPanel>
+                <Grid Width="118" Height="118" Margin="0,0,16,0" Background="{DynamicResource Media}" DockPanel.Dock="Left">
+                    <TextBlock x:Name="Placeholder" Text="{ll:Word '参考图'}" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Subtle}"/>
+                    <Image Name="Preview" Stretch="Uniform" AutomationProperties.Name="{ll:Word '参考图预览'}"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Name="Title" Text="{ll:Word '选择一张本机图片'}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,0,3,6" MaxHeight="56"/>
+                    <TextBlock Name="Format" Text="{ll:Word 'PNG 或 JPEG，每边最多 2,048 像素，最多 8 MiB。'}" Foreground="{StaticResource Subtle}" Margin="4,1,3,6" TextWrapping="Wrap" FontSize="13"/>
+                    <Button Content="{ll:Word '选取本机图片…'}" Name="Pick" HorizontalAlignment="Left" Click="Choose"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <TextBlock Text="{ll:Word '查找方式'}" FontWeight="SemiBold" Margin="4,18,4,6"/>
+        <ComboBox Style="{StaticResource SearchChoice}" Name="Method" Padding="10,8" Margin="4,0" AutomationProperties.Name="{ll:Word '参考图匹配方式'}">
+            <ComboBoxItem Content="{ll:Word '找相似   ·   比较预览图'}"/>
+            <ComboBoxItem Content="{ll:Word '改款   ·   原生图文联合'}" Name="Native"/>
+            <ComboBoxItem Content="{ll:Word '改款   ·   图片和描述分路检索'}"/>
+            <ComboBoxItem Content="{ll:Word '找相似   ·   同时比较预览与文字'}" Name="Dual"/>
+            <ComboBoxItem Content="{ll:Word '找相似   ·   并联 DINOv2 对照'}" Name="Extra"/>
+        </ComboBox>
+        <StackPanel Name="Words" Visibility="Collapsed" Margin="4,12,4,0">
+            <TextBlock Text="{ll:Word '希望怎么改'}" FontWeight="SemiBold" Margin="0,2,0,6"/>
+            <TextBox Name="Modifier" Padding="10,8" MaxLength="128" AutomationProperties.Name="{ll:Word '修改要求'}"/>
+            <TextBlock Text="{ll:Word '描述希望保留或改变的颜色、造型和材料。每次改款都会重新计算。'}" FontSize="13" Margin="0,5" Foreground="{StaticResource Subtle}" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TextBlock Text="{ll:Word '在当前范围内搜索，略去参考物件和近重复。原图留在本机，检索引用最多保留 5 分钟。换图、清除或关闭窗口后释放。'}" Margin="4,16,4,5" Foreground="{StaticResource Subtle}" FontSize="13" LineHeight="21" TextWrapping="Wrap"/>
+        <TextBlock Name="Notice" Margin="4,4,4,9" TextWrapping="Wrap" Foreground="{DynamicResource Warning}" MinHeight="40"/>
+        <ProgressBar Name="Progress" IsIndeterminate="True" Height="4" Visibility="Collapsed" Foreground="{StaticResource Accent}"/>
+        <WrapPanel Margin="0,6,0,0">
+            <Button x:Name="Go" Style="{StaticResource Primary}" Content="{ll:Word '开始查找'}" Click="Run" IsEnabled="False"/>
+            <Button Content="{ll:Word '取消'}" Click="Dismiss"/>
+        </WrapPanel>
+    </StackPanel>
+</UserControl>
