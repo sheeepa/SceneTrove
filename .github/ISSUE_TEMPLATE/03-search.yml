@@ -1,0 +1,57 @@
+name: "搜索结果不合适 / Search quality"
+description: "漏掉目标、排除失效、排序不准或图搜偏差。Missing or irrelevant matches."
+title: "[搜索 / Search] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开表单。** 请用虚构示例，省略个人路径、项目资产、完整日志、账户和密钥。安全问题请[私下报告](https://github.com/sheeepa/Shijing/security/advisories/new)。
+        This form is public. Use a sanitized example. Never include private files, full logs or credentials. [Report security issues privately](https://github.com/sheeepa/Shijing/security/advisories/new).
+
+        [常见问题 / FAQ](https://github.com/sheeepa/Shijing/blob/main/docs/guide/FAQ.md) · [English guide](https://github.com/sheeepa/Shijing/blob/main/docs/guide/EN.md)
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "查找方式 / Search mode"
+      options:
+        - "名称或路径 / Name or path"
+        - "快速 / Fast"
+        - "深度 / Deep"
+        - "参考图 / Reference image"
+        - "图片加文字 / Image and text"
+        - "不确定 / Unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "你想找什么？ / What were you looking for?"
+      placeholder: "可用虚构的中英文例子。图搜请用文字描述参考图，无需上传原图。"
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: "你实际看到了什么？ / What did you get?"
+      placeholder: "例如前五件都是门把手。按名字能找到完整木门，按描述找不到。"
+    validations:
+      required: true
+  - type: dropdown
+    id: coverage
+    attributes:
+      label: "索引进度 / Indexing status"
+      options:
+        - "已经完成 / Complete"
+        - "还在进行 / In progress"
+        - "暂停或失败 / Paused or failed"
+        - "未启用或不确定 / Off or unsure"
+    validations:
+      required: false
+  - type: input
+    id: context
+    attributes:
+      label: "版本、范围和筛选 / Version, scope and filters"
+      placeholder: "例如 beta.14，全部物件，仅静态网格。无需提供路径或包名。"
+    validations:
+      required: false

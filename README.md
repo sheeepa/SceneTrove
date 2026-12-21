@@ -36,15 +36,19 @@
 
 ## 帮助与反馈
 
+遇到问题可以直接用中文描述。安装卡住时请选[安装与下载](https://github.com/sheeepa/Shijing/issues/new?template=01-install.yml)，找不到想要的物件时请选[搜索质量](https://github.com/sheeepa/Shijing/issues/new?template=03-search.yml)，无需上传资产。
+
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 下载、安装、链接第一个资产包 | [新手图解](docs/guide/START.md) |
 | 按图查找、比较并保存场景方案 | [河畔咖啡馆选材教程](docs/guide/WORKFLOW.md) |
 | 管理来源、暂停建库、复用组件 | [产品说明书](docs/guide/MANUAL.md) |
 | 下载中断、搜不到、想换子目录 | [常见问题](docs/guide/FAQ.md) |
-| 了解本版能力和后续方向 | [功能与限制](docs/guide/FEATURES.md) · [开发计划草案](docs/guide/ROADMAP.md) |
+| 了解本版能力和后续方向 | [功能与限制](docs/guide/FEATURES.md) · [路线图](docs/guide/ROADMAP.md) · [更新日志](CHANGELOG.md) |
 
-[反馈问题](https://github.com/sheeepa/Shijing/issues)时请提供版本、操作步骤和预期结果，隐去私人路径、素材和日志中的敏感信息。[隐私说明](docs/native/LIGHT_PRIVACY.md) · [中文与英文离线指南](docs/native/LIGHT_GUIDE.md)
+[反馈问题或提出建议](https://github.com/sheeepa/Shijing/issues/new/choose) · [查看已有问题](https://github.com/sheeepa/Shijing/issues) · [参与贡献](CONTRIBUTING.md) · [私密安全报告](SECURITY.md)
+
+公开反馈请隐去私人路径、项目素材和敏感信息。[隐私说明](docs/native/LIGHT_PRIVACY.md) · [中文与英文离线指南](docs/native/LIGHT_GUIDE.md)
 
 ## 开发与许可
 

@@ -57,4 +57,4 @@
 2. 要回退，退出新版，回到旧程序与原来的库。不要让旧版写入新版资料。安装版卸载时重新运行对应安装器，选择卸载并核实位置。便携版先查清资料库位置再处理程序文件。
 3. [常见问题](FAQ.md) · [详细升级说明](../native/LIGHT_CHANGES.md) · [隐私与数据](../native/LIGHT_PRIVACY.md) · [功能表](FEATURES.md) · [开发计划](ROADMAP.md)
 
-[提交问题](https://github.com/sheeepa/Shijing/issues)时请用虚构文件名描述复现步骤，避免提交素材、私人路径、资料库和完整日志。
+[提交问题](https://github.com/sheeepa/Shijing/issues/new/choose)时请用虚构文件名描述复现步骤，避免提交素材、私人路径、资料库和完整日志。

@@ -1,0 +1,44 @@
+name: "使用疑问与文档 / Help and docs"
+description: "找不到操作、说明不清楚或需要修正翻译。Questions, documentation and translation."
+title: "[帮助 / Help] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开表单。** 请用虚构示例，省略个人路径、项目资产、完整日志、账户和密钥。安全问题请[私下报告](https://github.com/sheeepa/Shijing/security/advisories/new)。
+        This form is public. Use a sanitized example. Never include private files, full logs or credentials. [Report security issues privately](https://github.com/sheeepa/Shijing/security/advisories/new).
+
+        [常见问题 / FAQ](https://github.com/sheeepa/Shijing/blob/main/docs/guide/FAQ.md) · [English guide](https://github.com/sheeepa/Shijing/blob/main/docs/guide/EN.md)
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "问题类型 / Topic"
+      options:
+        - "使用疑问 / How to use Shijing"
+        - "文档或链接 / Documentation or link"
+        - "翻译或措辞 / Translation or wording"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "你卡在哪里了？ / What is unclear?"
+      placeholder: "例如在管理来源时，不知道暂停与解除链接分别会怎样。"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "界面或文档位置 / Screen or guide"
+      placeholder: "例如中文界面 → 管理来源，或安装指南第 3 步。"
+    validations:
+      required: false
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "补充说明或建议 / Details or suggested wording"
+      placeholder: "可以提出更容易理解的中英文表达。"
+    validations:
+      required: false

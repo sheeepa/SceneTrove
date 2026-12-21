@@ -39,6 +39,6 @@ Pausing retains folder scope and verified progress. To link just a subfolder, un
 
 ## Feedback and development
 
-The proposed priorities are easier first-run downloads, clearer control over indexing, more reliable search and more actionable dependency reports. No dates are committed. [Roadmap draft in Chinese](ROADMAP.md) · [Privacy](../native/LIGHT_PRIVACY.md) · [Build from source](../../BUILD.md) · [Apache-2.0](../../LICENSE) · [Brand rights](../../TRADEMARKS.md) · [Third-party terms](../../DEPENDENCIES.md)
+[Roadmap](ROADMAP.md#english) · [Changelog](../../CHANGELOG.md) · [Contributing](../../CONTRIBUTING.md#english) · [Security](../../SECURITY.md) · [Privacy](../native/LIGHT_PRIVACY.md) · [Build from source](../../BUILD.md) · [Apache-2.0](../../LICENSE) · [Brand rights](../../TRADEMARKS.md) · [Third-party terms](../../DEPENDENCIES.md)
 
-[Report an issue](https://github.com/sheeepa/Shijing/issues) with the version, steps, expected behavior and actual result. Remove personal paths, credentials, logs and private assets.
+[Choose a feedback form](https://github.com/sheeepa/Shijing/issues/new/choose) with the version, steps, expected behavior and actual result. Remove personal paths, credentials, logs and private assets.

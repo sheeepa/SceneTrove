@@ -1,0 +1,47 @@
+name: "功能建议 / Feature request"
+description: "讲讲你想简化的美术工作。Describe a workflow you would like to improve."
+title: "[建议 / Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开表单。** 请用虚构示例，省略个人路径、项目资产、完整日志、账户和密钥。安全问题请[私下报告](https://github.com/sheeepa/Shijing/security/advisories/new)。
+        This form is public. Use a sanitized example. Never include private files, full logs or credentials. [Report security issues privately](https://github.com/sheeepa/Shijing/security/advisories/new).
+
+        [常见问题 / FAQ](https://github.com/sheeepa/Shijing/blob/main/docs/guide/FAQ.md) · [English guide](https://github.com/sheeepa/Shijing/blob/main/docs/guide/EN.md)
+  - type: dropdown
+    id: area
+    attributes:
+      label: "相关方向 / Area"
+      options:
+        - "格式和预览 / Formats and previews"
+        - "搜索与选材 / Search and selection"
+        - "资产管理 / Asset management"
+        - "UE 与制作流程 / UE and art workflows"
+        - "扩展与开发工具 / Extensions and tools"
+        - "界面与易用性 / Interface and accessibility"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "你现在怎样完成这件事？ / Current workflow"
+      placeholder: "例如整理一个资产包时，需要在三个窗口之间来回切换。"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "希望拾景帮你完成什么？ / Desired outcome"
+      placeholder: "描述你希望看到的结果即可，无需提供实现细节。"
+    validations:
+      required: true
+  - type: input
+    id: workaround
+    attributes:
+      label: "临时解决方法或影响 / Workaround or impact"
+      placeholder: "例如每次都需要手工处理几十个文件。"
+    validations:
+      required: false
