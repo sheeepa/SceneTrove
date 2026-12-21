@@ -1,44 +1,53 @@
-# 拾景 Shijing
+<p align="center"><img src="docs/images/shijing.png" width="100%" alt="拾景 Shijing · Unreal Engine 本地资产管理与智能搜索"></p>
 
-在自己的 Unreal Engine 素材目录里，用一句话或一张参考图找到场景物件。对比候选、保存选材方案，并预查项目依赖。Windows x64 桌面应用，支持中文与英文。
+<p align="center"><strong>记得它的样子，忘了文件名？</strong> 用中文、英文或一张参考图，从自己的 UE 资产包里找物件。</p>
 
-## [下载 Windows 安装版 · 约 78 MB](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe)
+<p align="center"><a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe"><img width="342" src="docs/images/setup.png" alt="下载 Windows x64 安装版，约 78 MB"></a></p>
 
-[便携 ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-win-x64.zip)　·　[使用指南](docs/native/LIGHT_GUIDE.md)　·　[所有发行文件与校验值](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.14)　·　[English](#english)
+<p align="center"><a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-win-x64.zip">便携版 ZIP</a> · <a href="docs/guide/START.md">安装图解</a> · <a href="docs/guide/MANUAL.md">使用手册</a> · <a href="docs/guide/EN.md">English</a></p>
 
-> **1.0.0-beta.14 公开测试版，未签名。** Windows 可能显示未知发布者提示。请核对下载来源与 [SHA-256](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/SHA256SUMS.txt)，遵守设备安全策略。首发未完成独立干净电脑与实际公网全程验收。建议先用新库和少量有权使用的资产。
+<p align="center"><sub>beta.14 未签名测试版 · 基础浏览无需 AI · 智能搜索另需约 1.87 GB</sub></p>
 
-### 第一次使用
+[![拾景图库。点开 Poly Haven 演示库中的棕色休闲椅，查看预览、尺寸和来源。](docs/images/detail.png)](docs/images/detail.png)
 
-1. 运行安装器。便携版请先完整解压，然后打开 `Try/Shijing.Wpf.exe`。下载源码的 ZIP 用于开发，无需为正常使用安装开发工具。
-2. 新建资料库。只想浏览和按名称查找，可以先跳过智能组件。旧版升级前请备份，使用安装器复制已关闭的旧库。[升级与回退](docs/native/LIGHT_CHANGES.md)
-3. 想用中英文或图片检索，阅读条款并确认启用智能搜索。选择资产目录，确认仅链接。原始文件保持原位。后台任务可暂停，已完成的批次可以先搜。
+<sub>拾景 beta.14 实际界面 · <a href="docs/guide/CREDITS.md">Poly Haven</a> 模型离线渲染后用于演示，安装包不含素材。点击图片看原尺寸。</sub>
 
-| 按需组件 | 首次下载 | 用途 |
-|---|---:|---|
-| 智能搜索 · 推荐 | 约 1.87 GB | EmbeddingGemma 2 分别索引文字与预览。日常 CPU 查询支持中英文、混输和参考图 |
-| 补充图片说明 · 可选 | 约 1.95 GB | Qwen3-VL 2B 在本机为预览生成说明，耗时更长，结果可能有误 |
+## 从找物件到定方案
 
-程序按需从 GitHub Releases 获取运行文件，从 PyPI 获取 Intel OpenMP，从魔搭或 Hugging Face 获取权重。下载中断可继续。安装后可以离线使用。请为建库另留 80 GiB 可用空间。独显扩展未包含在此版附件中。
+**跨包找素材。** 把几个解压好的资产目录链接到同一个图库，按预览挑选，点开就能看到来源和已知尺寸。文件留在原目录。
 
-**检索范围**　先按目录、类型和明确筛选限定范围，再比较文字与图片。快速模式综合两路证据，深度模式尝试复核靠前结果的主体。证据不足时可以没有结果。复杂否定、部件与整件、缺图物件可能误判，重要条件请显式筛选并核对原件。UE 工程只读预查，不写入工程。
+**按画面找。** 试试「棕色皮质休闲椅」或 `brown leather lounge chair`。有气氛图时，截出想找的物件，用参考图找相似款，再加一句「换成木扶手和黑色坐垫」。搜索在本机运行。
 
-**隐私与反馈**　下载站点可见文件请求。资产、参考图与搜索词留在本机。[隐私说明](docs/native/LIGHT_PRIVACY.md) · [报告问题](https://github.com/sheeepa/Shijing/issues)。请勿上传私有资产、项目路径、令牌、资料库或未脱敏的日志。
+**选哪一件，量一下再决定。** 河畔咖啡馆的窗边给座椅留了 90 厘米。两把椅子的缩略图看起来差不多大，点开对比才发现，棕色休闲椅宽约 101 厘米，黑色扶手椅只需 82 厘米。把黑色款存为主选，棕色款留给更宽敞的角落。
 
-## English
+<p align="center"><a href="docs/images/compare.png"><img src="docs/images/compare.png" width="46%" alt="对比黑色扶手椅与棕色休闲椅的尺寸"></a> <a href="docs/images/plan.png"><img src="docs/images/plan.png" width="50%" alt="河畔咖啡馆方案的确定项、备选项和备注"></a></p>
 
-[Download Windows x64 Setup](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe) · [Portable ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-win-x64.zip) · [English guide](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Guide-en.html)
+[跟着做一次选材 →](docs/guide/WORKFLOW.md)　·　[查看所有功能与限制](docs/guide/FEATURES.md)
 
-Browse local Unreal Engine assets, compare picks, save scene plans and review dependencies. Create a new library and link a folder. Back up before upgrading and copy a closed library through Setup. Browsing by name works without AI.
+## 第一次打开拾景
 
-Smart Search downloads about 1.87 GB after consent. It supports English, Chinese and image queries on CPU. Optional local captions add about 1.95 GB. Runtime files come from GitHub and PyPI. Model weights come from ModelScope or Hugging Face. Allow 80 GiB free for indexing. Assets and queries stay on your machine. UE preflight is read-only.
+1. **安装。** [下载并运行 Shijing-Setup.exe](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Shijing-Setup.exe)。无需下载源码、配置 Python 或另装 .NET。便携版请完整解压后运行 `Try/Shijing.Wpf.exe`。
+2. **新建资料库。** 给拾景选一个空文件夹，和原素材分开放。先按名称浏览即可。想用中英文描述或图片查找，再确认启用智能搜索。
+3. **链接一个小目录。** 点「仅链接目录」，选择已解压的 UE 资产文件夹。先搜一个熟悉的文件名。智能索引分批开放，在「后台任务」查看进度。
 
-This unsigned public beta has not completed independent clean-machine or end-to-end public network acceptance. Check the official release and file hashes. Matches and generated descriptions may be inaccurate.
+建智能索引请另留 **80 GiB** 可用磁盘空间。日常检索用 CPU。选装的图片说明另需约 1.95 GB，普通图搜无需安装。当前版本可只读预查 UE 工程依赖，不会导入或改写工程。
 
-## 开发与授权 / Development and licensing
+> **下载前请留意**　Windows 可能提示未知发布者。请核对[官方发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-beta.14)和 [SHA-256](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/SHA256SUMS.txt)，遵守设备安全策略。本版尚未完成独立电脑和公网全流程验收。升级前请[备份旧库](docs/native/LIGHT_CHANGES.md)。
 
-[从源码构建 / Build](BUILD.md) · [Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · [品牌与 Logo / Brand rights](TRADEMARKS.md) · [第三方许可和源码 / Dependencies](DEPENDENCIES.md)
+## 帮助与反馈
 
-拾景自研代码采用 Apache-2.0。官方名称、Logo 和图标的相关权利由权利人保留。源码使用通用图形。完整第三方原文与受 MPL 覆盖的对应源码见 [Third-Party-Notices.zip](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Third-Party-Notices.zip)。
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 下载、安装、链接第一个资产包 | [新手图解](docs/guide/START.md) |
+| 按图查找、比较并保存场景方案 | [河畔咖啡馆选材教程](docs/guide/WORKFLOW.md) |
+| 管理来源、暂停建库、复用组件 | [产品说明书](docs/guide/MANUAL.md) |
+| 下载中断、搜不到、想换子目录 | [常见问题](docs/guide/FAQ.md) |
+| 了解本版能力和后续方向 | [功能与限制](docs/guide/FEATURES.md) · [开发计划草案](docs/guide/ROADMAP.md) |
 
-Original code is available under Apache-2.0. Official branding is separately reserved. The source uses a generic glyph. Third-party components retain their respective terms.
+[反馈问题](https://github.com/sheeepa/Shijing/issues)时请提供版本、操作步骤和预期结果，隐去私人路径、素材和日志中的敏感信息。[隐私说明](docs/native/LIGHT_PRIVACY.md) · [中文与英文离线指南](docs/native/LIGHT_GUIDE.md)
+
+## 开发与许可
+
+[构建源码](BUILD.md) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [品牌与图标](TRADEMARKS.md) · [第三方依赖](DEPENDENCIES.md) · [许可及对应源码包](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-beta.14/Third-Party-Notices.zip)
+
+拾景自有代码按 Apache-2.0 开源。官方品牌与图标相关权利保留，截图中显示的官方标识仅用于介绍产品。第三方组件沿用各自许可。
