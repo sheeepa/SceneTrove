@@ -16,23 +16,97 @@
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>Download portable ZIP</strong></a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">Windows installer</a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">Release &amp; checksums</a> ·
-  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">Compare tools</a> · <a href="#architecture">Architecture</a> ·
+  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">35-tool comparison</a> · <a href="#features">All features</a> · <a href="#architecture">Architecture</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
 ![Shijing’s local gallery showing individual PNG renders and a separate GLB chair, with six items in the basket](media/gallery-en.png)
+
+<a name="compare"></a>
+
+## Shijing vs. 34 asset tools
+
+**✓** documented · **⁺** optional or conditional · **—** unverified or outside scope, not a claim of absence. Product names link to sources.
+
+| Product | Library | Image match | AI | Inspect | Dependencies | Versions | Delivery | MCP | Open source |
+| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: |
+| **[Shijing](guide/Compatibility.md)** | **[Libraries, smart sets](guide/Guide.en.md)** | **[✓⁺](guide/Notices/Consent.md)** | **[Text + image⁺](guide/Notices/Consent.md)** | **[3D, PBR, RGBA](guide/Compatibility.md)** | **[Two-way](desktop/Modules/Relations)** | **[Revision diff](desktop/Modules/Relations)** | **[UE](guide/UE.md) / [Blender](guide/Blender.md)⁺** | **[✓⁺](guide/MCP.md)** | **[✓](TERMS.md)** |
+| [Connecter Suite](https://connecterapp.com/) | 3D libraries, tags | — | Local tags | 3D | [External](https://designconnected.zendesk.com/hc/en-us/articles/39457986207890-External-References-View) | [✓](https://designconnected.zendesk.com/hc/en-us/articles/10902795121426-Adding-Asset-Versions-to-the-Version-Control) | 3ds Max, UE, Blender | ✓ | — |
+| [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | Models, materials, lights | ✓ | Text, similarity | 3D, materials | Relink | — | 3ds Max | — | — |
+| [Perforce P4 DAM](https://www.perforce.com/products/p4/p4-dam) | Bundles, metadata | — | Auto-tags | 3D, animation, markup | Model refs | P4 | Team review | — | — |
+| [Unity Asset Manager](https://docs.unity.com/en-us/asset-manager/basic-concepts) | Folders, fields | — | — | [3D](https://docs.unity.com/en-us/asset-manager/preview-generation-3d-model) | [✓](https://docs.unity.com/en-us/asset-manager/asset-dependencies) | ✓ | [Unity Editor](https://docs.unity3d.com/Packages/com.unity.asset-manager-for-unity@1.0/manual/index.html) | — | — |
+| [Anchorpoint](https://www.anchorpoint.app/) | [Art metadata](https://docs.anchorpoint.app/assets/browser/) | — | [Tagging](https://docs.anchorpoint.app/assets/ai-tagging/) | [3D thumbnails](https://docs.anchorpoint.app/assets/browser/) | — | Git | File locking | — | — |
+| [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | Project assets, collections | — | Semantic⁺ | [Static mesh](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-editor-ui-in-unreal-engine) | [Graph](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine) | [Diff⁺](https://dev.epicgames.com/documentation/unreal-engine/ue-diff-tool-in-unreal-engine) | Migration | [Editor⁺](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) | — |
+| [Blender Asset Browser](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | Catalogs, tags | — | — | Thumbnails | Append | — | Link, append | — | [✓](https://github.com/blender/blender/blob/main/COPYING) |
+| [Polygonflow Dash](https://www.polygonflow.io/) | UE projects | — | Auto-tags | UE scenes | — | — | UE5 set dressing | — | — |
+| [NVIDIA USD Search](https://github.com/NVIDIA-Omniverse/usd-search) | OpenUSD scenes | ✓ | Hybrid | Spatial filters | — | — | Search API | — | ✓ |
+| [Eagle](https://en.eagle.cool/) | References, smart folders | ✓ | Text, tags | [3D thumbnails](https://en.eagle.cool/support/article/supported-3d-file-formats-for-thumbnail-preview-what-about-3ds-max-and-maya) | — | — | Web capture | [Plug-in](https://en.eagle.cool/blog/post/eagle-plugin-mcp-skill) | — |
+| [Billfish](https://www.billfish.cn/) | Design assets, tags | ✓ | Recognition | Previews | — | — | Web capture | — | — |
+| [Pixcall](https://pixcall.com/) | Tags, colors | — | — | 3D preview⁺ | — | — | Device sync | — | — |
+| [Adobe Bridge](https://www.adobe.com/products/bridge.html) | Collections, metadata | — | — | Creative files | — | — | Creative Cloud | — | — |
+| [PureRef](https://www.pureref.com/handbook/features/) | Boards, groups | — | — | Images, notes | — | — | Image export | — | — |
+| [Allusion](https://github.com/allusion-app/Allusion) | [Nested tags, folders](https://allusion-app.github.io/) | — | — | Images | — | — | Local library | — | ✓ |
+| [TagStudio](https://github.com/TagStudioDev/TagStudio) | Tags, custom fields | — | — | Images, STL | — | — | In-place catalog | — | ✓ |
+| [digiKam](https://www.digikam.org/about/) | Albums, metadata | [✓](https://docs.digikam.org/en/left_sidebar/similarity_view.html) | [Faces](https://docs.digikam.org/en/left_sidebar/people_view.html) | RAW, video | — | [Edits](https://docs.digikam.org/en/right_sidebar/versions_view.html) | Camera import | — | ✓ |
+| [XnView MP](https://www.xnview.com/en/xnviewmp/) | Files, metadata | — | — | Image comparison | — | — | Batch convert | — | — |
+| [Adobe Lightroom](https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html) | Albums, stacks | — | Natural language | Photos | — | [Edits](https://helpx.adobe.com/lightroom/web/share-your-work/review-and-download/view-versions.html) | Photo editing | — | — |
+| [Immich](https://github.com/immich-app/immich) | Self-hosted photos | — | [CLIP, faces](https://docs.immich.app/features/searching/) | Photos, video | — | — | Shared albums | — | ✓ |
+| [PhotoPrism](https://www.photoprism.app/features) | Albums, filters | — | Faces | Photos, duplicates | — | — | Album links | — | [✓](https://github.com/photoprism/photoprism) |
+| [Synology Photos](https://www.synology.com/en-global/dsm/feature/photos) | Conditional albums | — | Faces, objects | Photos, video | — | — | NAS backup, sharing | — | — |
+| [ResourceSpace](https://www.resourcespace.com/) | Metadata, collections | [✓⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | [CLIP search⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | Images | — | — | Team workflows | [✓](https://www.resourcespace.com/knowledge-base/api/mcp) | ✓ |
+| [Daminion](https://daminion.net/) | Team assets, keywords | Similar files | Keywords | [3D](https://daminion.net/docs/3d-asset-management/exploring-the-3d-viewer/) | — | Rollback | On-premises, cloud | — | — |
+| [Bynder](https://www.bynder.com/en/products/digital-asset-management/) | Brand assets, fields | [✓](https://support.bynder.com/hc/en-us/articles/13812016590354-Search-by-Image) | Natural language | [Asset details](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | — | [History](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | Approval, delivery | [✓](https://support.bynder.com/hc/en-us/articles/39027548047890-Understanding-Bynder-MCP) | — |
+| [Canto](https://www.canto.com/) | Brand library | [Similarity⁺](https://www.canto.com/product/ai-visual-search/) | [Visual search⁺](https://www.canto.com/product/ai-visual-search/) | [Video frames](https://www.canto.com/product/ai-visual-search/) | — | [✓](https://support.canto.com/hc/en-us/articles/23002229743889-How-Versions-work) | Review, templates | [✓](https://support.canto.com/hc/en-us/articles/53828872099217-How-to-Set-up-DAM-MCP) | — |
+| [Iconik](https://www.iconik.io/) | Media, metadata | — | Contextual | Media review | — | ✓ | Review, publishing | [✓](https://app.iconik.io/mcp/docs/) | — |
+| [Frame.io](https://frame.io/) | Collections, metadata | — | Transcription | Media feedback | — | [Stacks](https://help.frame.io/en/articles/9101068-versioning-in-frame-io) | Approval, sharing | — | — |
+| [Kitsu](https://github.com/cgwire/kitsu) | Animation & VFX | — | — | [Playlists](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | — | [Review cuts](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | Team delivery | — | ✓ |
+| [Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking/overview) | Shots, assets, tasks | — | — | Media review | — | [Submissions](https://help.autodesk.com/cloudhelp/ENU/SG-Supervisor-Artist/files/sa-review-approval/SG_Supervisor_Artist_sa_review_approval_sa_submitting_work_html.html) | Production pipeline | — | — |
+| [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | Marketplace | — | — | [3D](https://dev.epicgames.com/documentation/fab/using-the-3d-editor-in-fab) | — | — | UE, Unity assets | — | — |
+| [KitBash3D Cargo](https://kitbash3d.com/pages/cargo) | Models, materials, HDRIs | ✓ | Text, similarity | — | — | — | UE, Blender & more | — | — |
+| [Chaos Cosmos](https://www.chaos.com/cosmos) | Models, materials, skies | — | Generation | — | — | — | V-Ray, Corona & more | — | — |
+| [Blendkit](https://www.blendkit.com/) | Models, materials, brushes | — | — | — | — | — | Blender | — | — |
+
+**How to read the table.** Image matching includes reference images and visual similarity. Inspection distinguishes thumbnails from 3D views. Versions can mean edit history, revision comparisons or source control. The entries describe the named workflows, not identical feature sets. The open-source column concerns the software, not the assets it manages.
+
+This selection spans 3D libraries, creative tools, team DAM, production tracking and marketplaces. It draws on official documentation, including optional plug-ins and paid plans. It is not an exhaustive census or a head-to-head benchmark. [Suggest a correction with a source](https://github.com/sheeepa/Shijing/issues/new?template=03-suggestion.md).
+
+<a name="features"></a>
+
+## Inside Shijing 1.0 · 21 workflows, 84 things to try
+
+**One free, open-source app, from first scan to editor handoff and back.** Pick a familiar asset pack and follow it through the table.
+
+| Area | ① | ② | ③ | ④ |
+| :--- | :--- | :--- | :--- | :--- |
+| **Intake** | Link folders in place | Collect copies | Drop files or folders | Collect from ZIP |
+| **Sources** | Scan in batches | Search indexed batches | Browse offline records | Verify media on reconnect |
+| **Identity** | Distinguish assets from files | Link alternate formats | Pick a preferred format | Unlink mistaken matches |
+| **Packs** | Assign a primary pack | Group by directory | Share pack metadata | Keep item exceptions |
+| **Metadata** | Nested tags and aliases | Ratings and notes | Custom fields | Track sources and rights |
+| **Batch edits** | CSV / JSON exchange | Preview changes | Check revisions | Undo the last batch |
+| **Search** | Names and paths | Titles and tags | Explain matches | Save smart collections |
+| **Filters** | Width, depth and height | Color and format | Combine or exclude rules | Flag unknown values |
+| **Local AI⁺** | English or Chinese text | Image search | Image + text | Explicit deep review |
+| **Selection** | Scope access by pack | Read-only cross-library search | Shared basket | Pin revisions in collections |
+| **Decisions** | Compare 2–4 items | Picks and alternatives | Record decisions | Flag stale links |
+| **3D inspection** | Material and clay | Wireframe and face normals | UV checker | Isolate a material slot |
+| **Mesh details** | Triangle and position counts | Measured size and units | Switch lighting rigs | Save a view as the cover |
+| **Textures** | Isolate RGBA channels | Check tiling and seams | Normals and ORM | Preview on a sphere |
+| **Dependencies** | Trace model to map | Find known users | Find shared or missing files | Compare revisions |
+| **Validation** | Check a selection | JSON rule presets | Check units and bounds | Export batch reports |
+| **File delivery** | Export originals | Include dependencies | Check name conflicts | Keep receipts |
+| **Editor exchange⁺** | Preflight and simulation | Return a UE selection | Return Blender assets | Guarded withdrawal |
+| **MCP clients⁺** | Pair on desktop | Grant per operation | Separate path and file access | Revoke per connection |
+| **Recovery** | Verify backup before upgrade | Migration ZIP | Restore separately | Reauthorize sources |
+| **Jobs** | Pause and resume | Cancel indexing | Set preview cache size | Release idle AI workers |
+
+**⁺** Smart search needs a [compatible local component and index](guide/Notices/Consent.md). [MCP](guide/MCP.md) is off by default. [Unreal](guide/UE.md) and [Blender](guide/Blender.md) integrations are separate downloads for the [tested host versions](guide/Compatibility.md). A missing measurement stays unknown. Shijing tracks usage rights you record and cannot grant a license for an asset.
 
 ## How much of your project depends on one texture?
 
 You’re about to replace a wood grain texture. Which materials reference it? Which models share it? Which revision went into the engine last time? Could an AI assistant help organize two asset packs without ever seeing the original file paths?
 
 One asset can span many files, and one file can serve many assets. Shijing connects files, assets, dependencies, revisions and project usage records so you can trace where something came from and what a change could affect.
-
-| What we’re aiming for | What you can do in the 1.0 Public Preview |
-| --- | --- |
-| **Coverage across the asset lifecycle** | Link folders or collect copies. Batch-edit tags and custom fields, search across libraries, inspect models and textures, send a selection to Unreal Engine or Blender and bring assets back. |
-| **Power for production decisions** | Find candidates from an image, then narrow the results by measured dimensions. Trace a missing map from a model or work backwards from a texture to the models that share it. Check usage rights and companion files for the revision you picked. |
-| **A modern architecture for people and agents** | The desktop and MCP share application rules. Give an assistant access to selected packs and separately control previews, originals and writes. Review proposed changes, approve them and check the resulting receipts. |
 
 **Your files stay under your control.** Link folders in place. Even offline, with no AI component installed, you can search, filter, inspect and export originals. References reflect known relationships within your permissions. An empty list cannot rule out other uses.
 
@@ -111,41 +185,6 @@ MCP is off by default. Approve connections in the desktop app. File paths, origi
 [Pairing, permissions and revocation](guide/MCP.md) · [Privacy](guide/Privacy.md)
 
 </details>
-
-<a name="compare"></a>
-
-## Shijing alongside 16 asset tools
-
-**Shijing brings asset management, 3D inspection, editor handoffs and AI automation into one free, open-source project.** Start with a task you do every day to see where Shijing fits alongside your existing tools.
-
-| Tool | A good fit for | Where Shijing fits |
-| --- | --- | --- |
-| [Connecter Suite](https://connecterapp.com/) | Manage 3D libraries across 3ds Max, UE, Blender and more, with on-device AI tagging and MCP. | For a free, open-source Windows workflow, inspect Shijing’s reader, MCP permissions and both integrations in one repo. |
-| [Eagle](https://en.eagle.cool/) | Collect references from the web and search by color, description or visual similarity. | Turn a reference into a shortlist of models, then compare measured dimensions, geometry and material slots. |
-| [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | Browse models, materials and lights in 3ds Max, find similar assets and relink textures in batches. | Inspect static models from different sources before opening an editor, then choose UE or Blender as the destination. |
-| [Adobe Bridge](https://www.adobe.com/products/bridge.html) | Edit metadata in bulk and organize creative files with collections and filters. | Follow reverse references to see which known models use a texture you’re about to change. |
-| [Perforce P4 DAM](https://www.perforce.com/products/p4/p4-dam) | Review versions, annotate assets and inspect animations with a team on P4. | Link local folders and check a selection and its dependencies without setting up a version server. |
-| [Anchorpoint](https://www.anchorpoint.app/) | Coordinate Git history and file locking for game projects and large art files. | Pick originals and dependencies in Shijing, then hand them off to your team’s version control. |
-
-<details>
-<summary>Compare 10 more tools for references, photography, scene building and asset sourcing</summary>
-
-| Tool | A good fit for | Where Shijing fits |
-| --- | --- | --- |
-| [Billfish](https://www.billfish.cn/) | Capture web inspiration, organize references and search by image. | Use a reference to find candidates, then check model units, dimensions and missing files. |
-| [Pixcall](https://pixcall.com/) | Sync assets across devices via cloud or removable storage. | Search across permitted local libraries and collect a selection in one basket. |
-| [PureRef](https://www.pureref.com/handbook/) | Arrange references on a board to explore mood and composition. | Use a reference to find local models and save a scene plan with alternatives. |
-| [digiKam](https://www.digikam.org/about/) | Organize a photo library, RAW files and photographic metadata. | For material work, isolate channels and inspect normal maps and tiling seams. |
-| [XnView MP](https://www.xnview.com/en/xnviewmp/) | Browse, edit and convert a wide range of image formats. | Trace an image back to the materials and models that use it. |
-| [Polygonflow Dash](https://www.polygonflow.io/) | Browse assets across UE5 projects, scatter objects and build environments in the editor. | Compare dimensions and triangle counts outside the project before deciding what to import. |
-| [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | Organize, filter and use native assets in an Unreal project. | Review external references, source models and approved UE assets together before handoff. |
-| [ResourceSpace](https://www.resourcespace.com/) | Run an open-source team DAM with metadata, search and workflows. | Inspect meshes and textures on a Windows workstation and export verified dependencies. |
-| [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | Discover and acquire assets for different engines on a marketplace. | Catalog licensed downloads alongside your own work and keep source notes. |
-| [Chaos Cosmos](https://www.chaos.com/cosmos) | Choose curated 3D content for visualization in the Chaos ecosystem. | Build a shortlist from your own folders and files from multiple sources. |
-
-</details>
-
-*Product links lead to official documentation or product pages. These are workflow comparisons, not performance benchmarks. Features can vary by edition, plug-in and host version.*
 
 <a name="architecture"></a>
 
