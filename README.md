@@ -16,7 +16,7 @@
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>下载便携版 ZIP</strong></a>　·　
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">安装版 EXE</a>　·　
   <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">发行说明与校验表</a>　·　
-  <a href="QUICKSTART.md">快速开始</a>　·　<a href="#compare">35 款工具对比</a>　·　<a href="#features">完整功能表</a>　·　<a href="#architecture">技术架构</a>　·　
+  <a href="QUICKSTART.md">快速开始</a>　·　<a href="#compare">35 款工具对比</a>　·　<a href="#design">设计思想</a>　·　<a href="#features">完整功能表</a>　·　<a href="#architecture">技术架构</a>　·　
   <a href="README.en.md">English</a>
 </p>
 
@@ -24,51 +24,159 @@
 
 <a name="compare"></a>
 
-## 资产管理大对比 · 拾景与 34 款工具
+## 拾景与 34 款工具横评 · 01　资产管理与制作
 
-**✓** 有公开依据　**⁺** 需选装或有条件　**—** 未核实或不适用，不代表不支持。点产品名查来源。
+✅ 已确认　 ✅⁺ 需组件、套餐或额外配置　 ❌ 明确受限　 — 未核实或不适用
 
-| 软件 | 整理与检索 | 图搜 | AI | 预览与检查 | 依赖 | 版本 | 交付与协作 | MCP | 开源 |
-| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: |
-| **[拾景 Shijing](guide/Compatibility.md)** | **[多库、智能集合](guide/Guide.zh.md)** | **[✓⁺](guide/Notices/Consent.md)** | **[图文联合⁺](guide/Notices/Consent.md)** | **[3D、PBR、RGBA](guide/Compatibility.md)** | **[双向反查](desktop/Modules/Relations)** | **[修订对比](desktop/Modules/Relations)** | **[UE](guide/UE.md) / [Blender](guide/Blender.md)⁺** | **[✓⁺](guide/MCP.md)** | **[✓](TERMS.md)** |
-| [Connecter Suite](https://connecterapp.com/) | 3D 库、标签 | — | 本机标注 | 3D | [外部引用](https://designconnected.zendesk.com/hc/en-us/articles/39457986207890-External-References-View) | [✓](https://designconnected.zendesk.com/hc/en-us/articles/10902795121426-Adding-Asset-Versions-to-the-Version-Control) | 3ds Max、UE、Blender | ✓ | — |
-| [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | 模型、材质、灯光 | ✓ | 描述、相似 | 3D、材质 | 重连 | — | 3ds Max | — | — |
-| [Perforce P4 DAM](https://www.perforce.com/products/p4/p4-dam) | 资产包、元数据 | — | 自动标签 | 3D、动画、批注 | 模型引用 | P4 | 团队审阅 | — | — |
-| [Unity Asset Manager](https://docs.unity.com/en-us/asset-manager/basic-concepts) | 文件夹、元数据 | — | — | [3D](https://docs.unity.com/en-us/asset-manager/preview-generation-3d-model) | [✓](https://docs.unity.com/en-us/asset-manager/asset-dependencies) | ✓ | [Unity Editor](https://docs.unity3d.com/Packages/com.unity.asset-manager-for-unity@1.0/manual/index.html) | — | — |
-| [Anchorpoint](https://www.anchorpoint.app/) | [美术文件、元数据](https://docs.anchorpoint.app/assets/browser/) | — | [标签](https://docs.anchorpoint.app/assets/ai-tagging/) | [3D 缩略图](https://docs.anchorpoint.app/assets/browser/) | — | Git | 锁定、团队协作 | — | — |
-| [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | 工程资产、集合 | — | 语义检索⁺ | [静态网格](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-editor-ui-in-unreal-engine) | [引用图](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine) | [差异对比⁺](https://dev.epicgames.com/documentation/unreal-engine/ue-diff-tool-in-unreal-engine) | 跨工程迁移 | [编辑器⁺](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) | — |
-| [Blender Asset Browser](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | 目录、标签 | — | — | 资产缩略图 | 追加依赖 | — | 链接、追加 | — | [✓](https://github.com/blender/blender/blob/main/COPYING) |
-| [Polygonflow Dash](https://www.polygonflow.io/) | 跨工程 UE 资产 | — | 自动标签 | UE 场景 | — | — | UE5 布景 | — | — |
-| [NVIDIA USD Search](https://github.com/NVIDIA-Omniverse/usd-search) | OpenUSD 场景检索 | ✓ | 混合检索 | 空间筛选 | — | — | 检索服务 | — | ✓ |
-| [Eagle](https://en.eagle.cool/) | 参考库、智能文件夹 | ✓ | 描述、标签 | [3D 缩略图](https://en.eagle.cool/support/article/supported-3d-file-formats-for-thumbnail-preview-what-about-3ds-max-and-maya) | — | — | 网页采集 | [插件](https://en.eagle.cool/blog/post/eagle-plugin-mcp-skill) | — |
-| [Billfish](https://www.billfish.cn/) | 设计素材、标签 | ✓ | 内容识别 | 素材预览 | — | — | 网页采集 | — | — |
-| [Pixcall](https://pixcall.com/) | 标签组、颜色 | — | — | 3D 预览⁺ | — | — | 跨设备同步 | — | — |
-| [Adobe Bridge](https://www.adobe.com/products/bridge.html) | 集合、元数据 | — | — | 创意文件 | — | — | Creative Cloud | — | — |
-| [PureRef](https://www.pureref.com/handbook/features/) | 参考板、分组 | — | — | 图片、笔记 | — | — | 参考图导出 | — | — |
-| [Allusion](https://github.com/allusion-app/Allusion) | [分层标签、目录](https://allusion-app.github.io/) | — | — | 图片 | — | — | 本地图库 | — | ✓ |
-| [TagStudio](https://github.com/TagStudioDev/TagStudio) | 标签、自定义字段 | — | — | 图像、STL | — | — | 原目录建库 | — | ✓ |
-| [digiKam](https://www.digikam.org/about/) | 相册、元数据 | [✓](https://docs.digikam.org/en/left_sidebar/similarity_view.html) | [人脸](https://docs.digikam.org/en/left_sidebar/people_view.html) | RAW、视频 | — | [编辑版本](https://docs.digikam.org/en/right_sidebar/versions_view.html) | 相机导入 | — | ✓ |
-| [XnView MP](https://www.xnview.com/en/xnviewmp/) | 文件、元数据 | — | — | 多图对比 | — | — | 批量转换 | — | — |
-| [Adobe Lightroom](https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html) | 相册、堆栈 | — | 自然语言 | 照片 | — | [编辑版本](https://helpx.adobe.com/lightroom/web/share-your-work/review-and-download/view-versions.html) | 照片编辑 | — | — |
-| [Immich](https://github.com/immich-app/immich) | 自托管图库 | — | [语义、人脸](https://docs.immich.app/features/searching/) | 照片、视频 | — | — | 共享相册 | — | ✓ |
-| [PhotoPrism](https://www.photoprism.app/features) | 相册、多条件 | — | 人脸识别 | 照片、查重 | — | — | 相册链接 | — | [✓](https://github.com/photoprism/photoprism) |
-| [Synology Photos](https://www.synology.com/en-global/dsm/feature/photos) | 条件相册 | — | 人脸、物体 | 照片、视频 | — | — | NAS 备份与分享 | — | — |
-| [ResourceSpace](https://www.resourcespace.com/) | 元数据、资源库 | [✓⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | [CLIP 检索⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | 图片 | — | — | 团队工作流 | [✓](https://www.resourcespace.com/knowledge-base/api/mcp) | ✓ |
-| [Daminion](https://daminion.net/) | 团队素材、关键词 | 相似检测 | 关键词 | [3D](https://daminion.net/docs/3d-asset-management/exploring-the-3d-viewer/) | — | 历史回退 | 自托管、云端 | — | — |
-| [Bynder](https://www.bynder.com/en/products/digital-asset-management/) | 品牌资产、元数据 | [✓](https://support.bynder.com/hc/en-us/articles/13812016590354-Search-by-Image) | 自然语言 | [资产详情](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | — | [历史记录](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | 审批、分发 | [✓](https://support.bynder.com/hc/en-us/articles/39027548047890-Understanding-Bynder-MCP) | — |
-| [Canto](https://www.canto.com/) | 品牌素材库 | [相似检索⁺](https://www.canto.com/product/ai-visual-search/) | [视觉检索⁺](https://www.canto.com/product/ai-visual-search/) | [视频帧](https://www.canto.com/product/ai-visual-search/) | — | [✓](https://support.canto.com/hc/en-us/articles/23002229743889-How-Versions-work) | 审阅、模板 | [✓](https://support.canto.com/hc/en-us/articles/53828872099217-How-to-Set-up-DAM-MCP) | — |
-| [Iconik](https://www.iconik.io/) | 媒体资产、元数据 | — | 语境检索 | 媒体审阅 | — | ✓ | 协作、发布 | [✓](https://app.iconik.io/mcp/docs/) | — |
-| [Frame.io](https://frame.io/) | 集合、自定义字段 | — | 转录 | 媒体批注 | — | [版本栈](https://help.frame.io/en/articles/9101068-versioning-in-frame-io) | 审批、分享 | — | — |
-| [Kitsu](https://github.com/cgwire/kitsu) | 动画与视效制作 | — | — | [审片列表](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | — | [送审版](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | 团队交付 | — | ✓ |
-| [Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking/overview) | 镜头、资产、任务 | — | — | 媒体审阅 | — | [送审版](https://help.autodesk.com/cloudhelp/ENU/SG-Supervisor-Artist/files/sa-review-approval/SG_Supervisor_Artist_sa_review_approval_sa_submitting_work_html.html) | 制作管线 | — | — |
-| [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | 数字资产市场 | — | — | [3D](https://dev.epicgames.com/documentation/fab/using-the-3d-editor-in-fab) | — | — | UE、Unity 资产 | — | — |
-| [KitBash3D Cargo](https://kitbash3d.com/pages/cargo) | 模型、材质、HDRI | ✓ | 描述、相似 | — | — | — | UE、Blender 等 | — | — |
-| [Chaos Cosmos](https://www.chaos.com/cosmos) | 模型、材质、天空 | — | 资产生成 | — | — | — | V-Ray、Corona 等 | — | — |
-| [Blendkit](https://www.blendkit.com/) | 模型、材质、笔刷 | — | — | — | — | — | Blender | — | — |
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [Connecter](https://connecterapp.com/) | [Eagle](https://en.eagle.cool/) | [Kstudio PM](https://3d-kstudio.com/product/project-manager/) | [Anchorpoint](https://www.anchorpoint.app/) | [P4 DAM](https://www.perforce.com/products/p4/p4-dam) | [Unity AM](https://docs.unity.com/en-us/asset-manager/basic-concepts) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 免费商用¹ | [✅](TERMS.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid) | [❌](https://en.eagle.cool/support/article/eagle-pricing) | [❌](https://3d-kstudio.com/faq/whats-the-difference-between-the-demo-and-the-full-version/) | [❌](https://www.anchorpoint.app/pricing) | [❌](https://www.perforce.com/products/p4/pricing) | — |
+| 独立于 DCC 与引擎 | ✅ | ✅ | ✅ | [❌](https://3d-kstudio.com/faq/which-3d-programs-are-supported/) | [✅](https://docs.anchorpoint.app/assets/browser/) | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/get-started) |
+| 首次建库无需联网 | ✅ | — | [❌](https://en.eagle.cool/support/article/can-i-use-eagle-without-an-internet-connection) | — | — | — | [❌](https://docs.unity.com/en-us/asset-manager/get-started) |
+| 无需单独的库服务器 | [✅](guide/Privacy.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid) | [✅](https://en.eagle.cool/support/article/why-does-eagle-use-a-centralized-library-structure) | ✅ | [✅](https://www.anchorpoint.app/pricing) | [❌](https://www.perforce.com/products/p4/p4-dam) | [❌](https://docs.unity.com/en-us/asset-manager/get-started) |
+| 原目录直接纳管，无需复制 | [✅](guide/Privacy.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/22574416824722-Adding-Folders-to-Connecter) | [❌](https://en.eagle.cool/support/article/why-does-eagle-use-a-centralized-library-structure) | ✅ | [✅](https://docs.anchorpoint.app/assets/browser/) | — | — |
+| 标签或分类管理 | [✅](guide/Guide.zh.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/11916717807762-Tags) | ✅ | ✅ | [✅](https://www.anchorpoint.app/pricing) | [✅](https://help.perforce.com/helix-core/helix-dam/2026.3.0/Content/HelixDAM-User/searching-for-assets.html) | ✅ |
+| 按名称或元数据检索 | [✅](guide/Guide.zh.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/12981713976466-Overview-of-the-Search-and-Filtering-Functionalities) | ✅ | ✅ | [✅](https://www.anchorpoint.app/pricing) | [✅](https://help.perforce.com/helix-core/helix-dam/2026.3.0/Content/HelixDAM-User/searching-for-assets.html) | [✅](https://docs.unity3d.com/Packages/com.unity.asset-manager-for-unity@1.0/manual/index.html) |
+| 按颜色查找 | [✅](guide/Guide.zh.md) | — | ✅ | ✅ | — | — | — |
+| 参考图找相似资产 | [✅⁺](guide/Notices/Consent.md) | — | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| 自然语言检索 | [✅⁺](guide/Notices/Consent.md) | — | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| 本机 AI 检索或标注 | [✅⁺](guide/Notices/Consent.md) | ✅⁺ | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| 3D 预览或缩略图 | ✅ | [✅](https://connecterapp.com/subscriptions) | [✅](https://en.eagle.cool/support/article/supported-3d-file-formats-for-thumbnail-preview-what-about-3ds-max-and-maya) | ✅ | [✅](https://docs.anchorpoint.app/assets/browser/) | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/preview-generation-3d-model) |
+| 交互式三维查看 | ✅ | [✅](https://connecterapp.com/subscriptions) | — | ✅ | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-manager-collaboration/viewer-ui-ref) |
+| 三维线框视图 | [✅](guide/Guide.zh.md) | — | — | — | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-manager-collaboration/viewer-ui-ref) |
+| 贴图平铺检查 | [✅](guide/Guide.zh.md) | [✅](https://connecterapp.com/subscriptions) | — | — | — | — | — |
+| 外部引用或依赖管理 | [✅](desktop/Modules/Relations) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/39457986207890-External-References-View) | — | ✅ | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-dependencies) |
+| 版本记录或修订对比 | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅⁺](https://designconnected.zendesk.com/hc/en-us/articles/10902795121426-Adding-Asset-Versions-to-the-Version-Control) | — | — | ✅ | ✅ | ✅ |
+| 直接接入 Unreal Engine | [✅⁺](guide/UE.md) | ✅⁺ | — | — | [✅⁺](https://docs.anchorpoint.app/integrations/unreal/) | — | — |
+| 直接接入 Blender | [✅⁺](guide/Blender.md) | ✅⁺ | — | — | — | — | — |
+| MCP 客户端接入 | [✅⁺](guide/MCP.md) | ✅⁺ | [✅⁺](https://en.eagle.cool/blog/post/eagle-plugin-mcp-skill) | — | — | — | — |
+| 主程序开源 | [✅](LICENSE) | — | [❌](https://en.eagle.cool/eula) | — | — | — | — |
+| 团队 Git 文件锁 | [❌](guide/Compatibility.md) | — | — | — | [✅⁺](https://www.anchorpoint.app/pricing) | — | — |
+| 动画逐帧审阅 | [❌](guide/Compatibility.md) | — | — | — | — | ✅ | — |
 
-**怎么读这张表？** 图搜包括按参考图查找和库内视觉相似匹配。预览区分缩略图与三维查看。版本列区分编辑历史、修订对比和版本控制。开源指软件代码，素材授权另计。
+¹ 免费商用指企业能长期使用的免费方案，试用和演示版不计。Connecter 包含[个人工作区](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid)。Anchorpoint 免费层限非商业用途，P4 DAM 在 P4 Scale 中另收费。Kstudio PM 指 3ds Max 的 Project Manager，Unity AM 指 Unity Cloud 的 Asset Manager。
 
-选取三维资产库、设计与摄影工具、团队数字资产管理系统、制作跟踪工具和素材平台。依据各家公开资料，部分能力取决于套餐、插件及宿主版本。表格不穷举全部产品，也不做性能排名。[补充工具或提交勘误，请附官方依据](https://github.com/sheeepa/Shijing/issues/new?template=03-suggestion.md)。
+**横看同一功能，竖看一款软件。** 点击软件名或带链接的符号查依据。横线不算否定。版本涵盖修订记录、编辑历史或版本控制，打勾不代表深度、价格和支持格式完全相同。[继续看其余 28 款](#more-tools) · [拾景的四组招牌能力](#highlights)
+
+<a name="design"></a>
+
+## 设计思想 · 让资产库记住每一次选择
+
+**把模型从项目里拿走很容易。半年后，你还能说清它为什么在这里吗？** 当时选了哪个版本？哪几张贴图是共用的？只改一张木纹图，会影响柜子、书桌，还是整个房间？
+
+拾景围绕这几个问题做了三个决定。
+
+- **以物件为中心，文件保留原位。** 一把椅子可以有 FBX、GLB 和多张贴图。你可以确认哪些文件代表同一件物品，指定首选表示，也能随时解除关联。图库可以折叠，交付时仍能选定具体文件。
+- **让 AI 提名，让证据决定。** 一张图可以帮你找到相似的椅子。它能不能放进场景，要看模型的实际尺寸。缺单位就标为待核，缺贴图就列出来。没有合格结果时，允许交白卷。
+- **每次交付都要能回头查。** 选材时留下版本和理由，写入前核对依赖与权限，交付后保留回执。连接中断时先查原操作。有人已经改过的文件，撤回时要保护。
+
+<a name="highlights"></a>
+
+## 关键亮点 · 拾景的独特组合
+
+**原位建库 × 本机图文检索 × 三维依赖反查 × UE 与 Blender 回库 × 可撤权的 MCP × 开源桌面**
+
+按本页列出的公开资料，只有拾景的这六项能力全部得到核实。其他工具也擅长其中的单项，拾景把它们串成了下面四条工作流。
+
+| 你要解决的事 | 拾景如何把功能串起来 |
+| --- | --- |
+| **01　给一个场景选齐资产** | 从多个获准资料库挑选，把确定项和备选放进同一方案。外库只存引用和当时的修订。原件换了，旧方案会要求复核，避免悄悄换成新版。 |
+| **02　查清一张贴图的影响范围** | 从模型顺查材质与外部贴图，再从贴图反查已知使用者。把共享文件、缺件与修订差异放在一起核对。只显示当前授权下已确认的关系。 |
+| **03　让 AI 选材，原件仍由你掌握** | 只开放两个包，让助手按图和尺寸找候选。允许检索不等于允许读取原件或真实路径。每个连接独立授权、随时撤销。[查看 MCP 权限](guide/MCP.md) |
+| **04　把工程成果带回下一次创作** | 从资料库向 [UE](guide/UE.md) 或 [Blender](guide/Blender.md) 交付，重开后核实接收和复用结果。再将选中的工程资产回收到库里。只对符合条件的本批新增项执行撤回。 |
+
+**你的资产，始终由你决定怎么用。** 基础检索、检查与原件取回不依赖 AI。用现有文件夹就能开始，原件不必上传。智能模式、宿主插件和 MCP 的启用条件见[功能全览](#features)。
+
+<a name="more-tools"></a>
+
+## 再看 28 款工具，按工作场景选
+
+✅ 已确认 · ✅⁺ 有条件 · ❌ 明确受限 · — 未核实或不适用。
+
+### 02　引擎、DCC 与场景检索
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | [Blender Asset Browser](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | [Polygonflow Dash](https://www.polygonflow.io/) | [USD Search](https://github.com/NVIDIA-Omniverse/usd-search) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 无需启动宿主即可查找 | [✅](guide/Guide.zh.md) | [❌](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | [❌](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | [❌](https://www.polygonflow.io/documentation/getting-started/quickstart) | ✅ |
+| 标签或集合 | [✅](guide/Guide.zh.md) | ✅ | ✅ | ✅ | ✅ |
+| 本机或服务端 AI 检索与标注 | [✅⁺](guide/Notices/Consent.md) | ✅⁺ | — | ✅ | ✅ |
+| 按参考图检索 | [✅⁺](guide/Notices/Consent.md) | — | — | — | ✅ |
+| 几何尺寸或包围盒查询 | [✅](guide/Guide.zh.md) | — | — | — | ✅ |
+| 模型或场景预览 | ✅ | [✅](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-editor-ui-in-unreal-engine) | ✅ | ✅ | ✅ |
+| 依赖查看或随件带入 | [✅](desktop/Modules/Relations) | [✅](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine) | ✅ | — | ✅⁺ |
+| 修订差异对比 | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅⁺](https://dev.epicgames.com/documentation/unreal-engine/ue-diff-tool-in-unreal-engine) | — | — | — |
+| 原生 UE 资产迁移 | [✅⁺](guide/UE.md) | ✅ | — | — | — |
+| MCP 接入 | [✅⁺](guide/MCP.md) | [✅⁺](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) | — | — | — |
+| 开源实现 | [✅](LICENSE) | — | [✅](https://github.com/blender/blender/blob/main/COPYING) | — | ✅ |
+
+### 03　设计素材与参考图库
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [Billfish](https://www.billfish.cn/) | [Pixcall](https://pixcall.com/) | [Bridge](https://www.adobe.com/products/bridge.html) | [PureRef](https://www.pureref.com/handbook/features/) | [Allusion](https://github.com/allusion-app/Allusion) | [TagStudio](https://github.com/TagStudioDev/TagStudio) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 标签或分组 | [✅](guide/Guide.zh.md) | ✅ | ✅ | ✅ | ✅ | [✅](https://allusion-app.github.io/) | ✅ |
+| 按元数据筛选 | [✅](guide/Guide.zh.md) | — | ✅ | ✅ | — | [✅](https://allusion-app.github.io/) | ✅ |
+| 按颜色查找 | [✅](guide/Guide.zh.md) | — | ✅ | — | — | — | — |
+| 参考图搜图 | [✅⁺](guide/Notices/Consent.md) | ✅ | — | — | — | — | — |
+| 三维格式预览 | ✅ | — | ✅⁺ | — | — | — | ✅ |
+| 本地文件夹原位管理 | [✅](guide/Privacy.md) | — | — | ✅ | — | [✅](https://allusion-app.github.io/) | ✅ |
+| 无需厂商账号即可开始 | ✅ | — | — | [❌](https://helpx.adobe.com/bridge/desktop/get-started/technical-requirements.html) | — | — | — |
+| 云端多设备同步 | [❌](guide/Privacy.md) | — | ✅⁺ | — | — | — | — |
+| 自由画布排版 | [❌](guide/Guide.zh.md) | — | — | — | ✅ | — | — |
+| 主程序开源 | [✅](LICENSE) | — | — | — | — | ✅ | ✅ |
+
+### 04　摄影、个人图库与自托管
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [digiKam](https://www.digikam.org/about/) | [XnView MP](https://www.xnview.com/en/xnviewmp/) | [Lightroom](https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html) | [Immich](https://github.com/immich-app/immich) | [PhotoPrism](https://www.photoprism.app/features) | [Synology Photos](https://www.synology.com/en-global/dsm/feature/photos) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 相册、集合或分组 | [✅](guide/Guide.zh.md) | ✅ | — | ✅ | ✅ | ✅ | ✅ |
+| 按元数据查找 | [✅](guide/Guide.zh.md) | ✅ | ✅ | ✅ | [✅](https://docs.immich.app/features/searching/) | ✅ | ✅ |
+| 自然语言检索 | [✅⁺](guide/Notices/Consent.md) | — | — | ✅ | [✅](https://docs.immich.app/features/searching/) | — | — |
+| 视觉相似匹配 | [✅⁺](guide/Notices/Consent.md) | [✅](https://docs.digikam.org/en/left_sidebar/similarity_view.html) | — | — | — | — | — |
+| 人脸识别 | [❌](guide/Guide.zh.md) | [✅](https://docs.digikam.org/en/left_sidebar/people_view.html) | — | — | ✅ | ✅ | ✅ |
+| 修订或编辑版本 | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅](https://docs.digikam.org/en/right_sidebar/versions_view.html) | — | [✅](https://helpx.adobe.com/lightroom/web/share-your-work/review-and-download/view-versions.html) | — | — | — |
+| 本机桌面直接建库，无需服务 | [✅](guide/Privacy.md) | ✅ | ✅ | — | [❌](https://docs.immich.app/install/requirements/) | [❌](https://docs.photoprism.app/getting-started/) | [❌](https://www.synology.com/en-us/dsm/7.4/software_spec/synology_photos) |
+| 桌面版免费商用¹ | [✅](TERMS.md) | ✅ | [❌](https://www.xnview.com/en/faq/) | — | — | — | — |
+| 开源实现 | [✅](LICENSE) | ✅ | — | — | ✅ | [✅](https://github.com/photoprism/photoprism) | — |
+
+### 05　团队数字资产管理（DAM）
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [ResourceSpace](https://www.resourcespace.com/) | [Daminion](https://daminion.net/) | [Bynder](https://www.bynder.com/en/products/digital-asset-management/) | [Canto](https://www.canto.com/) | [Iconik](https://www.iconik.io/) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 元数据管理 | [✅](guide/Guide.zh.md) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| AI 检索或标注 | [✅⁺](guide/Notices/Consent.md) | [✅⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | ✅ | ✅ | [✅⁺](https://www.canto.com/product/ai-visual-search/) | ✅ |
+| 视觉相似匹配 | [✅⁺](guide/Notices/Consent.md) | [✅⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | ✅ | [✅](https://support.bynder.com/hc/en-us/articles/13812016590354-Search-by-Image) | [✅⁺](https://www.canto.com/product/ai-visual-search/) | — |
+| 三维模型查看 | ✅ | — | [✅](https://daminion.net/docs/3d-asset-management/exploring-the-3d-viewer/) | — | — | — |
+| 版本记录或对比 | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | — | ✅ | [✅](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | [✅](https://support.canto.com/hc/en-us/articles/23002229743889-How-Versions-work) | ✅ |
+| MCP 客户端接入 | [✅⁺](guide/MCP.md) | [✅](https://www.resourcespace.com/knowledge-base/api/mcp) | — | [✅](https://support.bynder.com/hc/en-us/articles/39027548047890-Understanding-Bynder-MCP) | [✅](https://support.canto.com/hc/en-us/articles/53828872099217-How-to-Set-up-DAM-MCP) | [✅](https://app.iconik.io/mcp/docs/) |
+| 团队在线审阅 | [❌](guide/Privacy.md) | — | — | ✅ | ✅ | ✅ |
+| 无需服务端即可建库 | [✅](guide/Privacy.md) | [❌](https://www.resourcespace.com/knowledge-base/systemadmin/general_requirements) | [❌](https://daminion.net/) | — | — | — |
+| 开源实现 | [✅](LICENSE) | ✅ | — | — | — | — |
+
+### 06　制作跟踪与审阅
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [Frame.io](https://frame.io/) | [Kitsu](https://github.com/cgwire/kitsu) | [Autodesk Flow](https://www.autodesk.com/products/flow-production-tracking/overview) |
+| :--- | :---: | :---: | :---: | :---: |
+| 资产或素材管理 | [✅](guide/Guide.zh.md) | ✅ | ✅ | ✅ |
+| 版本或送审记录 | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅](https://help.frame.io/en/articles/9101068-versioning-in-frame-io) | [✅](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | [✅](https://help.autodesk.com/cloudhelp/ENU/SG-Supervisor-Artist/files/sa-review-approval/SG_Supervisor_Artist_sa_review_approval_sa_submitting_work_html.html) |
+| 团队在线审阅 | [❌](guide/Privacy.md) | ✅ | [✅](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | ✅ |
+| 制作任务分派 | [❌](guide/Guide.zh.md) | ✅ | — | [✅](https://help.autodesk.com/cloudhelp/ENU/SG-Producer/files/pr-scheduling-tasks/SG_Producer_pr_scheduling_tasks_pr_tasks_pipeline_steps_html.html) |
+| 音视频转录 | [❌](guide/Compatibility.md) | ✅ | — | — |
+| 开源实现 | [✅](LICENSE) | — | ✅ | — |
+
+### 07　资产市场与内容库
+
+| 功能 | [⭐ 拾景](guide/Compatibility.md) | [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | [Cargo](https://kitbash3d.com/pages/cargo) | [Chaos Cosmos](https://www.chaos.com/cosmos) | [Blendkit](https://www.blendkit.com/) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 浏览三维资产 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 从参考图找相似素材 | [✅⁺](guide/Notices/Consent.md) | — | ✅ | — | — |
+| 交互式三维查看 | ✅ | [✅](https://dev.epicgames.com/documentation/fab/using-the-3d-editor-in-fab) | — | — | — |
+| UE 工作流 | [✅⁺](guide/UE.md) | ✅ | ✅ | — | — |
+| Blender 工作流 | [✅⁺](guide/Blender.md) | — | ✅ | — | ✅ |
+| 离线使用核心功能 | [✅](guide/Privacy.md) | — | [❌](https://help.kitbash3d.com/en/articles/7833705-error-106-no-internet-connection) | — | — |
+| 无需登录即可入库 | ✅ | [❌](https://dev.epicgames.com/documentation/fab/purchasing-and-downloading-assets-in-fab) | [❌](https://help.kitbash3d.com/en/articles/7204303-using-cargo-sign-in-and-sign-up) | — | — |
+| 内置素材交易市场 | [❌](guide/Guide.zh.md) | ✅ | — | — | — |
+
+以上按各家公开资料整理，版本和插件会影响可用范围，不作性能排名。[补充工具或提交勘误，请附官方依据](https://github.com/sheeepa/Shijing/issues/new?template=03-suggestion.md) · [回到首表](#compare)
 
 <a name="features"></a>
 
@@ -101,14 +209,6 @@
 | **任务与资源** | 暂停与继续 | 取消索引任务 | 调整预览缓存 | 释放空闲推理进程 |
 
 **⁺** 智能搜索需另备[离线组件和兼容索引](guide/Notices/Consent.md)。[MCP](guide/MCP.md) 默认关闭。[UE](guide/UE.md) 和 [Blender](guide/Blender.md) 插件单独下载，限[已核实的宿主与输入](guide/Compatibility.md)。未知尺寸不会自动判为合格，软件记录你确认的许可，不能代替素材授权。
-
-## 一张贴图背后，藏着多少资产？
-
-你准备替换一张木纹贴图。它被哪些材质引用？哪些模型共用它？上次交给引擎的是哪个版本？如果让 AI 帮忙整理，能不能只让它看某两个资产包，连原始路径都不交出去？
-
-一件资产可以有多个文件，一份文件也可以被多件资产共用。拾景把文件、物件、依赖、修订和工程使用记录连起来，让你能从一张图往前查来源，往后查影响。
-
-**数据留在你手里。** 直接链接已有文件夹，无需迁移整个素材库。断开网络、不安装 AI 组件，仍然能查找、筛选、查看和导出原件。已知关系按授权范围显示，空列表不保证没有其他引用。
 
 ## 从参考图到工程，拿一把椅子试试
 

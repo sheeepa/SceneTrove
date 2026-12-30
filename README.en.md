@@ -16,7 +16,7 @@
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>Download portable ZIP</strong></a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">Windows installer</a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">Release &amp; checksums</a> ·
-  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">35-tool comparison</a> · <a href="#features">All features</a> · <a href="#architecture">Architecture</a> ·
+  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">35-tool comparison</a> · <a href="#design">Design</a> · <a href="#features">All features</a> · <a href="#architecture">Architecture</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
@@ -24,51 +24,159 @@
 
 <a name="compare"></a>
 
-## Shijing vs. 34 asset tools
+## Shijing vs. 34 tools · 01　Asset management and production
 
-**✓** documented · **⁺** optional or conditional · **—** unverified or outside scope, not a claim of absence. Product names link to sources.
+✅ Documented　 ✅⁺ Requires a component, plan or setup　 ❌ Explicit limitation　 — Unverified or not applicable
 
-| Product | Library | Image match | AI | Inspect | Dependencies | Versions | Delivery | MCP | Open source |
-| :--- | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: |
-| **[Shijing](guide/Compatibility.md)** | **[Libraries, smart sets](guide/Guide.en.md)** | **[✓⁺](guide/Notices/Consent.md)** | **[Text + image⁺](guide/Notices/Consent.md)** | **[3D, PBR, RGBA](guide/Compatibility.md)** | **[Two-way](desktop/Modules/Relations)** | **[Revision diff](desktop/Modules/Relations)** | **[UE](guide/UE.md) / [Blender](guide/Blender.md)⁺** | **[✓⁺](guide/MCP.md)** | **[✓](TERMS.md)** |
-| [Connecter Suite](https://connecterapp.com/) | 3D libraries, tags | — | Local tags | 3D | [External](https://designconnected.zendesk.com/hc/en-us/articles/39457986207890-External-References-View) | [✓](https://designconnected.zendesk.com/hc/en-us/articles/10902795121426-Adding-Asset-Versions-to-the-Version-Control) | 3ds Max, UE, Blender | ✓ | — |
-| [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | Models, materials, lights | ✓ | Text, similarity | 3D, materials | Relink | — | 3ds Max | — | — |
-| [Perforce P4 DAM](https://www.perforce.com/products/p4/p4-dam) | Bundles, metadata | — | Auto-tags | 3D, animation, markup | Model refs | P4 | Team review | — | — |
-| [Unity Asset Manager](https://docs.unity.com/en-us/asset-manager/basic-concepts) | Folders, fields | — | — | [3D](https://docs.unity.com/en-us/asset-manager/preview-generation-3d-model) | [✓](https://docs.unity.com/en-us/asset-manager/asset-dependencies) | ✓ | [Unity Editor](https://docs.unity3d.com/Packages/com.unity.asset-manager-for-unity@1.0/manual/index.html) | — | — |
-| [Anchorpoint](https://www.anchorpoint.app/) | [Art metadata](https://docs.anchorpoint.app/assets/browser/) | — | [Tagging](https://docs.anchorpoint.app/assets/ai-tagging/) | [3D thumbnails](https://docs.anchorpoint.app/assets/browser/) | — | Git | File locking | — | — |
-| [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | Project assets, collections | — | Semantic⁺ | [Static mesh](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-editor-ui-in-unreal-engine) | [Graph](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine) | [Diff⁺](https://dev.epicgames.com/documentation/unreal-engine/ue-diff-tool-in-unreal-engine) | Migration | [Editor⁺](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) | — |
-| [Blender Asset Browser](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | Catalogs, tags | — | — | Thumbnails | Append | — | Link, append | — | [✓](https://github.com/blender/blender/blob/main/COPYING) |
-| [Polygonflow Dash](https://www.polygonflow.io/) | UE projects | — | Auto-tags | UE scenes | — | — | UE5 set dressing | — | — |
-| [NVIDIA USD Search](https://github.com/NVIDIA-Omniverse/usd-search) | OpenUSD scenes | ✓ | Hybrid | Spatial filters | — | — | Search API | — | ✓ |
-| [Eagle](https://en.eagle.cool/) | References, smart folders | ✓ | Text, tags | [3D thumbnails](https://en.eagle.cool/support/article/supported-3d-file-formats-for-thumbnail-preview-what-about-3ds-max-and-maya) | — | — | Web capture | [Plug-in](https://en.eagle.cool/blog/post/eagle-plugin-mcp-skill) | — |
-| [Billfish](https://www.billfish.cn/) | Design assets, tags | ✓ | Recognition | Previews | — | — | Web capture | — | — |
-| [Pixcall](https://pixcall.com/) | Tags, colors | — | — | 3D preview⁺ | — | — | Device sync | — | — |
-| [Adobe Bridge](https://www.adobe.com/products/bridge.html) | Collections, metadata | — | — | Creative files | — | — | Creative Cloud | — | — |
-| [PureRef](https://www.pureref.com/handbook/features/) | Boards, groups | — | — | Images, notes | — | — | Image export | — | — |
-| [Allusion](https://github.com/allusion-app/Allusion) | [Nested tags, folders](https://allusion-app.github.io/) | — | — | Images | — | — | Local library | — | ✓ |
-| [TagStudio](https://github.com/TagStudioDev/TagStudio) | Tags, custom fields | — | — | Images, STL | — | — | In-place catalog | — | ✓ |
-| [digiKam](https://www.digikam.org/about/) | Albums, metadata | [✓](https://docs.digikam.org/en/left_sidebar/similarity_view.html) | [Faces](https://docs.digikam.org/en/left_sidebar/people_view.html) | RAW, video | — | [Edits](https://docs.digikam.org/en/right_sidebar/versions_view.html) | Camera import | — | ✓ |
-| [XnView MP](https://www.xnview.com/en/xnviewmp/) | Files, metadata | — | — | Image comparison | — | — | Batch convert | — | — |
-| [Adobe Lightroom](https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html) | Albums, stacks | — | Natural language | Photos | — | [Edits](https://helpx.adobe.com/lightroom/web/share-your-work/review-and-download/view-versions.html) | Photo editing | — | — |
-| [Immich](https://github.com/immich-app/immich) | Self-hosted photos | — | [CLIP, faces](https://docs.immich.app/features/searching/) | Photos, video | — | — | Shared albums | — | ✓ |
-| [PhotoPrism](https://www.photoprism.app/features) | Albums, filters | — | Faces | Photos, duplicates | — | — | Album links | — | [✓](https://github.com/photoprism/photoprism) |
-| [Synology Photos](https://www.synology.com/en-global/dsm/feature/photos) | Conditional albums | — | Faces, objects | Photos, video | — | — | NAS backup, sharing | — | — |
-| [ResourceSpace](https://www.resourcespace.com/) | Metadata, collections | [✓⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | [CLIP search⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | Images | — | — | Team workflows | [✓](https://www.resourcespace.com/knowledge-base/api/mcp) | ✓ |
-| [Daminion](https://daminion.net/) | Team assets, keywords | Similar files | Keywords | [3D](https://daminion.net/docs/3d-asset-management/exploring-the-3d-viewer/) | — | Rollback | On-premises, cloud | — | — |
-| [Bynder](https://www.bynder.com/en/products/digital-asset-management/) | Brand assets, fields | [✓](https://support.bynder.com/hc/en-us/articles/13812016590354-Search-by-Image) | Natural language | [Asset details](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | — | [History](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | Approval, delivery | [✓](https://support.bynder.com/hc/en-us/articles/39027548047890-Understanding-Bynder-MCP) | — |
-| [Canto](https://www.canto.com/) | Brand library | [Similarity⁺](https://www.canto.com/product/ai-visual-search/) | [Visual search⁺](https://www.canto.com/product/ai-visual-search/) | [Video frames](https://www.canto.com/product/ai-visual-search/) | — | [✓](https://support.canto.com/hc/en-us/articles/23002229743889-How-Versions-work) | Review, templates | [✓](https://support.canto.com/hc/en-us/articles/53828872099217-How-to-Set-up-DAM-MCP) | — |
-| [Iconik](https://www.iconik.io/) | Media, metadata | — | Contextual | Media review | — | ✓ | Review, publishing | [✓](https://app.iconik.io/mcp/docs/) | — |
-| [Frame.io](https://frame.io/) | Collections, metadata | — | Transcription | Media feedback | — | [Stacks](https://help.frame.io/en/articles/9101068-versioning-in-frame-io) | Approval, sharing | — | — |
-| [Kitsu](https://github.com/cgwire/kitsu) | Animation & VFX | — | — | [Playlists](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | — | [Review cuts](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | Team delivery | — | ✓ |
-| [Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking/overview) | Shots, assets, tasks | — | — | Media review | — | [Submissions](https://help.autodesk.com/cloudhelp/ENU/SG-Supervisor-Artist/files/sa-review-approval/SG_Supervisor_Artist_sa_review_approval_sa_submitting_work_html.html) | Production pipeline | — | — |
-| [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | Marketplace | — | — | [3D](https://dev.epicgames.com/documentation/fab/using-the-3d-editor-in-fab) | — | — | UE, Unity assets | — | — |
-| [KitBash3D Cargo](https://kitbash3d.com/pages/cargo) | Models, materials, HDRIs | ✓ | Text, similarity | — | — | — | UE, Blender & more | — | — |
-| [Chaos Cosmos](https://www.chaos.com/cosmos) | Models, materials, skies | — | Generation | — | — | — | V-Ray, Corona & more | — | — |
-| [Blendkit](https://www.blendkit.com/) | Models, materials, brushes | — | — | — | — | — | Blender | — | — |
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [Connecter](https://connecterapp.com/) | [Eagle](https://en.eagle.cool/) | [Kstudio PM](https://3d-kstudio.com/product/project-manager/) | [Anchorpoint](https://www.anchorpoint.app/) | [P4 DAM](https://www.perforce.com/products/p4/p4-dam) | [Unity AM](https://docs.unity.com/en-us/asset-manager/basic-concepts) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Free commercial use¹ | [✅](TERMS.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid) | [❌](https://en.eagle.cool/support/article/eagle-pricing) | [❌](https://3d-kstudio.com/faq/whats-the-difference-between-the-demo-and-the-full-version/) | [❌](https://www.anchorpoint.app/pricing) | [❌](https://www.perforce.com/products/p4/pricing) | — |
+| Works outside a DCC or engine | ✅ | ✅ | ✅ | [❌](https://3d-kstudio.com/faq/which-3d-programs-are-supported/) | [✅](https://docs.anchorpoint.app/assets/browser/) | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/get-started) |
+| First library setup offline | ✅ | — | [❌](https://en.eagle.cool/support/article/can-i-use-eagle-without-an-internet-connection) | — | — | — | [❌](https://docs.unity.com/en-us/asset-manager/get-started) |
+| No library server needed | [✅](guide/Privacy.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid) | [✅](https://en.eagle.cool/support/article/why-does-eagle-use-a-centralized-library-structure) | ✅ | [✅](https://www.anchorpoint.app/pricing) | [❌](https://www.perforce.com/products/p4/p4-dam) | [❌](https://docs.unity.com/en-us/asset-manager/get-started) |
+| Index folders in place | [✅](guide/Privacy.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/22574416824722-Adding-Folders-to-Connecter) | [❌](https://en.eagle.cool/support/article/why-does-eagle-use-a-centralized-library-structure) | ✅ | [✅](https://docs.anchorpoint.app/assets/browser/) | — | — |
+| Tags or categories | [✅](guide/Guide.en.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/11916717807762-Tags) | ✅ | ✅ | [✅](https://www.anchorpoint.app/pricing) | [✅](https://help.perforce.com/helix-core/helix-dam/2026.3.0/Content/HelixDAM-User/searching-for-assets.html) | ✅ |
+| Name or metadata search | [✅](guide/Guide.en.md) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/12981713976466-Overview-of-the-Search-and-Filtering-Functionalities) | ✅ | ✅ | [✅](https://www.anchorpoint.app/pricing) | [✅](https://help.perforce.com/helix-core/helix-dam/2026.3.0/Content/HelixDAM-User/searching-for-assets.html) | [✅](https://docs.unity3d.com/Packages/com.unity.asset-manager-for-unity@1.0/manual/index.html) |
+| Color search | [✅](guide/Guide.en.md) | — | ✅ | ✅ | — | — | — |
+| Search by reference image | [✅⁺](guide/Notices/Consent.md) | — | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| Natural language search | [✅⁺](guide/Notices/Consent.md) | — | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| On-device AI search or tagging | [✅⁺](guide/Notices/Consent.md) | ✅⁺ | [✅⁺](https://en.eagle.cool/support/article/ai-search) | ✅ | — | — | — |
+| 3D previews or thumbnails | ✅ | [✅](https://connecterapp.com/subscriptions) | [✅](https://en.eagle.cool/support/article/supported-3d-file-formats-for-thumbnail-preview-what-about-3ds-max-and-maya) | ✅ | [✅](https://docs.anchorpoint.app/assets/browser/) | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/preview-generation-3d-model) |
+| Interactive 3D viewing | ✅ | [✅](https://connecterapp.com/subscriptions) | — | ✅ | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-manager-collaboration/viewer-ui-ref) |
+| 3D wireframe | [✅](guide/Guide.en.md) | — | — | — | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-manager-collaboration/viewer-ui-ref) |
+| Texture tiling check | [✅](guide/Guide.en.md) | [✅](https://connecterapp.com/subscriptions) | — | — | — | — | — |
+| External references or dependencies | [✅](desktop/Modules/Relations) | [✅](https://designconnected.zendesk.com/hc/en-us/articles/39457986207890-External-References-View) | — | ✅ | — | ✅ | [✅](https://docs.unity.com/en-us/asset-manager/asset-dependencies) |
+| Versions or revision comparison | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅⁺](https://designconnected.zendesk.com/hc/en-us/articles/10902795121426-Adding-Asset-Versions-to-the-Version-Control) | — | — | ✅ | ✅ | ✅ |
+| Unreal Engine integration | [✅⁺](guide/UE.md) | ✅⁺ | — | — | [✅⁺](https://docs.anchorpoint.app/integrations/unreal/) | — | — |
+| Blender integration | [✅⁺](guide/Blender.md) | ✅⁺ | — | — | — | — | — |
+| MCP access | [✅⁺](guide/MCP.md) | ✅⁺ | [✅⁺](https://en.eagle.cool/blog/post/eagle-plugin-mcp-skill) | — | — | — | — |
+| Open-source core | [✅](LICENSE) | — | [❌](https://en.eagle.cool/eula) | — | — | — | — |
+| Team Git file locking | [❌](guide/Compatibility.md) | — | — | — | [✅⁺](https://www.anchorpoint.app/pricing) | — | — |
+| Frame-by-frame animation review | [❌](guide/Compatibility.md) | — | — | — | — | ✅ | — |
 
-**How to read the table.** Image matching includes reference images and visual similarity. Inspection distinguishes thumbnails from 3D views. Versions can mean edit history, revision comparisons or source control. The entries describe the named workflows, not identical feature sets. The open-source column concerns the software, not the assets it manages.
+¹ Free commercial use means a continuing free option for a company, excluding trials. Connecter includes its [Personal Workspace](https://designconnected.zendesk.com/hc/en-us/articles/10943377974930-Free-vs-Paid). Anchorpoint’s free tier is for non-commercial work. P4 DAM costs extra on the P4 Scale plan. Kstudio PM means Project Manager for 3ds Max. Unity AM means Unity Asset Manager on Unity Cloud.
 
-This selection spans 3D libraries, creative tools, team DAM, production tracking and marketplaces. It draws on official documentation, including optional plug-ins and paid plans. It is not an exhaustive census or a head-to-head benchmark. [Suggest a correction with a source](https://github.com/sheeepa/Shijing/issues/new?template=03-suggestion.md).
+**Read by row.** Click a product or linked symbol for its source. A dash is not a negative. Revisions range from edit history to source control. A check does not imply identical depth, pricing or format coverage. [See the other 28 tools](#more-tools) · [Shijing’s four workflows](#highlights)
+
+<a name="design"></a>
+
+## Design philosophy · Remember why an asset was chosen
+
+**Six months after you shipped a scene, could you reconstruct it?** Which revision did you use? Which textures were shared? If you replace one wood grain map, what changes in the room?
+
+Three design decisions follow from those questions.
+
+- **Organize objects while keeping files in place.** A chair can have an FBX, a GLB and several maps. Confirm which files represent the same object, set a preferred representation or unlink it. Collapse the gallery card while retaining the exact files for delivery.
+- **Let AI suggest. Let evidence decide.** A reference image can find similar chairs. Measured geometry tells you which ones fit. Unknown units stay unknown, missing maps stay visible and an empty result is valid.
+- **Make deliveries traceable.** Keep the revision and selection notes. Review dependencies and permissions before writing. Save the receipt. After a disconnect, check the original operation before retrying. Protect later edits when withdrawing a batch.
+
+<a name="highlights"></a>
+
+## Key highlights · What sets Shijing apart
+
+**In-place catalogs × local multimodal search × reverse dependency lookup × Unreal and Blender round trips × revocable MCP access × an open-source desktop**
+
+Shijing is the only tool for which we could verify all six capabilities in the sources linked here. Other tools share individual features. Here’s how Shijing puts them together in practice.
+
+| The task | How the pieces work together |
+| --- | --- |
+| **01　Build a scene shortlist** | Pick assets from several approved libraries. Save choices and alternatives together. External entries pin a reference and revision. A replaced original triggers review instead of silently changing the scene plan. |
+| **02　Trace the impact of one texture** | Follow a mesh to its materials and maps, then go back from a shared texture to the models that use it. Check missing files and revision differences within the known, authorized graph. |
+| **03　Delegate selection without handing over originals** | Grant an assistant access to just two packs. Ask it to search by image and dimensions. Searching does not grant access to original bytes or file paths. Revoke each connection independently. [MCP permissions](guide/MCP.md) |
+| **04　Bring project work back into the library** | Deliver to [Unreal](guide/UE.md) or [Blender](guide/Blender.md). Reopen to check imports and reuse. Return selected project assets for the next scene. Withdrawal applies only to eligible new items in that batch. |
+
+**You stay in control.** Search by name, inspect and retrieve originals without AI or uploading the files. See the [feature guide](#features) for the requirements for smart search, editor integrations and MCP.
+
+<a name="more-tools"></a>
+
+## Compare another 28 tools by workflow
+
+✅ Documented · ✅⁺ Conditional · ❌ Explicit limitation · — Unverified or outside scope.
+
+### 02　Engines, DCCs and scene search
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | [Blender Asset Browser](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | [Polygonflow Dash](https://www.polygonflow.io/) | [USD Search](https://github.com/NVIDIA-Omniverse/usd-search) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Search without launching the host | [✅](guide/Guide.en.md) | [❌](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | [❌](https://docs.blender.org/manual/en/5.0/editors/asset_browser.html) | [❌](https://www.polygonflow.io/documentation/getting-started/quickstart) | ✅ |
+| Tags or collections | [✅](guide/Guide.en.md) | ✅ | ✅ | ✅ | ✅ |
+| AI search or tagging | [✅⁺](guide/Notices/Consent.md) | ✅⁺ | — | ✅ | ✅ |
+| Reference image search | [✅⁺](guide/Notices/Consent.md) | — | — | — | ✅ |
+| Dimensions or bounding-box queries | [✅](guide/Guide.en.md) | — | — | — | ✅ |
+| Model or scene previews | ✅ | [✅](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-editor-ui-in-unreal-engine) | ✅ | ✅ | ✅ |
+| Inspect or include dependencies | [✅](desktop/Modules/Relations) | [✅](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine) | ✅ | — | ✅⁺ |
+| Revision comparison | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅⁺](https://dev.epicgames.com/documentation/unreal-engine/ue-diff-tool-in-unreal-engine) | — | — | — |
+| Native UE asset migration | [✅⁺](guide/UE.md) | ✅ | — | — | — |
+| MCP integration | [✅⁺](guide/MCP.md) | [✅⁺](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) | — | — | — |
+| Open-source implementation | [✅](LICENSE) | — | [✅](https://github.com/blender/blender/blob/main/COPYING) | — | ✅ |
+
+### 03　Design assets and reference libraries
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [Billfish](https://www.billfish.cn/) | [Pixcall](https://pixcall.com/) | [Bridge](https://www.adobe.com/products/bridge.html) | [PureRef](https://www.pureref.com/handbook/features/) | [Allusion](https://github.com/allusion-app/Allusion) | [TagStudio](https://github.com/TagStudioDev/TagStudio) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tags or groups | [✅](guide/Guide.en.md) | ✅ | ✅ | ✅ | ✅ | [✅](https://allusion-app.github.io/) | ✅ |
+| Metadata filtering | [✅](guide/Guide.en.md) | — | ✅ | ✅ | — | [✅](https://allusion-app.github.io/) | ✅ |
+| Color search | [✅](guide/Guide.en.md) | — | ✅ | — | — | — | — |
+| Image similarity search | [✅⁺](guide/Notices/Consent.md) | ✅ | — | — | — | — | — |
+| 3D file previews | ✅ | — | ✅⁺ | — | — | — | ✅ |
+| Organize existing folders in place | [✅](guide/Privacy.md) | — | — | ✅ | — | [✅](https://allusion-app.github.io/) | ✅ |
+| Start without a vendor account | ✅ | — | — | [❌](https://helpx.adobe.com/bridge/desktop/get-started/technical-requirements.html) | — | — | — |
+| Built-in cloud sync | [❌](guide/Privacy.md) | — | ✅⁺ | — | — | — | — |
+| Freeform reference board | [❌](guide/Guide.en.md) | — | — | — | ✅ | — | — |
+| Open-source core | [✅](LICENSE) | — | — | — | — | ✅ | ✅ |
+
+### 04　Photography and self-hosted libraries
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [digiKam](https://www.digikam.org/about/) | [XnView MP](https://www.xnview.com/en/xnviewmp/) | [Lightroom](https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html) | [Immich](https://github.com/immich-app/immich) | [PhotoPrism](https://www.photoprism.app/features) | [Synology Photos](https://www.synology.com/en-global/dsm/feature/photos) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Albums, collections or groups | [✅](guide/Guide.en.md) | ✅ | — | ✅ | ✅ | ✅ | ✅ |
+| Metadata search | [✅](guide/Guide.en.md) | ✅ | ✅ | ✅ | [✅](https://docs.immich.app/features/searching/) | ✅ | ✅ |
+| Natural language search | [✅⁺](guide/Notices/Consent.md) | — | — | ✅ | [✅](https://docs.immich.app/features/searching/) | — | — |
+| Visual similarity matching | [✅⁺](guide/Notices/Consent.md) | [✅](https://docs.digikam.org/en/left_sidebar/similarity_view.html) | — | — | — | — | — |
+| Face recognition | [❌](guide/Guide.en.md) | [✅](https://docs.digikam.org/en/left_sidebar/people_view.html) | — | — | ✅ | ✅ | ✅ |
+| Revisions or edit history | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅](https://docs.digikam.org/en/right_sidebar/versions_view.html) | — | [✅](https://helpx.adobe.com/lightroom/web/share-your-work/review-and-download/view-versions.html) | — | — | — |
+| Desktop catalog without a server | [✅](guide/Privacy.md) | ✅ | ✅ | — | [❌](https://docs.immich.app/install/requirements/) | [❌](https://docs.photoprism.app/getting-started/) | [❌](https://www.synology.com/en-us/dsm/7.4/software_spec/synology_photos) |
+| Free for commercial work¹ | [✅](TERMS.md) | ✅ | [❌](https://www.xnview.com/en/faq/) | — | — | — | — |
+| Open-source implementation | [✅](LICENSE) | ✅ | — | — | ✅ | [✅](https://github.com/photoprism/photoprism) | — |
+
+### 05　Team digital asset management
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [ResourceSpace](https://www.resourcespace.com/) | [Daminion](https://daminion.net/) | [Bynder](https://www.bynder.com/en/products/digital-asset-management/) | [Canto](https://www.canto.com/) | [Iconik](https://www.iconik.io/) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Metadata management | [✅](guide/Guide.en.md) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| AI search or tagging | [✅⁺](guide/Notices/Consent.md) | [✅⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | ✅ | ✅ | [✅⁺](https://www.canto.com/product/ai-visual-search/) | ✅ |
+| Visual similarity matching | [✅⁺](guide/Notices/Consent.md) | [✅⁺](https://www.resourcespace.com/knowledge-base/plugins/clip-ai-smart-search) | ✅ | [✅](https://support.bynder.com/hc/en-us/articles/13812016590354-Search-by-Image) | [✅⁺](https://www.canto.com/product/ai-visual-search/) | — |
+| 3D model inspection | ✅ | — | [✅](https://daminion.net/docs/3d-asset-management/exploring-the-3d-viewer/) | — | — | — |
+| Version history or comparison | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | — | ✅ | [✅](https://support.bynder.com/hc/en-us/articles/360016051239-View-Assets-in-the-Asset-Bank) | [✅](https://support.canto.com/hc/en-us/articles/23002229743889-How-Versions-work) | ✅ |
+| MCP access | [✅⁺](guide/MCP.md) | [✅](https://www.resourcespace.com/knowledge-base/api/mcp) | — | [✅](https://support.bynder.com/hc/en-us/articles/39027548047890-Understanding-Bynder-MCP) | [✅](https://support.canto.com/hc/en-us/articles/53828872099217-How-to-Set-up-DAM-MCP) | [✅](https://app.iconik.io/mcp/docs/) |
+| Online team review | [❌](guide/Privacy.md) | — | — | ✅ | ✅ | ✅ |
+| Catalog without a server | [✅](guide/Privacy.md) | [❌](https://www.resourcespace.com/knowledge-base/systemadmin/general_requirements) | [❌](https://daminion.net/) | — | — | — |
+| Open-source implementation | [✅](LICENSE) | ✅ | — | — | — | — |
+
+### 06　Production tracking and review
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [Frame.io](https://frame.io/) | [Kitsu](https://github.com/cgwire/kitsu) | [Autodesk Flow](https://www.autodesk.com/products/flow-production-tracking/overview) |
+| :--- | :---: | :---: | :---: | :---: |
+| Asset or media management | [✅](guide/Guide.en.md) | ✅ | ✅ | ✅ |
+| Revisions or review versions | [✅](desktop/Modules/Relations/Application/VersionComparison.cs) | [✅](https://help.frame.io/en/articles/9101068-versioning-in-frame-io) | [✅](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | [✅](https://help.autodesk.com/cloudhelp/ENU/SG-Supervisor-Artist/files/sa-review-approval/SG_Supervisor_Artist_sa_review_approval_sa_submitting_work_html.html) |
+| Online team review | [❌](guide/Privacy.md) | ✅ | [✅](https://kitsu.cg-wire.com/guides/review-publishing/playlist/) | ✅ |
+| Production task assignment | [❌](guide/Guide.en.md) | ✅ | — | [✅](https://help.autodesk.com/cloudhelp/ENU/SG-Producer/files/pr-scheduling-tasks/SG_Producer_pr_scheduling_tasks_pr_tasks_pipeline_steps_html.html) |
+| Media transcription | [❌](guide/Compatibility.md) | ✅ | — | — |
+| Open-source implementation | [✅](LICENSE) | — | ✅ | — |
+
+### 07　Marketplaces and content catalogs
+
+| Feature | [⭐ Shijing](guide/Compatibility.md) | [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | [Cargo](https://kitbash3d.com/pages/cargo) | [Chaos Cosmos](https://www.chaos.com/cosmos) | [Blendkit](https://www.blendkit.com/) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Browse 3D assets | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reference image matching | [✅⁺](guide/Notices/Consent.md) | — | ✅ | — | — |
+| Interactive 3D viewing | ✅ | [✅](https://dev.epicgames.com/documentation/fab/using-the-3d-editor-in-fab) | — | — | — |
+| Unreal Engine workflow | [✅⁺](guide/UE.md) | ✅ | ✅ | — | — |
+| Blender workflow | [✅⁺](guide/Blender.md) | — | ✅ | — | ✅ |
+| Core workflow offline | [✅](guide/Privacy.md) | — | [❌](https://help.kitbash3d.com/en/articles/7833705-error-106-no-internet-connection) | — | — |
+| Add assets without signing in | ✅ | [❌](https://dev.epicgames.com/documentation/fab/purchasing-and-downloading-assets-in-fab) | [❌](https://help.kitbash3d.com/en/articles/7204303-using-cargo-sign-in-and-sign-up) | — | — |
+| Built-in asset marketplace | [❌](guide/Guide.en.md) | ✅ | — | — | — |
+
+These comparisons use public product documentation, not matched performance tests. Scope varies with versions and plug-ins. [Suggest a correction with a source](https://github.com/sheeepa/Shijing/issues/new?template=03-suggestion.md) · [Back to the first table](#compare)
 
 <a name="features"></a>
 
@@ -101,14 +209,6 @@ This selection spans 3D libraries, creative tools, team DAM, production tracking
 | **Jobs** | Pause and resume | Cancel indexing | Set preview cache size | Release idle AI workers |
 
 **⁺** Smart search needs a [compatible local component and index](guide/Notices/Consent.md). [MCP](guide/MCP.md) is off by default. [Unreal](guide/UE.md) and [Blender](guide/Blender.md) integrations are separate downloads for the [tested host versions](guide/Compatibility.md). A missing measurement stays unknown. Shijing tracks usage rights you record and cannot grant a license for an asset.
-
-## How much of your project depends on one texture?
-
-You’re about to replace a wood grain texture. Which materials reference it? Which models share it? Which revision went into the engine last time? Could an AI assistant help organize two asset packs without ever seeing the original file paths?
-
-One asset can span many files, and one file can serve many assets. Shijing connects files, assets, dependencies, revisions and project usage records so you can trace where something came from and what a change could affect.
-
-**Your files stay under your control.** Link folders in place. Even offline, with no AI component installed, you can search, filter, inspect and export originals. References reflect known relationships within your permissions. An empty list cannot rule out other uses.
 
 ## From reference to project, one chair at a time
 
