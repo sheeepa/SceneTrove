@@ -1,34 +1,44 @@
 <h1 align="center">拾景 Shijing</h1>
 
-<p align="center"><strong>你的硬盘，就是你的 3D 资产库。</strong></p>
+<p align="center">我们的目标</p>
+<h2 align="center">打造世界上功能最全面、能力最强大、架构最现代的开源资产库软件。</h2>
 
 <p align="center">
-  给环境美术师、独立游戏开发者和 3D 创作者的免费开源工具。<br>
-  原件留在原来的文件夹。找模型、看材质、查缺件，把选好的资产带进工程。
+  <strong>从第一张参考图到整套工程资产，让创作者和 AI 共用一座资产库。</strong><br>
+  跨库图文检索 · 三维与材质检查 · 依赖追踪 · UE 与 Blender 双向交付 · MCP
 </p>
 
 <p align="center">
-  <strong>1.0 公开预览</strong> · Windows 11 x64 · 中英双语 · 本地离线 · AI 可选
+  <strong>免费开源</strong> · 本地优先 · 无需账号 · 中英双语 · Windows 11 x64 · <strong>1.0 公开预览</strong> · 未签名
 </p>
 
 <p align="center">
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>下载便携版 ZIP</strong></a>　·　
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">安装版 EXE</a>　·　
   <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">发行说明与校验表</a>　·　
-  <a href="QUICKSTART.md">快速开始</a>　·　<a href="#compare">同类工具对比</a>　·　
+  <a href="QUICKSTART.md">快速开始</a>　·　<a href="#compare">同类工具对比</a>　·　<a href="#architecture">技术架构</a>　·　
   <a href="README.en.md">English</a>
 </p>
 
 ![拾景的本地图库。左侧按资产包和目录浏览，中间挑选道具，右侧查看原图、属性和取回操作](media/gallery-zh.png)
 
-**不用注册，不用上传素材，也不用先把硬盘整理一遍。** 链接已有目录，已扫描完成的批次就能按名称查找。即使没有模型、Python、UE 或 Blender，也能筛选、查看和导出原件。
+## 一张贴图背后，藏着多少资产？
 
-> [!IMPORTANT]
-> **无签名预览版**。Windows 可能提示未知发布者或阻止运行。请从[本仓库的发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1)下载并[核对 SHA-256](guide/Acceptance.md)。摘要只能核对文件内容，不能证明发布者身份。请保持系统防护开启，来源不明或系统阻止时请停止。尚未在干净 Windows 系统实测安装、升级、修复和卸载。首次建议用便携版和独立测试库，先备份原件和资料库。
+你准备替换一张木纹贴图。它被哪些材质引用？哪些模型共用它？上次交给引擎的是哪个版本？如果让 AI 帮忙整理，能不能只让它看某两个资产包，连原始路径都不交出去？
 
-## 墙边只剩 70 厘米，哪把椅子放得下？
+一件资产可以有多个文件，一份文件也可以被多件资产共用。拾景把文件、物件、依赖、修订和工程使用记录连起来，让你能从一张图往前查来源，往后查影响。
 
-你记得那把椅子有绿色靠背和黄色抱枕，却想不起它躺在哪个素材包里。就算找到了效果图，你还得确认模型有多宽、面数多不多、贴图齐不齐。
+| 我们追求什么 | 1.0 公开预览已经能做什么 |
+| --- | --- |
+| **全面，覆盖资产的整个生命周期** | 原位链接或收集副本，批量整理标签与自定义字段，跨库检索和选材，检查模型与贴图，交付到 Unreal Engine 或 Blender，再把选中的资产带回库里。 |
+| **强大，能回答专业制作里的难题** | 从参考图找候选，用实测尺寸筛掉不合适的模型。顺着模型查缺失的贴图，反过来从贴图查共享它的模型。选定版本后，把使用许可和配套文件一起核对。 |
+| **现代，让人和 AI 在同一套规则下工作** | 桌面和 MCP 共用业务规则。给助手开放指定资产包，单独控制预览、原件和写入权限。先看变更计划，再确认执行，通过回执核实结果。 |
+
+**数据留在你手里。** 直接链接已有文件夹，无需迁移整个素材库。断开网络、不安装 AI 组件，仍然能查找、筛选、查看和导出原件。已知关系按授权范围显示，空列表不保证没有其他引用。
+
+## 从参考图到工程，拿一把椅子试试
+
+墙边只剩 **70 厘米**。你记得那把椅子有绿色靠背和黄色抱枕，却想不起它躺在哪个素材包里。就算找到了效果图，你还得确认模型有多宽、面数多不多、贴图齐不齐。
 
 **拿图里的 GLB 试试。** 模型宽 641 mm，放进 700 mm 的空位，横向还剩 59 mm。它有 3,536 个三角面、4 个材质槽和 4 张预览贴图。打开工程前，你已经能决定要不要留下它。
 
@@ -52,6 +62,9 @@
 支持查看静态 **GLB、glTF、OBJ、部分 FBX 7.x**，以及 **PNG、JPEG、TGA、Radiance HDR、部分 EXR**。已测格式和限制见[兼容性矩阵](guide/Compatibility.md)。
 
 ## 现在就试，拿一个小文件夹就行
+
+> [!IMPORTANT]
+> **无签名预览版**。Windows 可能提示未知发布者或阻止运行。请从[本仓库的发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1)下载并[核对 SHA-256](guide/Acceptance.md)。摘要只能核对文件内容，不能证明发布者身份。请保持系统防护开启，来源不明或系统阻止时请停止。尚未在干净 Windows 系统实测安装、升级、修复和卸载。首次建议用便携版和独立测试库，先备份原件和资料库。
 
 1. **打开拾景。** 将便携 ZIP 完整解压到新的可写目录，运行 `App\Shijing.Avalonia.exe`。程序自带 .NET 运行时。
 2. **建空库，链接目录。** 选择一个空目录建库，再用「链接目录」指向素材所在的位置。想保留独立副本时用「收集文件」。
@@ -101,13 +114,13 @@ MCP 默认关闭，连接须经桌面批准。路径、原件和写入操作分�
 
 <a name="compare"></a>
 
-## 拾景和你正在用的工具，怎么选？
+## 拾景与 16 款资产工具的工作流对比
 
-**如果你的素材已经在硬盘里，最费时间的是挑出能用的模型、查齐贴图，再把它们送进工程，建议先试拾景。** 如果你主要做团队审片、版本管理或在特定软件内布景，下面这些工具也各有长处。
+**拾景把专业资产管理、三维检查、跨软件交付和 AI 自动化放进同一个免费开源项目。** 你可以从自己最常做的任务出发，看看拾景能接下哪一段工作，哪些环节适合继续用熟悉的工具。
 
 | 工具 | 适合它的任务 | 拾景能帮你做什么 |
 | --- | --- | --- |
-| [Connecter Suite](https://connecterapp.com/) | 在 3ds Max、UE、Blender 等多款宿主之间管理 3D 素材，支持本地 AI 标注和 MCP。 | 想要免费开源的 Windows 桌面工作流，可以直接检查拾景的读取器、MCP 权限和两个插件的实现。 |
+| [Connecter Suite](https://connecterapp.com/) | 在 3ds Max、UE、Blender 等多款宿主之间管理 3D 素材，支持本地 AI 标注和 MCP。 | 桌面、资产读取器、MCP 授权和两款插件全部开源。可以检查每一步如何读取、授权和交付。 |
 | [Eagle](https://en.eagle.cool/) | 从网页收集灵感，用颜色、描述和相似图片找参考。 | 从参考图继续找模型，用真实尺寸筛选，再对比网格和材质槽。 |
 | [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | 在 3ds Max 里管理模型、材质与灯光，查找相似素材、批量重连贴图。 | 在打开宿主之前检查不同来源的静态模型，按需要交给 UE 或 Blender。 |
 | [Adobe Bridge](https://www.adobe.com/products/bridge.html) | 批量编辑元数据，用集合、筛选和元数据搜索整理创意文件。 | 想知道某张贴图改动会影响哪些已知模型，可以沿引用关系反查。 |
@@ -134,11 +147,19 @@ MCP 默认关闭，连接须经桌面批准。路径、原件和写入操作分�
 
 *产品名链接到官方页面或文档。表格按使用场景选取代表性工具，不作性能排名。功能随版本、套餐和插件而异，未列出的能力不代表不支持。*
 
-## 从桌面到插件，源码都在这里
+<a name="architecture"></a>
+
+## 现代架构，打开源码就能看见
+
+**一套 C# 业务核心，两个操作入口。** 拾景采用 .NET 10 模块化单体，围绕资料库、资产档案、检索选材、查看检查和交付组织业务。Avalonia 桌面与 MCP 客户端共用应用用例，外部助手不能绕过桌面授权直接改库。
+
+- **数据有归属。** 每个资料库使用独立的 [SQLite 存储](desktop/Adapters/Storage/CatalogStore.cs)，同一库只有一个写入方。跨库查找按次授权，[备份与恢复](desktop/StudioHost/LibraryBackup.cs)可独立进行。
+- **复杂输入有边界。** 静态场景交给独立进程，复用 SharpGLTF、Prowl.Clay 等专业库。模型引用另一份文件时，先由[配套文件读取逻辑](desktop/Adapters/Formats/CompanionReads.cs)核实请求。
+- **AI 按需启停。** [本机推理进程](desktop/Adapters/ModelServices/ModelWorker.cs)按需运行，不能直接写入资料库或工程。停用 AI 时保留索引和人工整理记录，基础检索与原件取回照常可用。
+
+### 免费使用，完整源码开放
 
 **拾景桌面免费使用。** 桌面、MCP、读取器、本机推理适配器和自研 UE 插件代码采用 [Apache-2.0](LICENSE)。Blender 插件单独采用 [GPL-3.0-or-later](integrations/Blender/shijing_bridge/COPYING)。[品牌与展示图](guide/Notices/Brand.md)、第三方依赖、宿主和可选模型分别适用各自条款。
-
-拾景用 C# 和 Avalonia 构建桌面，资料库保存在本机 SQLite 中。打开模型时，独立进程按需读取获准的主件和配套文件。想看一张贴图是怎样被找到、核对或拒绝的，可以从[配套文件读取逻辑](desktop/Adapters/Formats/CompanionReads.cs)读起。
 
 | 想了解 | 从源码看 |
 | --- | --- |
@@ -149,8 +170,8 @@ MCP 默认关闭，连接须经桌面批准。路径、原件和写入操作分�
 
 [下载完整源码](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/Shijing-1.0.0-Source.zip) · [从源码构建](BUILD.md) · [依赖清单](DEPENDENCIES.md) · [校验工具](verify_preview.py) · [使用与转发条款](TERMS.md)
 
-## 带一个真实的选材难题来
+## 让你的工作流决定拾景的下一步
 
-**1.0 正在公开试用。** 欢迎拿一份你熟悉的素材包，走一遍「查找 → 检查 → 导出」。哪一步替你省了时间？哪一步还得回到资源管理器？如果搜错了，告诉我们你用的查找方式、期待的结果和实际看到的内容。请隐去私人路径，不要上传未获授权的素材或工程。
+**1.0 正在公开试用。我们会根据真实项目中的反馈决定何时结束预览。** 欢迎拿一份你熟悉的素材包，走一遍「查找 → 检查 → 导出」。哪一步替你省了时间？哪一步还得回到资源管理器？如果搜错了，告诉我们你用的查找方式、期待的结果和实际看到的内容。请隐去私人路径，不要上传未获授权的素材或工程。
 
 [反馈搜索结果](https://github.com/sheeepa/Shijing/issues/new?template=02-search.md) · [报告问题或提建议](https://github.com/sheeepa/Shijing/issues/new/choose) · [参与贡献](CONTRIBUTING.md) · [安全联系](SECURITY.md)

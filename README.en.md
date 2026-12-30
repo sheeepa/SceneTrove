@@ -1,34 +1,44 @@
 <h1 align="center">Shijing 拾景</h1>
 
-<p align="center"><strong>Your 3D asset library is already on your drive.</strong></p>
+<p align="center">Our ambition</p>
+<h2 align="center">Build the world’s most comprehensive and powerful open-source asset manager, with the most modern architecture in its class.</h2>
 
 <p align="center">
-  A free, open-source asset manager for environment artists, indie game developers and 3D creators.<br>
-  Keep your folders. Find a model, inspect its materials and take the files it needs into your project.
+  <strong>One library for artists and AI agents, from the first reference image to the assets behind an entire project.</strong><br>
+  Cross-library search · 3D and material inspection · Dependency tracking · Unreal and Blender round trips · MCP
 </p>
 
 <p align="center">
-  <strong>1.0 Public Preview</strong> · Windows 11 x64 · English &amp; Chinese · Works offline · Optional AI
+  <strong>Free and open source</strong> · Local-first · No account required · English &amp; Chinese · Windows 11 x64 · <strong>1.0 Public Preview</strong> · Unsigned
 </p>
 
 <p align="center">
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>Download portable ZIP</strong></a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">Windows installer</a> ·
   <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">Release &amp; checksums</a> ·
-  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">Compare tools</a> ·
+  <a href="QUICKSTART.md">Quick start</a> · <a href="#compare">Compare tools</a> · <a href="#architecture">Architecture</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
 ![Shijing’s local gallery showing individual PNG renders and a separate GLB chair, with six items in the basket](media/gallery-en.png)
 
-**No sign-up, no upload, no folder reorganization.** Link a folder you already use and start searching by name as batches become available. Filtering, inspection and export work without a model, system Python, Unreal Engine or Blender.
+## How much of your project depends on one texture?
 
-> [!IMPORTANT]
-> **Unsigned preview.** Windows may show an unknown publisher or block the app. Download from [this repository’s release page](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1) and [check the SHA-256 digest](guide/Acceptance.md). A checksum verifies file contents, not the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file. Installation, upgrade, repair and uninstall have not been tested on a clean Windows system. Start with the portable ZIP and a separate test library. Back up originals and libraries first.
+You’re about to replace a wood grain texture. Which materials reference it? Which models share it? Which revision went into the engine last time? Could an AI assistant help organize two asset packs without ever seeing the original file paths?
 
-## You have 70 cm of wall space. Which chair fits?
+One asset can span many files, and one file can serve many assets. Shijing connects files, assets, dependencies, revisions and project usage records so you can trace where something came from and what a change could affect.
 
-You remember a green chair with a yellow cushion. The filename is a mystery. The render looks perfect, but you still need to know how wide the mesh is, how much geometry it adds and whether the textures are there.
+| What we’re aiming for | What you can do in the 1.0 Public Preview |
+| --- | --- |
+| **Coverage across the asset lifecycle** | Link folders or collect copies. Batch-edit tags and custom fields, search across libraries, inspect models and textures, send a selection to Unreal Engine or Blender and bring assets back. |
+| **Power for production decisions** | Find candidates from an image, then narrow the results by measured dimensions. Trace a missing map from a model or work backwards from a texture to the models that share it. Check usage rights and companion files for the revision you picked. |
+| **A modern architecture for people and agents** | The desktop and MCP share application rules. Give an assistant access to selected packs and separately control previews, originals and writes. Review proposed changes, approve them and check the resulting receipts. |
+
+**Your files stay under your control.** Link folders in place. Even offline, with no AI component installed, you can search, filter, inspect and export originals. References reflect known relationships within your permissions. An empty list cannot rule out other uses.
+
+## From reference to project, one chair at a time
+
+You have **70 cm of wall space**. You remember a green chair with a yellow cushion. The filename is a mystery. The render looks perfect, but you still need to know how wide the mesh is, how much geometry it adds and whether the textures are there.
 
 **Take the GLB in the screenshot below.** At 641 mm wide, it leaves 59 mm to spare in a 700 mm gap. You can also see 3,536 triangles, four material slots and four preview textures before you open a project.
 
@@ -52,6 +62,9 @@ You remember a green chair with a yellow cushion. The filename is a mystery. The
 Inspect static **GLB, glTF, OBJ and supported FBX 7.x** models, plus **PNG, JPEG, TGA, Radiance HDR and supported EXR** images. See the [compatibility matrix](guide/Compatibility.md) for tested cases and limits.
 
 ## Try it with one small folder
+
+> [!IMPORTANT]
+> **Unsigned preview.** Windows may show an unknown publisher or block the app. Download from [this repository’s release page](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1) and [check the SHA-256 digest](guide/Acceptance.md). A checksum verifies file contents, not the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file. Installation, upgrade, repair and uninstall have not been tested on a clean Windows system. Start with the portable ZIP and a separate test library. Back up originals and libraries first.
 
 1. **Launch.** Extract the entire portable ZIP to a new writable folder and run `App\Shijing.Avalonia.exe`. The .NET runtime is included.
 2. **Link.** Create a library in an empty directory. Choose **Link folder** to leave your assets where they are, or **Collect files** for independent copies.
@@ -101,9 +114,9 @@ MCP is off by default. Approve connections in the desktop app. File paths, origi
 
 <a name="compare"></a>
 
-## How does Shijing fit your workflow?
+## Shijing alongside 16 asset tools
 
-**Try Shijing if you already own the files and spend too much time picking a usable mesh, tracking down its textures and getting the set into a project.** If your main task is team review, version control or building scenes inside a specific editor, start with the tools designed for that job.
+**Shijing brings asset management, 3D inspection, editor handoffs and AI automation into one free, open-source project.** Start with a task you do every day to see where Shijing fits alongside your existing tools.
 
 | Tool | A good fit for | Where Shijing fits |
 | --- | --- | --- |
@@ -134,11 +147,19 @@ MCP is off by default. Approve connections in the desktop app. File paths, origi
 
 *Product links lead to official documentation or product pages. These are workflow comparisons, not performance benchmarks. Features can vary by edition, plug-in and host version.*
 
-## Explore the source
+<a name="architecture"></a>
+
+## A modern architecture you can inspect
+
+**One C# core, two ways to work.** Shijing is a modular monolith built on .NET 10. Its modules cover libraries, asset records, search and selection, inspection, and delivery. The Avalonia desktop and MCP clients share application logic. An assistant needs desktop approval to act on your library.
+
+- **Each library owns its data.** Every library has its own [SQLite store](desktop/Adapters/Storage/CatalogStore.cs) with a single writer. Cross-library queries require explicit access. Each library can be [backed up and restored](desktop/StudioHost/LibraryBackup.cs) independently.
+- **Readers have boundaries.** A separate process parses static scenes with SharpGLTF and Prowl.Clay. When a model asks for another file, the [companion file reader](desktop/Adapters/Formats/CompanionReads.cs) checks the request first.
+- **AI is optional by design.** The [local inference worker](desktop/Adapters/ModelServices/ModelWorker.cs) runs on demand without direct write access to a library or project. Disabling it preserves your index and manual edits.
+
+### Free to use, with the full source available
 
 **Shijing is free to use.** The desktop, MCP server, readers, local inference adapter and original UE plug-in code use [Apache-2.0](LICENSE). The Blender add-on uses [GPL-3.0-or-later](integrations/Blender/shijing_bridge/COPYING). [Branding and artwork](guide/Notices/Brand.md), dependencies, host applications and optional models have separate terms.
-
-The C# desktop uses Avalonia and stores library data locally in SQLite. When you open a model, a separate process reads the approved inputs on demand. Curious how Shijing finds a texture and decides whether it can read it? Start with [companion file handling](desktop/Adapters/Formats/CompanionReads.cs).
 
 | Follow a question into the code | Start here |
 | --- | --- |
@@ -149,8 +170,8 @@ The C# desktop uses Avalonia and stores library data locally in SQLite. When you
 
 [Complete source ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/Shijing-1.0.0-Source.zip) · [Build instructions](BUILD.md) · [Dependencies](DEPENDENCIES.md) · [Verification script](verify_preview.py) · [Redistribution terms](TERMS.md)
 
-## Bring a real asset problem
+## Help shape Shijing’s next release
 
-**1.0 is in public preview.** Try finding, inspecting and exporting something from a pack you know well. Where did Shijing save you time? Where did you still reach for File Explorer? For a missed search, tell us the mode, what you expected and what came back. Redact private paths and leave out proprietary assets and project files.
+**1.0 is in public preview. We want to hear how it works on real projects before the stable release.** Try finding, inspecting and exporting something from a pack you know well. Where did Shijing save you time? Where did you still reach for File Explorer? For a missed search, tell us the mode, what you expected and what came back. Redact private paths and leave out proprietary assets and project files.
 
 [Report a search mismatch](https://github.com/sheeepa/Shijing/issues/new?template=02-search.md) · [Report a bug or suggest a feature](https://github.com/sheeepa/Shijing/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
