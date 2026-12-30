@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Shijing.Modules</RootNamespace>
+    <AssemblyName>Shijing.Modules</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kernel/Kernel.csproj" />
+    <ProjectReference Include="../ModuleContracts/ModuleContracts.csproj" />
+    <Compile Remove="*/Contracts/*.cs;Extensions/**/*.cs" />
+  </ItemGroup>
+</Project>

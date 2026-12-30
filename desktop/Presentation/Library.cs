@@ -18,7 +18,7 @@ public sealed partial class Workspace
 
     public async Task<bool> DetectChangesAsync()
     {
-        if(!Local || client is not IPacks || !Sources.Any(s=>s.State=="active") ||
+        if(!Local || (ports?.Packs ?? client as IPacks) is not IPacks || !Sources.Any(s=>s.State=="active") ||
             Scanning || BackingUp || Saving || ChangingProvider || PendingOperation!=null ||
             ObservedIndex is {Running:true})return false;
         var generation=sessionEpoch;
@@ -61,6 +61,7 @@ public sealed partial class Workspace
             {
                 if(item.State!="active" || (!discover && item.Phase!="complete"))continue;
                 var id=item.SourceId;
+                if (ports!=null && id!=targets[0].SourceId) op=Guid.NewGuid().ToString("N");
                 var source=item;
                 if(discover)
                 {
@@ -70,16 +71,16 @@ public sealed partial class Workspace
                     bool shown=false;
                     while(p.Phase=="scanning" && Valid())
                     {
-                        p=await service.AdvanceAsync(p,PauseRequested,lifetime.Token);
+                        p=await service.PublishNextAsync(p,PauseRequested,lifetime.Token);
                         if(!Valid())return;
                         if(p.SourceId!=id || p.Operation!=op)throw new InvalidDataException();
                         activity.Progress(new(op,id,ScanPart.Files,p.Seen,null,p.Updated,p.Blocked));
-                        if(!shown && p.Updated>0 && Page?.Total==0)
+                        if(!shown && p.Updated>0)
                         {
                             shown=true;
                             await RefreshAsync(false);
                         }
-                        await Task.Yield();
+                        await YieldBatchAsync();
                     }
                     if(!Valid())return;
                     if(p.Phase!="complete" || PauseRequested)break;
@@ -100,7 +101,7 @@ public sealed partial class Workspace
                     previews+=batch.Previews;images+=batch.Images;pictures+=batch.Previews;
                     activity.Progress(new(op,id,ScanPart.Packages,metadata,source.Files));
                     if(parsed==batch.Completed && Page?.Total==0)await RefreshAsync(false);
-                    await Task.Yield();
+                    await YieldBatchAsync();
                 }
                 if(!Valid() || PauseRequested)break;
                 activity.Progress(new(op,id,ScanPart.Pictures,pictures,source.Files));
@@ -112,7 +113,7 @@ public sealed partial class Workspace
                     previews+=batch.Completed;images+=batch.Images;pictures+=batch.Completed;
                     activity.Progress(new(op,id,ScanPart.Pictures,pictures,source.Files,images));
                     if(previews==batch.Completed && images>0)await RefreshAsync(false);
-                    await Task.Yield();
+                    await YieldBatchAsync();
                 }
                 if(!Valid() || PauseRequested)break;
             }
@@ -157,7 +158,9 @@ public sealed partial class Workspace
         }
         if(completed)await AdvanceAutomaticAsync();
     }
-    public async Task<LocalBackup> BackupAsync()
+    public Task<LocalBackup> BackupAsync()=>BackupAsync(null);
+
+    public async Task<LocalBackup> BackupAsync(string? parent)
     {
         if(BackingUp || Scanning)throw new CoreError("Busy",TextOf("请等当前任务完成后再备份。"));
         var op=Guid.NewGuid().ToString("N");
@@ -165,10 +168,12 @@ public sealed partial class Workspace
         {
             activity.SetBackup(op);
             Notify(TextOf("正在备份独立资料库，请保持窗口开启。"));
-            var result=await Library.BackupAsync(op,lifetime.Token);
+            var result=parent==null?await Library.BackupAsync(op,lifetime.Token):
+                await (Backups??throw new InvalidOperationException()).CreateAtAsync(parent,op,lifetime.Token);
             if(result.Folder!=op || !long.TryParse(result.Bytes,out var size) || size<=0)
                 throw new InvalidDataException();
-            Notify(Phrase($"备份完成   ·   LibraryData / Backups / {op}   ·   {size/1048576d:0.0} MiB"));
+            Notify(parent==null?Phrase($"备份完成   ·   LibraryData / Backups / {op}   ·   {size/1048576d:0.0} MiB"):
+                TextOf("备份完成")+"   ·   "+Path.Combine(parent,op));
             return result;
         }
         finally {activity.SetBackup(null);}
@@ -220,7 +225,7 @@ public sealed partial class Workspace
         return peers.Count(s=>s.Parent.Equals(item.Parent,StringComparison.OrdinalIgnoreCase))>1?
             $"{label} · {item.SourceId[^6..]}":label;
     }
-    ILibrary Library => Local && client is ILibrary service ? service :
+    ILibrary Library => Local && (ports?.Sources ?? client as ILibrary) is ILibrary service ? service :
         throw new InvalidOperationException(TextOf("当前通道不能管理来源"));
     [ObservableProperty] public partial PackageInfo? Package { get; private set; }
     public async Task<PackageInfo?> InspectPackageAsync(Asset a)

@@ -1,0 +1,24 @@
+{
+  "source": "https://api.nuget.org/v3/index.json",
+  "sourceRepository": "https://github.com/wixtoolset/wix",
+  "sourceRevision": "73c897383236ddbbbc6ba257634013c1269ceec2",
+  "author": "WiX Toolset Team",
+  "packages": [
+    {
+      "id": "wix",
+      "version": "4.0.6",
+      "license": "MS-RL",
+      "bytes": 4507014,
+      "sha256": "a94dd42ae1fb56b32da180e2173ceda4f0d10b4c8871c5ee59ecb502131a1eb6",
+      "entry": "tools/net6.0/any/wix.dll"
+    },
+    {
+      "id": "WixToolset.Bal.wixext",
+      "version": "4.0.6",
+      "license": "MS-RL",
+      "bytes": 1739369,
+      "sha256": "3c012fad4301aedb9c3eb85f66dbb58103b38d84a8d5a1e46b9a998c6d220d66",
+      "entry": "wixext4/WixToolset.Bal.wixext.dll"
+    }
+  ]
+}

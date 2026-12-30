@@ -38,38 +38,3 @@ internal sealed record ArchivePin(string Role,long Bytes,string Sha256)
     }
 }
 
-public sealed partial class SmartPreferences:IPackFiles
-{
-    readonly string cache;
-
-    public PackFile Previous(string role,string library)
-    {
-        if(string.Equals(directory,Path.TrimEndingDirectorySeparator(library),StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException();
-        return ComponentStore.InspectPrevious(role,library);
-    }
-    public PackFile Identify(string path)
-    {
-        LocalPaths.ValidateLocal(path);
-        if(!Path.GetExtension(path).Equals(".sjpack",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
-        using var input=ComponentPackage.ReadFile(path);
-        // Only a selection hint. No authorization or execution until the full hash and all members pass.
-        var pin=ArchivePin.Known.SingleOrDefault(a=>a.Bytes==input.Length)??throw new InvalidDataException();
-        return new(pin.Role,path,pin.Bytes);
-    }
-
-    public PackFile? FindLocal(string role)
-    {
-        var pin=ArchivePin.Get(role);
-        var archive=PackSpec.Get(role).Archive;
-        foreach(string path in new[]{pin.Cached(cache),Path.Combine(bundle,archive),Path.Combine(Image,"Offline",archive)})
-        {
-            try
-            {
-                if(Identify(path) is {} found && found.Role==role)return found;
-            }
-            catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException){}
-        }
-        return null;
-    }
-}

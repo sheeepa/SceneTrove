@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Shijing.Presentation" xmlns:g="using:Shijing.Presentation.Gallery"
+             xmlns:s="using:Shijing.Studio" x:Class="Shijing.Studio.Strip"
+             Height="{Binding $parent[Window].DataContext.Gallery.RowHeight}">
+  <UserControl.Styles>
+    <Style Selector="Border.frame">
+      <Setter Property="Background" Value="{StaticResource Tile}"/>
+      <Setter Property="BorderBrush" Value="#323235"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <Style Selector="StackPanel.card:pointerover Border.frame">
+      <Setter Property="BorderBrush" Value="#8C8372"/>
+      <Setter Property="Background" Value="#222224"/>
+    </Style>
+    <Style Selector="StackPanel.card.selected Border.frame">
+      <Setter Property="BorderBrush" Value="{StaticResource Amber}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="StackPanel.card">
+      <Setter Property="Margin" Value="7,2,7,0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="{Binding $parent[Window].DataContext.Gallery.CardWidth}"/>
+    </Style>
+    <Style Selector="StackPanel.card Border.frame">
+      <Setter Property="Height" Value="{Binding $parent[Window].DataContext.Gallery.ImageHeight}"/>
+    </Style>
+    <Style Selector="TextBlock.asset">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+      <Setter Property="Margin" Value="1,7,1,3"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+  </UserControl.Styles>
+  <ItemsControl ItemsSource="{Binding Cards}" VerticalAlignment="Top" HorizontalAlignment="Left">
+    <ItemsControl.ItemsPanel>
+      <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+    </ItemsControl.ItemsPanel>
+    <ItemsControl.DataTemplates>
+      <DataTemplate DataType="p:Tile">
+        <StackPanel Classes="card" Classes.selected="{Binding Selected}" ToolTip.Tip="{Binding Identity}"
+                    PointerPressed="SelectTile" DoubleTapped="OpenTile">
+          <Border Classes="frame">
+            <Grid>
+              <s:Artwork Subject="{Binding Asset}"/>
+              <Border Background="#F5C276" CornerRadius="10" IsVisible="{Binding Selected}"
+                      VerticalAlignment="Top" HorizontalAlignment="Left" Margin="8" Width="20" Height="20">
+                <Path Data="M1,6 L4.5,9.5 12,2" Width="13" Height="12" StrokeThickness="1.9" Stroke="#31230D"/>
+              </Border>
+              <Border IsVisible="{Binding Starred}" Background="#BF151516" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="7" Padding="5" CornerRadius="4">
+                <Path Data="M8,0 L10,5.3 16,6 11.5,10 12.8,15.5 8,12.5 3.2,15.5 4.5,10 0,6 6,5.3 Z"
+                      Fill="{StaticResource Amber}" Width="16" Height="16"/>
+              </Border>
+              <Border IsVisible="{Binding HasMatch}" Background="#E3222427" VerticalAlignment="Bottom"
+                      HorizontalAlignment="Left" Margin="7,7,36,7" Padding="7,3" CornerRadius="4">
+                <TextBlock Text="{Binding MatchLabel}" Foreground="#F6D49A" FontSize="11" TextTrimming="CharacterEllipsis"/>
+              </Border>
+              <Border IsVisible="{Binding InBasket}" Background="#D5262627" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="7" Padding="5" CornerRadius="4">
+                <Path Stroke="#FFE3B9" StrokeThickness="1.4" Width="16" Height="15" Data="M1,5 H15 L13,14 H3 Z M4,5 L7,1 M12,5 L9,1 M6,8 V11 M10,8 V11"/>
+              </Border>
+            </Grid>
+          </Border>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
+            <TextBlock Classes="asset" Text="{Binding Asset.Name}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Classes="minor" Grid.Column="1" FontSize="11" MaxWidth="85" Text="{Binding OriginTag}"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Identity}"/>
+          </Grid>
+          <TextBlock Classes="minor" Text="{Binding Measure}" TextTrimming="CharacterEllipsis" Margin="1,0"/>
+        </StackPanel>
+      </DataTemplate>
+      <DataTemplate DataType="g:CoverTile">
+        <StackPanel Classes="card" Cursor="Hand" ToolTip.Tip="{Binding Pack.Path}" PointerPressed="PackPressed">
+          <Border Classes="frame"><s:Artwork Subject="{Binding}"/></Border>
+          <TextBlock Classes="asset" Text="{Binding Pack.Name}"/>
+          <TextBlock Classes="minor" Text="{Binding Caption}" Margin="1,0"/>
+        </StackPanel>
+      </DataTemplate>
+    </ItemsControl.DataTemplates>
+  </ItemsControl>
+</UserControl>

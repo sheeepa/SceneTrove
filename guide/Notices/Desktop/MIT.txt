@@ -1,0 +1,55 @@
+MIT License
+
+CommunityToolkit.Mvvm
+(c) .NET Foundation and Contributors. All rights reserved.
+
+Silk.NET.Core, Silk.NET.Maths, Silk.NET.OpenGLES
+.NET Foundation and Contributors
+
+Aura3D.Avalonia, Aura3D.Core, Aura3D.Pipeline.PBR.Common, Aura3D.Pipeline.PBRForward
+CeSun
+
+OneOf
+Copyright (c) 2016 Harry McIntyre
+
+TinyEXR.NET
+Copyright (c) 2023-2026 ksgfk
+
+SharpGLTF.Core, SharpGLTF.Runtime
+Copyright (c) 2026 Vicente Penades
+
+Prowl.Clay, Prowl.Vector
+Copyright (c) Prowl Group 2026.
+
+Avalonia, Avalonia.Desktop, Avalonia.FreeDesktop, Avalonia.FreeDesktop.AtSpi, Avalonia.HarfBuzz, Avalonia.Native, Avalonia.Remote.Protocol, Avalonia.Skia, Avalonia.Themes.Fluent, Avalonia.Win32, Avalonia.X11
+Copyright 2013-2026 © The AvaloniaUI Project
+
+MicroCom.Runtime
+Copyright 2021 © Nikita Tsukanov
+
+StbImageSharp
+StbImageSharpTeam
+
+Tmds.DBus.Protocol
+Tom Deseyn
+
+HarfBuzzSharp, HarfBuzzSharp.NativeAssets.Win32, Microsoft.Data.Sqlite.Core, Microsoft.Extensions.AI.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Logging.Abstractions, SkiaSharp, SkiaSharp.NativeAssets.Win32, System.Diagnostics.DiagnosticSource, System.IO.Hashing
+© Microsoft Corporation. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

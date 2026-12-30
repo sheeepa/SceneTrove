@@ -31,7 +31,7 @@ public sealed partial class Workspace
     public IReadOnlyList<Tile> LoadedTiles => pages.Values.SelectMany(x => x).ToArray();
     [ObservableProperty] public partial GalleryRow[] Rows { get; private set; } = [];
     public Task<byte[]> ThumbnailAsync(Asset asset, CancellationToken ct) =>
-        client is IImages images ? images.ThumbnailAsync(asset, ct) : Task.FromResult(Array.Empty<byte>());
+        reads?.ThumbnailAsync(asset, ct) ?? (client as IImages)?.ThumbnailAsync(asset, ct) ?? Task.FromResult(Array.Empty<byte>());
 
     public void Reflow(int count)
     {
@@ -100,7 +100,8 @@ public sealed partial class Workspace
         to.InstanceId==from.InstanceId && to.ListId==from.ListId && to.ScopeEpoch==from.ScopeEpoch &&
         to.CatalogRev==from.CatalogRev && to.IndexRev==from.IndexRev && to.Coverage==from.Coverage &&
         to.Evidence?.Reference==from.Evidence?.Reference && to.Evidence?.Removed==from.Evidence?.Removed &&
-        to.Evidence?.Mode==from.Evidence?.Mode && to.Evidence?.Screened==from.Evidence?.Screened &&
+        to.Evidence?.AlternateList==from.Evidence?.AlternateList && to.Evidence?.Folded==from.Evidence?.Folded &&
+        to.Evidence?.Suggestions==from.Evidence?.Suggestions && to.Evidence?.Mode==from.Evidence?.Mode && to.Evidence?.Screened==from.Evidence?.Screened &&
         to.Evidence?.Candidates==from.Evidence?.Candidates && to.Evidence?.Excluded==from.Evidence?.Excluded &&
         to.Evidence?.Refined==from.Evidence?.Refined && to.Evidence?.Insufficient==from.Evidence?.Insufficient &&
         to.Offset==start && to.Total==from.Total && to.Unknown==from.Unknown && to.TooTall==from.TooTall &&
@@ -109,7 +110,7 @@ public sealed partial class Workspace
     {
         try
         {
-            var part = await client.PageAsync(current.ListId, offset, token);
+            var part = await NextPageAsync(current.ListId, offset, token);
             if (generation != epoch || part.ListId != Page?.ListId || !Matches(current,part,offset)) return;
             VerifyPicture(part);
             RememberEvidence(part);

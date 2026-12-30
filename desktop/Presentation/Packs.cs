@@ -3,7 +3,7 @@ using Shijing.Contracts;
 namespace Shijing.Presentation;
 public sealed partial class Workspace
 {
-    IPacks Packs=>Local && client is IPacks service? service:throw new InvalidOperationException();
+    IPacks Packs=>Local && (ports?.Packs ?? client as IPacks) is IPacks service? service:throw new InvalidOperationException();
     public async Task<PackPanel> ReadPackSettingsAsync(string source)
     {
         long session=sessionEpoch;
@@ -26,7 +26,7 @@ public sealed partial class Workspace
         if(Filter.Pack!=null)await SearchAsync(new("",[]),false,project:false);
         await PollAsync();
         var source=Sources.FirstOrDefault(s=>s.SourceId==change.SourceId && s.State=="active");
-        if(result.Recheck && source is {Phase:"complete"})await ScanAsync(source.SourceId);
+        if(result.Recheck && source!=null && (source.Phase=="complete" || ports!=null && source.Phase=="ready"))await ScanAsync(source.SourceId);
         else
         {
             await RefreshAsync(false);await LoadTreeAsync();await SyncDeskAsync();
@@ -36,7 +36,7 @@ public sealed partial class Workspace
     public async Task<PackList> ReadPacksAsync()
     {
         var generation=sessionEpoch;
-        var list=await Packs.PacksAsync(lifetime.Token);
+        var list=await CurrentPacksAsync(lifetime.Token);
         if(generation!=sessionEpoch || Page!=null && Page.ScopeEpoch!=list.ScopeEpoch)throw new OperationCanceledException();
         return list;
     }

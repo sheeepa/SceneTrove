@@ -2,6 +2,8 @@ using Shijing.Contracts;
 
 namespace Shijing.Presentation;
 
+public enum ScanPace { Economy, Balanced, Performance }
+
 internal enum WorkChange { Sources, Progress, Index, Backup, Automation, Receipt }
 internal enum ScanPart { Files, Packages, Pictures, Finishing }
 
@@ -44,6 +46,7 @@ public sealed class LibraryActivity
     internal string? Backup {get;private set;}
     internal string? Profile {get;private set;}
     internal string? Instance {get;private set;}
+    internal ScanPace Pace {get;set;}=ScanPace.Balanced;
     internal bool ChangingIndex {get;set;}
     internal bool Verifying {get;set;}
     internal bool Unconfirmed {get;private set;}
@@ -151,8 +154,21 @@ public sealed partial class Workspace
     readonly LibraryActivity activity=shared??new();
     bool observing;
     bool reportedScan;
-    public Workspace Companion()=>new(client,Intelligence,activity);
+    public Workspace Companion()=>new(client,Intelligence,activity,reads,ports) { NumericChecks=NumericChecks, UseManagedChecks=UseManagedChecks };
     public bool Scanning=>activity.Active!=null;
+    public ScanPace Pace
+    {
+        get=>activity.Pace;
+        set=>activity.Pace=Enum.IsDefined(value)?value:throw new ArgumentOutOfRangeException(nameof(value));
+    }
+
+    // Only the gap between batches changes. Never alter selection, evidence or authorization.
+    async Task YieldBatchAsync()
+    {
+        int delay=Pace switch {ScanPace.Economy=>100,ScanPace.Balanced=>16,_=>0};
+        if(delay==0 || PauseRequested)await Task.Yield();
+        else await Task.Delay(delay,lifetime.Token);
+    }
     public bool PauseRequested=>activity.Active?.Saving==true;
     public string? ScanSource=>activity.Active?.Source;
     public string? ScanOperation=>activity.Active?.Operation;

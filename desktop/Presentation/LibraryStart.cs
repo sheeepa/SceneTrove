@@ -47,10 +47,11 @@ public sealed class LibraryStart(ILibraryHomes homes)
 
 public sealed partial class Workspace
 {
-    public string? LocalFolder=>Local && client is ILibraryStorage store?store.Folder:null;
+    public IBackupManagement? Backups => Local ? ports?.Storage as IBackupManagement : null;
+    public string? LocalFolder=>Local && (ports?.Storage ?? client as ILibraryStorage) is ILibraryStorage store?store.Folder:null;
     public (long Catalog,long Derived,long Free)? Storage()
     {
-        if(!Local || client is not ILibraryStorage store)return null;
+        if(!Local || (ports?.Storage ?? client as ILibraryStorage) is not ILibraryStorage store)return null;
         try{return store.Sizes();}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException or ArgumentException){return null;}
     }

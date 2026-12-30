@@ -1006,7 +1006,7 @@ public static class InterfaceText
         ["原生图文联合"]="Joint image and text",
         ["双路图片近邻"]="Dual visual neighbors",
         ["图片检索"]="Image search",
-        ["  ·  略去自身和近重复 {0} 件"]="  ·  Self and near duplicates omitted  {0}",
+        ["  ·  略去参考件 {0} 件"]="  ·  Reference items omitted  {0}",
         ["{0}   ·   检索 {1:N0} 件，候选 {2:N0} 件"]="{0}   ·   {1:N0} searched, {2:N0} candidates",
         ["，排除 {0} 件"]=", {0} excluded",
         ["，待核 {0} 件"]=", {0} unverified",

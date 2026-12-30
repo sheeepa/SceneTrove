@@ -1,0 +1,10 @@
+拾景 Shijing
+Copyright 2026 拾景 Shijing contributors
+
+The original Shijing core code is distributed under the Apache License,
+Version 2.0. See LICENSE. Third-party dependencies retain their own terms.
+See ThirdPartyNotices.md in the Windows bundle or DEPENDENCIES.md in the
+source snapshot. No engine, editor plugin, asset library, model weights
+or sample imagery is provided by this notice.
+
+Desktop source release 1.0.0. The public build uses a generic visual identity, separate installation scope, release-only C# inputs and the same isolated .NET media reader. This includes the original local Python adapter, without model files. The Blender add-on in integrations/Blender/shijing_bridge/ is licensed separately under GPL-3.0-or-later. See that folder for COPYING, NOTICE and the original Apache license.

@@ -106,7 +106,7 @@ public sealed partial class Workspace
         var scope=Page!.ScopeEpoch;
         try
         {
-            var value=await client.DetailAsync(id,lifetime.Token);
+            var value=await AssetDetailAsync(id,lifetime.Token);
             if(value.InstanceId!=instance || Page?.InstanceId!=instance || Page.ScopeEpoch!=scope ||
                value.Item.AssetId!=id)return null;
             return Card(value.Item);

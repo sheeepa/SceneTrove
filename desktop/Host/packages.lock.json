@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Shijing.Adapters": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.ApplicationContracts": "[1.0.0, )",
+          "Shijing.Contracts": "[1.0.0-beta.15, )",
+          "Shijing.Kernel": "[1.0.0, )",
+          "Shijing.ModuleContracts": "[1.0.0, )"
+        }
+      },
+      "Shijing.ApplicationContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      },
+      "Shijing.Client": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Contracts": "[1.0.0-beta.15, )"
+        }
+      },
+      "Shijing.Contracts": {
+        "type": "Project"
+      },
+      "Shijing.Kernel": {
+        "type": "Project"
+      },
+      "Shijing.ModuleContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      },
+      "Shijing.Modules": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )",
+          "Shijing.ModuleContracts": "[1.0.0, )"
+        }
+      },
+      "Shijing.UseCases": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.ApplicationContracts": "[1.0.0, )",
+          "Shijing.Kernel": "[1.0.0, )",
+          "Shijing.ModuleContracts": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

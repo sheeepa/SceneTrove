@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Shijing.Studio</RootNamespace>
+    <AssemblyName>Shijing.Avalonia</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutputType>WinExe</OutputType>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon Condition="'$(TrialIcon)' != ''">$(TrialIcon)</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Condition="'$(TrialIcon)' != ''" Include="$(TrialIcon)" LogicalName="Shijing.Tray.ico" />
+    <AssemblyMetadata Include="DistributionChannel" Value="stable" Condition="'$(ShijingReleaseChannel)' == 'stable' And '$(Configuration)' == 'Release' And '$(ShijingManagedDesktop)' == 'true'" />
+    <ProjectReference Include="../StudioHost/StudioHost.csproj" />
+    <ProjectReference Include="../Platform/Platform.csproj" />
+    <ProjectReference Include="../ApplicationContracts/ApplicationContracts.csproj" />
+    <ProjectReference Include="../Kernel/Kernel.csproj" />
+    <ProjectReference Include="../Client/Client.csproj" />
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+    <ProjectReference Include="../Host/Host.csproj" />
+    <ProjectReference Include="../Presentation/Presentation.csproj" />
+    <PackageReference Include="Avalonia.BuildServices" Version="[12.0.0]" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Avalonia" Version="[12.2.2]" />
+    <PackageReference Include="Avalonia.Desktop" Version="[12.2.2]" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="[12.2.2]" />
+    <PackageReference Include="SkiaSharp" Version="[3.119.4]" />
+    <PackageReference Include="Aura3D.Avalonia" Version="[0.0.5]" />
+    <PackageReference Include="Aura3D.Pipeline.PBRForward" Version="[0.0.5]" />
+    <PackageReference Include="StbImageSharp" Version="[2.30.16]" />
+    <AssemblyMetadata Include="SceneWorkerDigest" Value="$(SceneWorkerDigest)" Condition="'$(SceneWorkerDigest)' != ''" />
+  </ItemGroup>
+</Project>

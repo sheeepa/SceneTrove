@@ -24,7 +24,8 @@ public sealed partial class ComponentStore
         if(!Path.GetFileName(library).Equals("LibraryData",StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException();
         var id=Identity(Path.Combine(library,"NativeLibrary.id"));
-        if(!new[]{LibraryHomes.Stamp,"Shijing.Platform15Studio","Shijing.Platform15Formats","Shijing.Platform15Packs","Shijing.Platform15","Shijing.Light14","Shijing.Light13","Shijing.PublicBeta1"}.Any(name=>
+        const string stamp="Shijing.Light15";
+        if(!new[]{stamp,"Shijing.Platform15Studio","Shijing.Platform15Formats","Shijing.Platform15Packs","Shijing.Platform15","Shijing.Light14","Shijing.Light13","Shijing.PublicBeta1"}.Any(name=>
            File.Exists(Path.Combine(library,name)) && Identity(Path.Combine(library,name))==id))
             throw new InvalidDataException();
         var source=new ComponentStore(library);

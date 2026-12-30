@@ -2,10 +2,12 @@
 from io import BytesIO
 import json
 from pathlib import Path
+import os
 import sys
 import time
 
-PROTOCOL = 'semantic-v1/encode-1'
+PROTOCOL = 'semantic-v1/encode-2'
+PREVIOUS = 'semantic-v1/encode-1'
 LOCAL = dict(local_files_only=True, trust_remote_code=False)
 
 
@@ -16,7 +18,8 @@ def require(value):
 
 def package():
     import torch
-    torch.set_num_threads(5)
+    # Foreground requests sharing one approved editor are capped at one CPU thread.
+    torch.set_num_threads(1 if os.environ.get('OMP_NUM_THREADS')=='1' else 2)
     torch.set_num_interop_threads(1)
     require(torch.version.cuda is None and not torch.cuda.is_available() and not torch.cuda.is_initialized())
     import transformers as hf
@@ -33,7 +36,8 @@ class Encoder:
         self.key = key
         self.vision = vision
         require(key in ('gem','bge','siglip','dino') and type(vision) is bool)
-        path = Path.cwd()/key
+        root = Path.cwd()
+        path = root if key == 'gem' and (root/'config.json').is_file() else root/key
         opts = dict(**LOCAL, dtype=torch.float32, use_safetensors=key!='bge',
                     weights_only=True, output_loading_info=True)
         if key=='gem':
@@ -63,26 +67,43 @@ class Encoder:
         self.model=model.eval()
         require(all(x.device.type=='cpu' for x in self.model.parameters()))
 
-    def encode(self, role, texts, pictures):
+    def encode(self, role, texts, pictures, *, titles=None, legacy=False):
         torch=self.torch
         require(role in ('query','documents','pictures','combined'))
         require(bool(texts)==(role!='pictures') and bool(pictures)==(role in ('combined','pictures')))
         require(not pictures or self.vision)
         require(not texts or not pictures or len(pictures)==len(texts))
         require(all(isinstance(t,str) and 0<len(t)<=2048 for t in texts))
+        require(titles is None or (not legacy and self.key=='gem' and role=='documents'
+                and type(titles) is list and len(titles)==len(texts)
+                and all(t is None or (isinstance(t,str) and 0<len(t)<=256) for t in titles)))
         images=[]
         if pictures:
-            from PIL import Image
+            from PIL import Image, ImageOps
             for data in pictures:
                 with Image.open(BytesIO(data),formats=['PNG']) as image:
                     require(0<image.width<=4096 and 0<image.height<=4096 and image.width*image.height<=4194304)
-                    images.append(image.convert('RGB'))
+                    require(getattr(image,'n_frames',1)==1)
+                    pixels=ImageOps.exif_transpose(image) if self.key=='gem' and not legacy else image
+                    images.append(pixels.convert('RGB'))
         with torch.inference_mode():
             if self.key=='gem':
-                prefix='task: search result | query: '+(self.proc.image_token if images else '')
-                prompts=[prefix+t for t in texts] if texts else None
+                # Match the processor's template: media-only inputs have no task text.
+                # Only our own image placeholder may be expanded by the processor.
+                def literal(value):
+                    return value if legacy else value.replace('<|','＜|')
+                if role=='documents' and not legacy:
+                    names=titles if titles is not None else [None]*len(texts)
+                    prompts=['title: '+(literal(title).strip() if title and title.strip() else 'none')
+                             +' | text: '+literal(body) for title,body in zip(names,texts,strict=True)]
+                elif texts:
+                    prefix='task: search result | query: '+(self.proc.image_token if images else '')
+                    prompts=[prefix+literal(t) for t in texts]
+                else:
+                    prompts=None
                 tok=self.proc(text=prompts,images=[[im] for im in images] if images else None,
                               padding=True,return_tensors='pt')
+                # Keep the local CPU ceiling. Do not silently truncate a media span or a query.
                 require(tok.input_ids.shape[-1]<=2048)
                 h=self.model(**tok).last_hidden_state.float()
                 m=tok.attention_mask.unsqueeze(-1)
@@ -115,10 +136,13 @@ def serve(stream, out):
         start=time.perf_counter()
         require(len(line)<=262144 and line.endswith(b'\n'))
         msg=json.loads(line)
-        require(type(msg) is dict and set(msg)=={'api','seq','key','vision','role','texts','sizes'})
+        require(type(msg) is dict and msg.get('api') in (PROTOCOL,PREVIOUS))
+        legacy=msg['api']==PREVIOUS
+        fields={'api','seq','key','vision','role','texts','sizes'}
+        require(set(msg)==(fields if legacy else fields|{'titles'}))
         seq=msg['seq']
         key=msg['key']
-        require(msg['api']==PROTOCOL and type(seq) is str and seq.isdecimal() and len(seq)<=20)
+        require(type(seq) is str and seq.isdecimal() and len(seq)<=20)
         sizes=msg['sizes']
         require(type(sizes) is list and len(sizes)<=8 and all(type(n) is int and 0<n<=16777216 for n in sizes))
         require(sum(sizes)<=33554432 and type(msg['texts']) is list and len(msg['texts'])<=8)
@@ -127,8 +151,8 @@ def serve(stream, out):
         if model is None:
             model=Encoder(key,msg['vision'])
         require(key==model.key and msg['vision']==model.vision)
-        result=model.encode(msg['role'],msg['texts'],pictures)
-        response=dict(api=PROTOCOL,seq=str(seq),key=key,vision=model.vision,role=msg['role'],
+        result=model.encode(msg['role'],msg['texts'],pictures,titles=msg.get('titles'),legacy=legacy)
+        response=dict(api=msg['api'],seq=str(seq),key=key,vision=model.vision,role=msg['role'],
                       values=result,device='cpu',ms=round((time.perf_counter()-start)*1000,3))
         out.write((json.dumps(response,allow_nan=False,separators=(',',':'))+'\n').encode('ascii'))
         out.flush()

@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Shijing.Studio.LibraryWindow" Title="拾景  ·  Shijing" Width="744" Height="438"
+        MinWidth="540" MinHeight="390" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="32,26">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+      <Viewbox Width="34" Height="34">
+        <Canvas Height="36" Width="36">
+          <Path Fill="#99CEDA" Data="M6,7 H30 V16 H6 Z M6,20 H17 V29 H6 Z M20,20 H30 V29 H20 Z"/>
+        </Canvas>
+      </Viewbox>
+      <TextBlock Grid.Column="1" FontWeight="SemiBold" FontSize="21" VerticalAlignment="Center" Text="{Binding Brand}"/>
+      <Button Grid.Column="2" Content="{Binding Language}" Classes="flat" Click="SwitchLanguage"/>
+    </Grid>
+    <StackPanel Grid.Row="1" Spacing="11" VerticalAlignment="Center">
+      <TextBlock Name="Headline" FontSize="23" FontWeight="SemiBold"/>
+      <TextBlock Name="Intro" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="22"/>
+      <Border Background="{StaticResource Well}" BorderThickness="1" BorderBrush="{StaticResource Stroke}" CornerRadius="5" Padding="12,10">
+        <SelectableTextBlock Name="Location" TextWrapping="Wrap" MaxLines="3" FontSize="13" TextTrimming="CharacterEllipsis"/>
+      </Border>
+      <TextBlock Name="Notice" FontSize="13" TextWrapping="Wrap" Foreground="#FFC08F"/>
+    </StackPanel>
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10" Name="Actions">
+      <StackPanel Orientation="Horizontal" Spacing="7">
+        <Button Content="{Binding Open}" Click="Open"/>
+        <Button Classes="flat" Name="RestoreAction" Click="Recovery"/>
+      </StackPanel>
+      <Button Grid.Column="2" Classes="flat" Content="{Binding Location}" Click="Pick"/>
+      <Button Grid.Column="3" Classes="primary" Name="Proceed" IsDefault="True" Click="Launch"/>
+    </Grid>
+  </Grid>
+</Window>

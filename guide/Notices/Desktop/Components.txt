@@ -1,0 +1,361 @@
+Windows x64 / NuGet runtime files
+
+Checksums identify the original packages and selected files in App.
+See Desktop/MIT.txt, MCP/License.txt, MVVM/License.md and LICENSE for terms.
+Microsoft.Data.Sqlite 10.0.16 resolves Microsoft.Data.Sqlite.Core and SQLitePCLRaw.
+Build-only packages and native files for other platforms are omitted.
+
+Aura3D.Avalonia 0.0.5    MIT
+CeSun
+https://www.nuget.org/packages/Aura3D.Avalonia/0.0.5
+Package SHA-256 a3cee1a2ab699a2ce27f9d57951c5e33795febbbd3e392c12e71a9ba9ba0f709
+https://github.com/CeSun/Aura3d/tree/5ad18e6fbce1b70fcfcd58cbb7f9d2eb5d2099fc
+9b0a07b7a7b15c18bd132c760e60cc3a7610984d421ff7ce462e77c125321dfc  Aura3D.Avalonia.dll
+
+Aura3D.Core 0.0.5    MIT
+CeSun
+https://www.nuget.org/packages/Aura3D.Core/0.0.5
+Package SHA-256 22ea40c6a01587d2ea8b893a3e7db0f3c5e3151ec7fe735224ad8f329a2e1a58
+https://github.com/CeSun/Aura3d/tree/5ad18e6fbce1b70fcfcd58cbb7f9d2eb5d2099fc
+1fad89048fbb23c3efbc5d1dec5518404ddc8761faf882e6a6dda230892dd272  Aura3D.Core.dll
+
+Aura3D.Pipeline.PBR.Common 0.0.5    MIT
+CeSun
+https://www.nuget.org/packages/Aura3D.Pipeline.PBR.Common/0.0.5
+Package SHA-256 2440c6b8994fb8252d94d44da65de6a6389db58e5f3c12708492a00b7cf16ae3
+https://github.com/CeSun/Aura3d/tree/5ad18e6fbce1b70fcfcd58cbb7f9d2eb5d2099fc
+fd2a1e8ef5671b4adea3d4a62ffd995630f7e9ffbe738c09c953b2223771adb1  Aura3D.Pipeline.PBR.Common.dll
+
+Aura3D.Pipeline.PBRForward 0.0.5    MIT
+CeSun
+https://www.nuget.org/packages/Aura3D.Pipeline.PBRForward/0.0.5
+Package SHA-256 334f1b52d6e75c4f8020c73a9fe36e0d6ebcac34d06d3e8bb891b880bf4b2fb0
+https://github.com/CeSun/Aura3d/tree/5ad18e6fbce1b70fcfcd58cbb7f9d2eb5d2099fc
+10a6d44a4abff4ddfb5d8123dcd4d5715a9f8d4b1f5e3f50693d0fc9421f5a96  Aura3D.Pipeline.PBRForward.dll
+
+Avalonia.Angle.Windows.Natives 2.1.27548.20260419    See the original ANGLE license below
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.27548.20260419
+Package SHA-256 76d67901097e9173d155efc4c2b7d2c8e3122f2c2e0415028eb0c88478a386f9
+https://github.com/AvaloniaUI/angle/tree/1c89805903c1482166356d3b950d474973180e61
+Original notice    Desktop/Avalonia.Angle.Windows.Natives.2.1.27548.20260419.LICENSE
+53191a77fe783cd757ca7767077c2a64a662e7043777a5b4ab74980d4a0b73e3  runtimes/win-x64/native/av_libglesv2.dll
+
+Avalonia.Desktop 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Desktop/12.2.2
+Package SHA-256 ec102a4f2bc082283b16a207a87f9efc152897373e506976262e867bfb346a6e
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+74be43569463b88ca9d71d2895ed6786f68ccd070826d12118846eeace1d7b41  Avalonia.Desktop.dll
+
+Avalonia.FreeDesktop.AtSpi 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.FreeDesktop.AtSpi/12.2.2
+Package SHA-256 40c58fad90a0dd050275d8124f0c31e09abed8cdcc05c96332b421b43e5d731f
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+a20595b485a47a334f20012caf91308c157209761c641f84d1c540119b9b270f  Avalonia.FreeDesktop.AtSpi.dll
+
+Avalonia.FreeDesktop 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.FreeDesktop/12.2.2
+Package SHA-256 8efa48c403bc4d6c6df5e487047cdd58c249189a947ecaf3348401e2897c1977
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+2d88503c24613dd786c075636d9bc0ca46b4395d728f5ec86da93521a5aa10ce  Avalonia.FreeDesktop.dll
+
+Avalonia.HarfBuzz 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.HarfBuzz/12.2.2
+Package SHA-256 e09e1aea5ef7879c1aab8bd31ac71ce533fffc57fbab980c6c09f73eeff5c88e
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+ab098ebca2315b05092c6751692c581c8726d606da3035b31b5cc28f5ac03ebf  Avalonia.HarfBuzz.dll
+
+Avalonia.Native 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Native/12.2.2
+Package SHA-256 b35cbaa88286b5e41d47a135ae275c33f38567ca3b3fdf982ee2abeb7872b70c
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+ddfb6acc5a8f043e08ac1a9431e5d424a8706eb710858860044b0d960778256c  Avalonia.Native.dll
+
+Avalonia.Remote.Protocol 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.2.2
+Package SHA-256 01e2754493c48864e5e3a1c8bc445df80e4c32cb28d13f754ce7362f42e0c5f1
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+e7bf8982b903764210496125fd3aca093086c970ad1a598e0e68e72bc37d0a55  Avalonia.Remote.Protocol.dll
+
+Avalonia.Skia 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Skia/12.2.2
+Package SHA-256 84aba338c243c84446eb3711bf9c20a77ab34072c0c8e22889952c29f8762731
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+fd986e43502d95e953d12c73ae33f6e4a88a72e8cca74eb8a9eb9b7d9c9730bb  Avalonia.Skia.dll
+
+Avalonia.Themes.Fluent 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Themes.Fluent/12.2.2
+Package SHA-256 70e53395ee82ae27dec4e6762eea99e95d09b7c721775fa29a0463238816e5ca
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+efc99e0e1bbc25838974e8e5d8a3ff2b20844c2fd1ac1a31ac8e2df028317731  Avalonia.Themes.Fluent.dll
+
+Avalonia.Win32 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.Win32/12.2.2
+Package SHA-256 fcab2f7428108330fbde610c9fe01cd161ff91f3ccf598878857c880602cc0c4
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+434c9f8a75aee109611ab8e24eb12ab2b10bac435e5ed8f11890c8ce72f63873  Avalonia.Win32.Automation.dll
+07bf87f9a704220557fb5ff90e481fd084b77e9f43cd5ac152bb53919339c8f1  Avalonia.Win32.dll
+
+Avalonia.X11 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia.X11/12.2.2
+Package SHA-256 131efbb96ecaa636a3952e78ff8bec22b2fba593df29b9b12943f03d9a783454
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+910bbaec53e9eef25e8217e1a9d626ee22a09898019600c2d72c759a57cf2ace  Avalonia.X11.dll
+
+Avalonia 12.2.2    MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://www.nuget.org/packages/Avalonia/12.2.2
+Package SHA-256 0c1621de2595c8306dda1854beb8468dd12456a02b1f06b9f3403cb74c52b9f0
+https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d
+14929559176744fc7c40ef4c32c91fc90f637e8f2def6e68a87b7eb4deca6589  Avalonia.Base.dll
+e7a7836dd248d00251b34a27c825235206c4f134ea244ab9186786b02d095e6b  Avalonia.Controls.dll
+f2cd31052c6e5b4538323879087f3b43f64a5779be0322e8f7a28cdf3ef11c8a  Avalonia.DesignerSupport.dll
+5bf579cd4d956e3e237f5bc05fc40e8a90e79a538f8f57479dec9a6f5faeb6a9  Avalonia.Dialogs.dll
+73fbcb0fa2d930302ae29c55c060bb36313c891fa32c1cfd94b82d6f9e499fc2  Avalonia.Markup.Xaml.dll
+922fc200bf7266c055dc64f46370dba737d226c2867766994613207510caa990  Avalonia.Markup.dll
+2fb657b17848bb1b447e87ed7d4a9670eda85fff3d96c7d5e7dc6e29a788ce10  Avalonia.Metal.dll
+dd3f12e576bb9d72dd5d236dbad30fe9f0132d3ed1e86787c187a484244c08f0  Avalonia.MicroCom.dll
+55258d310c107261c6cc6415333cca1411be9888b2aa7905b365f568607591b6  Avalonia.OpenGL.dll
+a615aacdd185a8fc6cd63b4dab15042a447c733fc96d767a29394eb6f5532b9e  Avalonia.Vulkan.dll
+be9c1edc00bc175e9ab98600de2d3511ed7309df80d107b510153337b0fbe81a  Avalonia.dll
+
+CommunityToolkit.Mvvm 8.4.2    MIT
+(c) .NET Foundation and Contributors. All rights reserved.
+https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.2
+Package SHA-256 8cb4b5be8e95f9f1ec26cf341d84fbee8244e88102ebc7c88242e960e0e35805
+https://github.com/CommunityToolkit/dotnet/tree/35dfe7b12da0e64384bfaec7ebc0883196a89f9f
+Original notice    MVVM/License.md
+Original notice    MVVM/ThirdPartyNotices.txt
+19b2144fed9600d58a742a5a4a5fd7b10d4d0d2c2e79f5d8019307cf5657044f  CommunityToolkit.Mvvm.dll
+
+HarfBuzzSharp.NativeAssets.Win32 8.3.1.3    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.3
+Package SHA-256 58d51098b595152c01293f71ed47614b3f53d8503bc226efc23b8f7b0ff7c943
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.THIRD-PARTY-NOTICES.txt
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.LICENSE.txt
+145ade963eba427027d5e1381db5d51a0ef9e98e9fef9efbfa6074ca20da246f  runtimes/win-x64/native/libHarfBuzzSharp.dll
+
+HarfBuzzSharp 8.3.1.3    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.3
+Package SHA-256 ffe644863a4eb3c078b4c3f0def0f2b90a861991c9116bf2dd668a31a0f09ab5
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.LICENSE.txt
+55e72ac23263f8e12484f3435e02ec22fac9eff6e6d169bb0a8c246be6b99d29  HarfBuzzSharp.dll
+
+Hjg.Pngcs 1.1.5    Apache-2.0
+Copyright © 2022
+https://www.nuget.org/packages/Hjg.Pngcs/1.1.5
+Package SHA-256 4e34e2d4b6170b17f8444693598a4965efa16af93268bb46464df1627bf9c2b2
+https://github.com/henrikstengaard/pngcs/tree/b4a13ccff0a3b85623d3ff8738a551a531539501
+Original notice    Desktop/Hjg.Pngcs-license.txt
+fb9ca4a69d301895e0d54299127a083089efb2fd9603c25d7b78c29ed4ff1153  Hjg.Pngcs.dll
+
+MicroCom.Runtime 0.11.7    MIT
+Copyright 2021 © Nikita Tsukanov
+https://www.nuget.org/packages/MicroCom.Runtime/0.11.7
+Package SHA-256 5b9c78efe19f4670c324e9df1201b6ef8dce34f30786f7d776578565b6b46ae4
+https://github.com/kekekeks/MicroCom/tree/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815
+825697d6120f0ec9f506c8cae65c5ea9e44ef1bca106b323e3016198e6c1f50b  MicroCom.Runtime.dll
+
+Microsoft.Data.Sqlite.Core 10.0.16    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.Data.Sqlite.Core/10.0.16
+Package SHA-256 d410ade3638a44449cd90ee01dd1db5c07f1cf1b0545ad8011682f7fe16e1d26
+https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80
+c15fa4fed97d04389bc05b113666f3750034e5c56a2e7cf2baac6a89d0b9fc24  Microsoft.Data.Sqlite.dll
+
+Microsoft.DotNet.PlatformAbstractions 3.1.6    See original Microsoft terms
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.DotNet.PlatformAbstractions/3.1.6
+Package SHA-256 45f336a978aa7626a63e45ebe080e435cd0865217d89366fe2ea2efc4ef3352d
+Original notice    Desktop/Microsoft.DotNet.PlatformAbstractions-LICENSE.TXT
+Original notice    Desktop/Microsoft.DotNet.PlatformAbstractions-THIRD-PARTY-NOTICES.TXT
+b1f4ad169fb192747f5d2d3111c01db4257e3ec1f7f18f301f7fc4be3b869ff3  Microsoft.DotNet.PlatformAbstractions.dll
+
+Microsoft.Extensions.AI.Abstractions 11.1.0    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.Extensions.AI.Abstractions/11.1.0
+Package SHA-256 3ff2377aee7353c5331f1b0326d3f7ac198c139d08bd1c702015686c0562c627
+https://github.com/dotnet/extensions/tree/ec513f282588f3913b27da41b51bca01c333b3a7
+8c7f6cc3d9d99729814bcbd0aa7f09342a5b85177df7bae9d6a115daa212a124  Microsoft.Extensions.AI.Abstractions.dll
+
+Microsoft.Extensions.DependencyInjection.Abstractions 11.0.1    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/11.0.1
+Package SHA-256 a862f7ea5127c0d7bf82fd34f02ca5a1b2246ada6ec1877ba4501b1ea9c982be
+https://github.com/dotnet/dotnet/tree/d203efbcc95e6e682202de9bfe890a1bfd20a3f9
+Original notice    MCP/ThirdParty.txt
+69eed5507f94900426d6806488615f23fddcc455095316a9454ce3f7d0334270  Microsoft.Extensions.DependencyInjection.Abstractions.dll
+
+Microsoft.Extensions.DependencyModel 8.0.0    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.Extensions.DependencyModel/8.0.0
+Package SHA-256 aa409dc1e9aa75963fc885b95e687b131bfbe17b84dfd4fc6871870a87e8560a
+https://github.com/dotnet/runtime/tree/5535e31a712343a63f5d7d796cd874e563e5ac14
+Original notice    Desktop/Microsoft.Extensions.DependencyModel-LICENSE.TXT
+Original notice    Desktop/Microsoft.Extensions.DependencyModel-THIRD-PARTY-NOTICES.TXT
+73e69da2a4462dcdc89136a741c41631a21baf5bd1362d8b273eeb8aa451f153  Microsoft.Extensions.DependencyModel.dll
+
+Microsoft.Extensions.Logging.Abstractions 11.0.1    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/11.0.1
+Package SHA-256 c0fa111388834a1bdd5c1b38293e7ba18aee948648cae44eb7794a685c56aa56
+https://github.com/dotnet/dotnet/tree/d203efbcc95e6e682202de9bfe890a1bfd20a3f9
+Original notice    MCP/ThirdParty.txt
+793217fdfcfa42908ae5fa35fc6b3f8a484cb1c644b78ab04dea236ebc74d6b1  Microsoft.Extensions.Logging.Abstractions.dll
+
+ModelContextProtocol.Core 2.5.0    Apache-2.0
+© Model Context Protocol a Series of LF Projects, LLC.
+https://www.nuget.org/packages/ModelContextProtocol.Core/2.5.0
+Package SHA-256 f21f5b883ead040200944f5d14b940c6d313568e213115297d9ec495c8738c00
+https://github.com/modelcontextprotocol/csharp-sdk/tree/4e4544d127659e0966aeaa404c12932cc0e1572f
+0dc654e643707b60ef5313af6ca0ee556cdf924efe8c53600220346bb9185a10  ModelContextProtocol.Core.dll
+
+https://github.com/mcintyre321/OneOf/blob/master/licence.md
+OneOf 3.0.271    MIT
+Copyright (c) 2016 Harry McIntyre
+https://www.nuget.org/packages/OneOf/3.0.271
+Package SHA-256 b455b2f0983f5d525f54e75d8d7782022ceafc05258c9aeae89f0f17a02b6125
+https://github.com/mcintyre321/OneOf/tree/6e02dbe75d0f20f198c640d4c04190a85c5ac9e6
+2f0c32cb83ae0a12e9bcde8e86eced54bb56a78eaac6dbafd3add6b8292de577  OneOf.dll
+
+Prowl.Clay 4.0.0    MIT
+Copyright (c) Prowl Group 2026.
+https://www.nuget.org/packages/Prowl.Clay/4.0.0
+Package SHA-256 51f232679d9384ba3a370eb982e77a7a66fa0f97162aa6778ce3ac2e937c3871
+https://github.com/ProwlEngine/Prowl/tree/f3fea7266c96c5d0c8d5aba74a536952dfcad758
+573ff712239ebbcc3c523d3ac1b5a7ac7ff8ed5fe19846eae8cb14b076c13c6f  Clay.dll
+
+Prowl.Vector 4.0.0    MIT
+Copyright (c) Prowl Group 2026.
+https://www.nuget.org/packages/Prowl.Vector/4.0.0
+Package SHA-256 2246c3ac91a3b13b82242e790ebcbba9ceed02ff8ff9192c830a27cfcd08fb36
+https://github.com/ProwlEngine/Prowl/tree/f3fea7266c96c5d0c8d5aba74a536952dfcad758
+722c6df2ff9045370f16dfc96095108fb59727ea8e926311dc6407203d744db6  Vector.dll
+
+SQLitePCLRaw.bundle_e_sqlite3 2.1.14    Apache-2.0
+Copyright 2014-2024 SourceGear, LLC
+https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/2.1.14
+Package SHA-256 68b2e8062a383bdce8a0bccac87d19493d2797fd5f8d2745b464644bbc076a3b
+https://github.com/ericsink/SQLitePCL.raw
+29c9cf3060789066682ba5fbf81dea584563e6ab60b5d9861c73ba8b29ed1142  SQLitePCLRaw.batteries_v2.dll
+
+SQLitePCLRaw.core 2.1.14    Apache-2.0
+Copyright 2014-2024 SourceGear, LLC
+https://www.nuget.org/packages/SQLitePCLRaw.core/2.1.14
+Package SHA-256 699d899a12951f8a790cff8cfd03bc4bb4ca5b8b069f8fa3ca1e8d6a5c19360b
+https://github.com/ericsink/SQLitePCL.raw
+e60e22452ba79c306a59ecc01a97c29bafe69d9fa612f40253852ed450ad27e8  SQLitePCLRaw.core.dll
+
+SQLitePCLRaw.lib.e_sqlite3 2.1.14    Apache-2.0
+Copyright 2014-2024 SourceGear, LLC
+https://www.nuget.org/packages/SQLitePCLRaw.lib.e_sqlite3/2.1.14
+Package SHA-256 b7e9e18df72c812df2c4769b6ab685de0447f8080f39c5a28ab11145d79a36f0
+https://github.com/ericsink/SQLitePCL.raw
+b082e8a72ad4ce908234eac970b09b7d328d16157cec34a3ebccfd9dfe2221c6  runtimes/win-x64/native/e_sqlite3.dll
+
+SQLitePCLRaw.provider.e_sqlite3 2.1.14    Apache-2.0
+Copyright 2014-2024 SourceGear, LLC
+https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/2.1.14
+Package SHA-256 d870df546696a372330d592e462fa48d81dccd21ba38277495112905f2147869
+https://github.com/ericsink/SQLitePCL.raw
+82238d46bca0ca8b2d57c3ec6fd6f0bcbd7a2dc2f7343a5377e0469112dba474  SQLitePCLRaw.provider.e_sqlite3.dll
+
+SharpGLTF.Core 1.0.7    MIT
+Copyright (c) 2026 Vicente Penades
+https://www.nuget.org/packages/SharpGLTF.Core/1.0.7
+Package SHA-256 2c1ea4aa2a4298a5847714b91e94ccc47fb3600ca5b27dd04ffe664e72b3a819
+https://github.com/vpenades/SharpGLTF/tree/acbc151e70d65ceb8bec24fa95f0067d0e5ed933
+11f88815a24749206650ed18a38af2a68679ffbd0cc8a1c23650294015237539  SharpGLTF.Core.dll
+
+SharpGLTF.Runtime 1.0.7    MIT
+Copyright (c) 2026 Vicente Penades
+https://www.nuget.org/packages/SharpGLTF.Runtime/1.0.7
+Package SHA-256 9b4ab0cefc04c8b9a2ca3c2903b071f41a3174c7facd0e6f4f802f3c91affbb7
+https://github.com/vpenades/SharpGLTF/tree/acbc151e70d65ceb8bec24fa95f0067d0e5ed933
+dbb008b2261f2c96125f4a147aaad273c8d6e30f1ef7eaf5046efc396cc268c0  SharpGLTF.Runtime.dll
+
+Silk.NET.Core 2.22.0    MIT
+.NET Foundation and Contributors
+https://www.nuget.org/packages/Silk.NET.Core/2.22.0
+Package SHA-256 d5a06207089f2de97d69a188f7b8316ef203fd729b166d5da55bf6ce6d0d4847
+https://github.com/dotnet/Silk.NET/tree/f9535d2900ac226ee6c52cf96a7110fc1115730c
+e62b55149f4cc59663b001374cb94bd570dc722efecab5e5f1e2efa5bbf50d56  Silk.NET.Core.dll
+
+Silk.NET.Maths 2.22.0    MIT
+.NET Foundation and Contributors
+https://www.nuget.org/packages/Silk.NET.Maths/2.22.0
+Package SHA-256 c01c9d1dfe11ebd037766f129c3f36ce305de508305db9a2a51a97b64f808e91
+https://github.com/dotnet/Silk.NET/tree/f9535d2900ac226ee6c52cf96a7110fc1115730c
+70ec5562cd2386dae7f63b6e3b6a7e796f3ce94c2c4247160781ce4efbe4ef54  Silk.NET.Maths.dll
+
+Silk.NET.OpenGLES 2.22.0    MIT
+.NET Foundation and Contributors
+https://www.nuget.org/packages/Silk.NET.OpenGLES/2.22.0
+Package SHA-256 1a9b15317ce9c7b6621283a4e8050172499129fa73e76607dffbdac41a740805
+https://github.com/dotnet/Silk.NET/tree/f9535d2900ac226ee6c52cf96a7110fc1115730c
+3384e2e851095fa9d6fda90c06fbe8f646f31a50243405a2f4f82ddb9736a10e  Silk.NET.OpenGLES.dll
+
+SkiaSharp.NativeAssets.Win32 3.119.4    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/3.119.4
+Package SHA-256 5a5698b1b4e1fdc9ffe9868df6874db5fa69f21a4de76ba71a01a542e9b43391
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.LICENSE.txt
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.THIRD-PARTY-NOTICES.txt
+7dec3ba900ab353491e6446f0083739924c6f8dd668832e2f09d38ebffdbbe1c  runtimes/win-x64/native/libSkiaSharp.dll
+
+SkiaSharp 3.119.4    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/SkiaSharp/3.119.4
+Package SHA-256 e32a449d31945c0b9d169eb5bc676e1e3f589aab69888e49d703fdc1c384c176
+Original notice    Desktop/SkiaSharp.NativeAssets.Win32.3.119.4.LICENSE.txt
+aaaaa18c68ba1f3a3408b00dff28b11d5705198e17ba9d3aa59222bfd35407c8  SkiaSharp.dll
+
+StbImageSharp 2.30.16    MIT
+StbImageSharpTeam
+https://www.nuget.org/packages/StbImageSharp/2.30.16
+Package SHA-256 7bc69c8fe8a2c764d07de320aa2009bb15603928ae004cde45686c0106ca849b
+0ff268f51876e7924192c70a164bac8da402ed0a3ca30e9d2a2840e7f0deda84  StbImageSharp.dll
+
+System.Diagnostics.DiagnosticSource 11.0.1    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/11.0.1
+Package SHA-256 b7eebb48c7cd07be3156566eaaeb4e05da982673d270bc4d0ed53991f71e1df5
+https://github.com/dotnet/dotnet/tree/d203efbcc95e6e682202de9bfe890a1bfd20a3f9
+Original notice    MCP/ThirdParty.txt
+3090b95cb07b52d371ef411aa5915141d15ece30a52451f253d563181c1f7bf4  System.Diagnostics.DiagnosticSource.dll
+
+System.IO.Hashing 10.0.8    MIT
+© Microsoft Corporation. All rights reserved.
+https://www.nuget.org/packages/System.IO.Hashing/10.0.8
+Package SHA-256 9ec0ccbc2bc078a0b2a79eba884ca9dc93967d09d33e00d4ddd205320d2250bd
+https://github.com/dotnet/dotnet/tree/94ea82652cdd4e0f8046b5bd5becbd11461482ca
+Original notice    Desktop/System.IO.Hashing-THIRD-PARTY-NOTICES.TXT
+1285c15b4719f4e63993db2b5e8662be07645e829bb5fcc926831a2851a94a64  System.IO.Hashing.dll
+
+TinyEXR.NET 1.3.0    MIT
+Copyright (c) 2023-2026 ksgfk
+https://www.nuget.org/packages/TinyEXR.NET/1.3.0
+Package SHA-256 88583a38fc1aec881a692dd6a6fc1fa0d855702995753f99ef26ea916f3529ca
+https://github.com/ksgfk/TinyEXR.NET/tree/51f8eeecb5e954eb53656a7e35186c8b694ef69b
+Original notice    Desktop/TinyEXR.NET-LICENSE
+Original notice    Desktop/TinyEXR.NET-THIRD-PARTY-NOTICES
+9fc1a80f5a1ec20e6ea5f5b85b13cd39ec10d1efc9b36b0b5f157d26b990b3fb  TinyEXR.NET.dll
+
+Tmds.DBus.Protocol 0.94.1    MIT
+Tom Deseyn
+https://www.nuget.org/packages/Tmds.DBus.Protocol/0.94.1
+Package SHA-256 4f71d06ac40e725ffbcf1b79853dd93218695a84f23d36fafc85f477a4c9580f
+https://github.com/tmds/Tmds.DBus/tree/b4a7fed0b878f74cb54f7cca84d2889af4e596ba
+60a1c5255731d8ac843cab53108be8ba1ed02759ce3db0da5b49939ebe97bd8a  Tmds.DBus.Protocol.dll

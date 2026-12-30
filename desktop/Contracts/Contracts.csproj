@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.0.0-beta.15</Version>
+    <Version>1.0.0</Version>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Shijing.Contracts</RootNamespace>
     <AssemblyName>Shijing.Contracts</AssemblyName>
@@ -9,7 +9,4 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
-  <ItemGroup Condition="'$(Configuration)' == 'Release'">
-    <Compile Remove="Delivery.cs" />
-  </ItemGroup>
 </Project>

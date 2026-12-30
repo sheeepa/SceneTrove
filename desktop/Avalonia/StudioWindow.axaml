@@ -1,0 +1,327 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:Shijing.Studio" x:Class="Shijing.Studio.StudioWindow"
+        Title="拾景   /   Shijing" Width="1400" Height="920" MinWidth="810" MinHeight="540"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Path.glyph">
+      <Setter Property="Stroke" Value="#DAD9D6"/>
+      <Setter Property="Width" Value="20"/>
+      <Setter Property="Height" Value="20"/>
+      <Setter Property="StrokeThickness" Value="1.55"/>
+      <Setter Property="StrokeLineCap" Value="Round"/>
+      <Setter Property="StrokeJoin" Value="Round"/>
+    </Style>
+    <Style Selector="Button.active Path.glyph">
+      <Setter Property="Stroke" Value="{StaticResource Amber}"/>
+    </Style>
+    <Style Selector="ListBox.wall">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="AutoScrollToSelectedItem" Value="False"/>
+    </Style>
+    <Style Selector="ListBox.wall ListBoxItem">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="Stretch"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.side TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.search:focus-within">
+      <Setter Property="BorderBrush" Value="{StaticResource Amber}"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="62,*,29">
+    <Border Background="{StaticResource Toolbar}" BorderBrush="{StaticResource Stroke}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="16,0,17,0" ColumnSpacing="14">
+        <StackPanel Name="Wordmark" Orientation="Horizontal" Spacing="11" Width="179" VerticalAlignment="Center">
+          <Canvas Height="36" Width="36">
+            <Path Fill="#99CEDA" Data="M6,7 H30 V16 H6 Z M6,20 H17 V29 H6 Z M20,20 H30 V29 H20 Z"/>
+          </Canvas>
+          <TextBlock VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold" Text="{Binding L.Brand}"/>
+          <TextBlock Name="Submark" VerticalAlignment="Center" Margin="0,5,0,0" FontSize="13" Foreground="#B3B1AD" Text="Shijing" IsVisible="{Binding !English}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Name="History">
+          <Button Classes="flat icon" Tag="back" Click="ActionClick" ToolTip.Tip="{Binding L.Back}">
+            <Path Classes="glyph" Data="M13,4 L7,10 13,16"/>
+          </Button>
+          <Button Classes="flat icon" Tag="forward" Click="ActionClick" ToolTip.Tip="{Binding L.Forward}">
+            <Path Classes="glyph" Data="M7,4 L13,10 7,16"/>
+          </Button>
+        </StackPanel>
+        <Border Grid.Column="2" Classes="search" Height="39" CornerRadius="6" BorderBrush="#48484C"
+                BorderThickness="1" Background="{StaticResource Well}" Padding="2,0" VerticalAlignment="Center">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+            <ComboBox Name="Mode" BorderThickness="0" Background="Transparent" VerticalAlignment="Center"
+                      ItemsSource="{Binding L.Modes}" SelectedIndex="{Binding Gallery.Mode,Mode=TwoWay}" MinWidth="82" FontSize="13"
+                      IsVisible="{Binding !Gallery.AtPacks}"/>
+            <Border Grid.Column="1" Width="1" Height="21" Background="#464649" IsVisible="{Binding !Gallery.AtPacks}"/>
+            <TextBox Name="QueryBox" Grid.Column="2" PlaceholderText="{Binding L.Search}" BorderThickness="0"
+                     VerticalAlignment="Center" Background="Transparent" Text="{Binding Gallery.Query,Mode=TwoWay}"
+                     MaxLength="512" KeyDown="QueryKey" Padding="12,6" FontSize="14"/>
+            <Button Grid.Column="3" Classes="icon flat" Tag="picture" Click="ActionClick" IsVisible="{Binding !Gallery.AtPacks}"
+                    ToolTip.Tip="{Binding L.Picture}">
+              <Path Classes="glyph" Data="M2,5 Q2,3 4,3 H16 Q18,3 18,5 V15 Q18,17 16,17 H4 Q2,17 2,15 Z M2,14 L7,9 12,14 15,11 18,14 M13,7 A1,1 0 1 0 13.1,7"/>
+            </Button>
+            <Button Grid.Column="4" Classes="icon flat" Click="ActionClick" Tag="search" ToolTip.Tip="{Binding L.Go}" IsVisible="{Binding !Loading}">
+              <Path Classes="glyph" Data="M9,2 A7,7 0 1,0 9.01,2 M14,14 L19,19"/>
+            </Button>
+            <Button Grid.Column="4" Classes="flat" Click="ActionClick" Tag="cancel" Content="{Binding L.Cancel}" IsVisible="{Binding Loading}"/>
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+          <Button Content="{Binding L.Collect}" Tag="collect" Click="ActionClick" Height="36" IsVisible="{Binding HasLibrary}"/>
+          <Button Name="LinkAction" Classes="primary" Click="ActionClick" Tag="link" Height="36" IsVisible="{Binding HasLibrary}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Width="15" Height="15" Stroke="#38250B" StrokeThickness="1.7" Data="M1,7.5 H14 M7.5,1 V14"/>
+              <TextBlock Text="{Binding L.Link}"/>
+            </StackPanel>
+          </Button>
+          <Button Name="BasketAction" Click="ActionClick" Tag="basket" Height="36" ToolTip.Tip="{Binding L.Basket}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Classes="glyph" Data="M1,7 H19 L17,17 H3 Z M5,7 L9,2 M15,7 L11,2 M8,10 V14 M12,10 V14"/>
+              <TextBlock Text="{Binding L.Basket}" VerticalAlignment="Center"/>
+              <TextBlock Text="{Binding BasketCount}" Foreground="#F5C276" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Classes="flat icon" Name="More" ToolTip.Tip="{Binding L.More}" Click="MenuClick">
+            <Path Fill="#EDECE9" Width="20" Height="20" Data="M3,8.5 A1.6,1.6 0 1,0 3.1,8.5 M10,8.5 A1.6,1.6 0 1,0 10.1,8.5 M17,8.5 A1.6,1.6 0 1,0 17.1,8.5"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
+      <Border Name="Navigation" Width="210" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Stroke}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="10,15,10,10">
+          <StackPanel Spacing="3">
+            <Button Name="Packs" Classes="side" Tag="packs" Click="ActionClick">
+              <Grid ColumnDefinitions="29,*,Auto">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M2,5 L9,2 18,5 10,9 Z M2,5 V14 L10,18 18,14 V5 M10,9 V18"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Packs}"/>
+                <TextBlock Grid.Column="2" Classes="minor" Text="{Binding Gallery.PackCount}"/>
+              </Grid>
+            </Button>
+            <Button Name="All" Classes="side" Tag="all" Click="ActionClick">
+              <Grid ColumnDefinitions="29,*">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M2,2 H8 V8 H2 Z M12,2 H18 V8 H12 Z M2,12 H8 V18 H2 Z M12,12 H18 V18 H12 Z"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Gallery}"/>
+              </Grid>
+            </Button>
+            <Button Name="Favorites" Classes="side" Tag="favorites" Click="ActionClick">
+              <Grid ColumnDefinitions="29,*,Auto">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M10,1 L12.7,7 19,8 14.5,12.2 15.6,18.5 10,15 4.4,18.5 5.5,12.2 1,8 7.3,7 Z"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Favorite}"/>
+                <TextBlock Grid.Column="2" Classes="minor" Text="{Binding FavoriteCount}"/>
+              </Grid>
+            </Button>
+            <Button Name="Scenes" Classes="side" Tag="scenes" Click="ActionClick">
+              <Grid ColumnDefinitions="29,*,Auto">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M2,3 H18 V15 H2 Z M6,18 H14 M5,11 L8,7 11,11 13,9 15,11"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Plans}"/>
+                <TextBlock Grid.Column="2" Classes="minor" Text="{Binding PlansCount}"/>
+              </Grid>
+            </Button>
+            <Button Name="Collections" Classes="side" Tag="collections" Click="ActionClick">
+              <Grid ColumnDefinitions="29,*">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M2,3 H18 L12,10 V16 L8,18 V10 Z"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Collections}"/>
+              </Grid>
+            </Button>
+            <Border Height="1" Background="{StaticResource Stroke}" Margin="9,11,9,10"/>
+            <Grid ColumnDefinitions="*,Auto" Margin="11,0,6,6">
+              <TextBlock Classes="minor" Text="{Binding L.Folders}" VerticalAlignment="Center"/>
+              <Button Classes="flat" Grid.Column="1" Tag="refresh" Click="ActionClick" ToolTip.Tip="{Binding L.Refresh}">
+                <Path Classes="glyph" Data="M17,8 A7,7 0 1,0 16,14 M17,3 V8 H12"/>
+              </Button>
+            </Grid>
+          </StackPanel>
+          <TreeView Name="Directories" Grid.Row="1" ItemsSource="{Binding Desk.Folders}" SelectionChanged="FolderSelected"
+                    Background="Transparent" BorderThickness="0" FontSize="13">
+            <TreeView.ItemTemplate>
+              <TreeDataTemplate ItemsSource="{Binding Children}">
+                <StackPanel Orientation="Horizontal" Spacing="7" Height="30" ToolTip.Tip="{Binding Display}">
+                  <Path Classes="glyph" Stroke="#D3B17D" Width="17" Height="16" Data="M1,2 H7 L9,5 H16 V14 H1 Z"/>
+                  <TextBlock Text="{Binding Name}" MaxWidth="122" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                </StackPanel>
+              </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+          </TreeView>
+          <StackPanel Grid.Row="2" Spacing="3">
+            <Border Height="1" Background="{StaticResource Stroke}" Margin="8,7,8,5"/>
+            <Button Classes="side" Click="ActionClick" Tag="tasks">
+              <Grid ColumnDefinitions="29,*,Auto">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M2,3 H18 V9 H2 Z M2,12 H18 V18 H2 Z M5,6 H7 M5,15 H7"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Task}"/>
+                <TextBlock Grid.Column="2" Classes="minor" Text="{Binding SourceCount}"/>
+              </Grid>
+            </Button>
+            <Button Classes="side" Click="ActionClick" Tag="models">
+              <Grid ColumnDefinitions="29,*">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M10,1 L12,8 19,10 12,12 10,19 8,12 1,10 8,8 Z M16,1 V5 M14,3 H18"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Models}"/>
+              </Grid>
+            </Button>
+            <Button Classes="side" Click="ActionClick" Tag="access">
+              <Grid ColumnDefinitions="29,*">
+                <Path Classes="glyph" HorizontalAlignment="Left" Data="M9,6 L12,3 A4,4 0 1,1 18,9 L14,13 M11,14 L8,17 A4,4 0 1,1 2,11 L6,7 M6,14 L14,6"/>
+                <TextBlock Grid.Column="1" Text="{Binding L.Access}"/>
+              </Grid>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Name="MainPanel">
+        <Grid Margin="22,10,18,9" ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding !Empty}">
+          <StackPanel Orientation="Horizontal" Spacing="10" ClipToBounds="True">
+            <TextBlock Classes="title" VerticalAlignment="Center" Text="{Binding Title}" MaxWidth="255" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}"/>
+            <TextBlock Foreground="{StaticResource Muted}" Text="{Binding Count}" FontSize="14" VerticalAlignment="Center" Margin="0,4,0,0"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+            <Button Name="PreviousFast" Classes="flat" Content="{Binding PreviousFastLabel}" Tag="restore-quick" Click="ActionClick" IsVisible="{Binding PreviousFast}"/>
+            <Button Name="SuggestionsAction" Classes="flat" Content="{Binding SuggestionsLabel}" Tag="suggestions" Click="ActionClick" IsVisible="{Binding HasSuggestions}"/>
+            <Button Name="ResetAction" Classes="flat" Content="{Binding L.Reset}" Tag="reset" Click="ActionClick" IsVisible="{Binding Gallery.Filtered}"/>
+            <Button Name="FiltersAction" Content="{Binding L.Filter}" Tag="filter" Click="ActionClick" IsVisible="{Binding !Gallery.AtPacks}"/>
+            <Button Name="MultiAction" Classes.active="{Binding Gallery.Multi}" Content="{Binding L.Multi}" Tag="multi" Click="ActionClick" IsVisible="{Binding !Gallery.AtPacks}"/>
+            <Slider Name="Zoom" Width="114" Minimum="150" Maximum="326" Value="{Binding Gallery.Size,Mode=TwoWay}" ToolTip.Tip="{Binding L.Size}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" IsVisible="{Binding EditingFilters}" BorderBrush="{StaticResource Stroke}" BorderThickness="0,1"
+                Background="#212123" Padding="22,7">
+          <WrapPanel Orientation="Horizontal">
+            <ComboBox ItemsSource="{Binding L.Kinds}" SelectedIndex="{Binding Gallery.Kind,Mode=TwoWay}" Width="126" Margin="0,4,8,4"/>
+            <TextBox Name="MeasuredWidthLimit" PlaceholderText="{Binding L.Width}" ToolTip.Tip="{Binding L.Width}" Text="{Binding Gallery.WidthLimit,Mode=TwoWay}" Width="156" Margin="0,4,8,4" KeyDown="QueryKey"/>
+            <TextBox PlaceholderText="{Binding L.Height}" ToolTip.Tip="{Binding L.Height}" Text="{Binding Gallery.Ceiling,Mode=TwoWay}" Width="175" Margin="0,4,8,4" KeyDown="QueryKey"/>
+            <TextBox PlaceholderText="{Binding L.Without}" Text="{Binding Gallery.Exclusion,Mode=TwoWay}" Width="162" Margin="0,4,8,4" KeyDown="QueryKey"/>
+            <CheckBox Content="{Binding L.Parts}" IsChecked="{Binding Gallery.NoParts,Mode=TwoWay}" Margin="0,4,12,4" FontSize="13"/>
+            <Button Tag="search" Click="ActionClick" Content="{Binding L.Apply}" Margin="0,4,8,4"/>
+            <Button Classes="flat" Tag="reset" Click="ActionClick" Content="{Binding L.Reset}" Margin="0,4"/>
+            <Button Classes="flat" Tag="attributes" Name="AttributeChoices" Click="ActionClick" Content="{Binding L.Appearance}" Margin="0,4,8,4"/>
+            <TextBlock Text="{Binding Gallery.ChosenAttributes}" Foreground="#ECC488" VerticalAlignment="Center" Margin="0,4,6,4"/>
+            <Button Classes="flat" Tag="conditions" Click="ActionClick" Content="{Binding L.Conditions}" Margin="0,4"/>
+          </WrapPanel>
+        </Border>
+        <Border Grid.Row="2" IsVisible="{Binding HasAlert}" Background="#453526" Padding="19,6" Margin="19,0,19,9" CornerRadius="4">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding Alert}" TextWrapping="Wrap" Foreground="#FFD29B" VerticalAlignment="Center"/>
+            <Button Classes="flat" Grid.Column="1" Content="×" Tag="dismiss" Click="ActionClick"/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="3" Margin="14,0,3,0" Name="Viewport" SizeChanged="ViewportChanged">
+          <ListBox Classes="wall" Name="Wall" ItemsSource="{Binding Desk.Rows}" IsVisible="{Binding !Gallery.AtPacks}">
+            <ListBox.ItemTemplate>
+              <DataTemplate><s:Strip/></DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <ListBox Classes="wall" Name="CoverWall" ItemsSource="{Binding Gallery.PackRows}" IsVisible="{Binding Gallery.AtPacks}">
+            <ListBox.ItemTemplate>
+              <DataTemplate><s:Strip/></DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel IsVisible="{Binding Empty}" Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20,10,20,80">
+            <Viewbox Width="80" Height="71" HorizontalAlignment="Center" Margin="0,0,0,10">
+              <Canvas Width="80" Height="71">
+                <Path Fill="#373535" Stroke="#9E8052" StrokeThickness="2" Data="M5,17 L5,10 Q5,6 10,6 L29,6 37,15 67,15 Q73,15 73,21 L73,56 5,56 Z"/>
+                <Path Fill="#242426" Stroke="#AFAFB3" StrokeThickness="2" Data="M23,29 L35,3 65,17 57,41 Z"/>
+                <Path Fill="#484034" Stroke="#F5C276" StrokeThickness="2" Data="M2,28 Q2,25 7,25 H72 Q78,25 77,30 L71,61 Q70,65 65,65 H13 Q8,65 7,61 Z"/>
+                <Path Fill="#F5C276" Data="M26,54 L36,38 45,49 50,43 58,54 Z"/>
+                <Ellipse Fill="#F5C276" Width="6" Height="6" Canvas.Left="44" Canvas.Top="34"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Classes="title" Text="{Binding L.Empty}" HorizontalAlignment="Center"/>
+            <TextBlock Foreground="{StaticResource Muted}" Text="{Binding L.DropHint}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="400"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,9,0,0">
+              <Button Classes="primary" Tag="collect" Click="ActionClick" Padding="18,9" Content="{Binding L.Collect}"/>
+              <Button Tag="link" Click="ActionClick" Padding="18,9" Content="{Binding L.Link}"/>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel IsVisible="{Binding Zero}" Spacing="9" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="430">
+            <TextBlock Classes="title" Text="{Binding L.Zero}" HorizontalAlignment="Center"/>
+            <TextBlock Foreground="{StaticResource Muted}" Text="{Binding ZeroHint}" TextWrapping="Wrap" TextAlignment="Center"/>
+            <Button Content="{Binding L.Reset}" Click="ActionClick" Tag="reset" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="4" Background="#29282A" IsVisible="{Binding AnySelection}" Padding="17,9" BorderBrush="{StaticResource Stroke}" BorderThickness="0,1,0,0">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Text="{Binding SelectionText}" Foreground="{StaticResource Amber}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <WrapPanel HorizontalAlignment="Right">
+              <Button Classes="flat" Content="{Binding L.Deselect}" Tag="deselect" Click="ActionClick" Margin="2"/>
+              <Button Classes="flat" Content="{Binding FavoriteAction}" Tag="favorite" Click="ActionClick" Margin="2"/>
+              <Button Content="{Binding L.Organize}" Tag="organize" Click="ActionClick" Margin="2"/>
+              <Button Content="{Binding L.Export}" Tag="exportFiles" Click="ActionClick" Margin="2"/>
+              <Button Content="{Binding L.Inspector}" Tag="inspect" Click="ActionClick" Margin="2"/>
+              <Button Content="{Binding L.Compare}" Tag="compare" Click="ActionClick" Margin="2" IsEnabled="{Binding CanCompare}"/>
+              <Button Content="{Binding L.Save}" Tag="save" Click="ActionClick" Margin="2"/>
+              <Button Classes="primary" Content="{Binding BasketAction}" Tag="add" Click="ActionClick" Margin="2"/>
+            </WrapPanel>
+          </DockPanel>
+        </Border>
+        <Grid Grid.Row="5" Background="#423A30" IsVisible="{Binding Indexing}" ColumnDefinitions="*,Auto,Auto">
+          <TextBlock Text="{Binding IndexText}" VerticalAlignment="Center" Margin="16,9" TextTrimming="CharacterEllipsis"/>
+          <Button Grid.Column="1" Content="{Binding L.Pause}" Tag="pauseIndex" Click="ActionClick" Margin="8,5"/>
+          <Button Grid.Column="2" Content="{Binding L.Cancel}" Tag="cancelIndex" Click="ActionClick" Margin="8,5"/>
+        </Grid>
+        <Grid Grid.Row="5" Background="#423A30" IsVisible="{Binding Tasks.Busy}" ColumnDefinitions="*,Auto">
+          <TextBlock Text="{Binding Tasks.Summary}" VerticalAlignment="Center" Margin="16,9" TextTrimming="CharacterEllipsis"/>
+          <Button Grid.Column="1" Content="{Binding L.Cancel}" Tag="cancelTask" Click="ActionClick" Margin="8,5"/>
+        </Grid>
+        <Grid Grid.Row="5" ColumnDefinitions="*,Auto" Background="#423A30" IsVisible="{Binding Desk.Scanning}">
+          <TextBlock Text="{Binding Desk.ScanSummary}" VerticalAlignment="Center" Margin="16,9" TextTrimming="CharacterEllipsis"/>
+          <Button Grid.Column="1" Content="{Binding L.Pause}" Tag="pause" Click="ActionClick" Margin="8,5"/>
+        </Grid>
+      </Grid>
+      <Border Grid.Column="2" Name="Inspector" Width="307" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Stroke}" BorderThickness="1,0,0,0" IsVisible="{Binding Inspecting}">
+        <DockPanel Margin="17,10,17,16">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,9">
+            <TextBlock Classes="label" Text="{Binding L.Details}" VerticalAlignment="Center"/>
+            <Button Classes="flat" Grid.Column="1" Content="×" Click="ActionClick" Tag="close" FontSize="18"/>
+          </Grid>
+          <ScrollViewer>
+            <StackPanel Spacing="11">
+              <Border Background="{StaticResource Tile}" Height="244" CornerRadius="5" ClipToBounds="True">
+                <s:Artwork Name="LargeImage" Subject="{Binding Desk.Detail.Item}"/>
+              </Border>
+              <TextBlock Text="{Binding Desk.Detail.Item.Name}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding InspectorType}" Foreground="{StaticResource Amber}"/>
+              <SelectableTextBlock Text="{Binding Desk.Detail.Item.ObjectKey}" FontSize="12" Foreground="#B1B0B4" TextWrapping="Wrap"/>
+              <Border Background="{StaticResource Stroke}" Height="1" Margin="0,5"/>
+              <SelectableTextBlock Text="{Binding Geometry}" TextWrapping="Wrap" FontSize="13" LineHeight="22"/>
+              <Border Background="{StaticResource Tile}" CornerRadius="4" Padding="10,7" Name="DragOriginal" Cursor="Hand">
+                <TextBlock Text="{Binding L.Drag}" Foreground="{StaticResource Amber}" HorizontalAlignment="Center"/>
+              </Border>
+              <WrapPanel>
+                <Button Content="{Binding L.Locate}" Tag="locate" Click="ActionClick" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.CopyFiles}" Tag="copyFiles" Click="ActionClick" Margin="0,3,7,3"/>
+              </WrapPanel>
+              <Button Content="{Binding L.Viewer}" Tag="viewer" Classes="primary" HorizontalAlignment="Stretch" Click="ActionClick" IsVisible="{Binding IsModel}"/>
+              <Button Content="{Binding L.Channels}" HorizontalAlignment="Stretch" Tag="channels" Click="ActionClick" IsVisible="{Binding IsTexture}"/>
+              <WrapPanel>
+                <Button Content="{Binding L.Similar}" Click="ActionClick" Tag="similar" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Notes}" Click="ActionClick" Tag="notes" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Rights}" Tag="rights" Click="ActionClick" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Relations}" Tag="relations" Click="ActionClick" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Analyze}" Tag="analyze" Click="ActionClick" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Evidence}" Tag="evidence" Click="ActionClick" Margin="0,3,7,3"/>
+                <Button Content="{Binding L.Inspect}" Click="ActionClick" Tag="validate" Margin="0,3,7,3"/>
+              </WrapPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="2" Background="#252527" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+      <TextBlock Text="{Binding Footer}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Classes="minor" Margin="18,0,8,0"/>
+      <Button Grid.Column="1" IsVisible="{Binding Desk.CanUndo}" Classes="flat" Content="{Binding L.Undo}" Click="ActionClick" Tag="undo" MinHeight="22" Padding="4,2"/>
+      <TextBlock Grid.Column="2" Classes="minor" Text="{Binding Desk.Results}" IsVisible="{Binding !Gallery.AtPacks}" VerticalAlignment="Center" Margin="0,0,18,0"/>
+    </Grid>
+  </Grid>
+</Window>

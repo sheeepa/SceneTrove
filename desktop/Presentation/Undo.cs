@@ -112,7 +112,7 @@ public sealed partial class Workspace
     async Task<Outcome> SubmitAsync(Edit edit,ChangeSet? step,bool undo=false)
     {
         var view=RequireDesk();
-        if(client is not ISelection selections || connection.Current is not {} session)throw Mismatch();
+        if((ports?.Selection ?? client as ISelection) is not ISelection selections || connection.Current is not {} session)throw Mismatch();
         if(edit is Edit.Members or Edit.Annotations &&
            (!InContext(edit,view) || RevisionFor(edit,view)!=edit.ExpectedRev))
         {
@@ -150,7 +150,7 @@ public sealed partial class Workspace
 
     public async Task ReconcileAsync()
     {
-        if(!activity.Unconfirmed || activity.Verifying || pending is not {} item || client is not ISelection store || Saving || !Online)return;
+        if(!activity.Unconfirmed || activity.Verifying || pending is not {} item || (ports?.Selection ?? client as ISelection) is not ISelection store || Saving || !Online)return;
         if(item.Profile!=connection.Current?.ProfileId){Uncertain();return;}
         Saving=true;
         activity.Verifying=true;

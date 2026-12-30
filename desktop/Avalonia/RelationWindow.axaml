@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Shijing.Studio.RelationWindow" Width="1036" Height="704" MinWidth="760" MinHeight="500"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Window.Styles>
+    <Style Selector="Button.node">
+      <Setter Property="Height" Value="66"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="{StaticResource Toolbar}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Stroke}"/>
+    </Style>
+    <Style Selector="Button.node.alert">
+      <Setter Property="Background" Value="#372C25"/>
+      <Setter Property="BorderBrush" Value="#865C41"/>
+    </Style>
+    <Style Selector="ListBox.peers">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.peers ListBoxItem">
+      <Setter Property="Padding" Value="8,7"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="ListBox.peers ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#484034"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Background="{StaticResource Toolbar}" Padding="20,16,20,14">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+        <Viewbox Width="31" Height="31">
+          <Canvas Width="32" Height="32">
+            <Path Stroke="{StaticResource Amber}" StrokeThickness="1.6"
+                  Data="M4,12 L12,12 12,20 4,20 Z M21,4 L29,4 29,12 21,12 Z M21,20 L29,20 29,28 21,28 Z M12,16 C17,16 15,8 21,8 M12,16 C17,16 15,24 21,24"/>
+          </Canvas>
+        </Viewbox>
+        <StackPanel Grid.Column="1" Spacing="3">
+          <TextBlock Name="Heading" Classes="title" Text="{Binding Heading}" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Name="FilePath" Classes="minor" Text="{Binding FilePath}" ToolTip.Tip="{Binding FilePath}"
+                     TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <Button Name="RefreshButton" Grid.Column="2" Click="Refresh" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" Padding="16,8" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Stroke}"
+            Background="{StaticResource Sidebar}">
+      <StackPanel Name="Navigation" Orientation="Horizontal" Spacing="6">
+        <Button Name="GraphTab" Click="SelectPage" Classes="flat" Tag="0"/>
+        <Button Name="RepairTab" Click="SelectPage" Classes="flat" Tag="1"/>
+        <Button Name="VersionsTab" Click="SelectPage" Classes="flat" Tag="2"/>
+        <Button Name="ReceiptsTab" Click="SelectPage" Classes="flat" Tag="3"/>
+      </StackPanel>
+    </Border>
+    <ContentControl Name="PanelHost" Grid.Row="2" HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"/>
+    <Border Grid.Row="3" Padding="20,10" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Stroke}"
+            Background="{StaticResource Sidebar}">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <TextBlock Name="Feedback" Text="{Binding Notice}" FontSize="13" TextWrapping="Wrap"
+                   Foreground="{StaticResource Muted}" VerticalAlignment="Center" LineHeight="19"/>
+        <Button Name="StopButton" Grid.Column="1" Click="CancelWork" IsVisible="False"/>
+        <Button Name="DoneButton" Grid.Column="2" Click="Dismiss"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

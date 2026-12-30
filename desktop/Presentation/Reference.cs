@@ -31,7 +31,7 @@ public sealed partial class Workspace
     public Guid? PictureId=>picture?.Input.Id;
     public string? PictureMode=>picture?.Grant.Mode;
     public Asset? PictureAsset=>picture?.Input.Source;
-    public bool SupportsPictures=>CanSearch && client is IReferences && connection.Current!.Capabilities.Contains("referenceSearch");
+    public bool SupportsPictures=>CanSearch && (ports?.Pictures ?? client as IReferences) is IReferences && connection.Current!.Capabilities.Contains("referenceSearch");
     public bool HasPicture=>picture!=null;
     public bool NeedsPicture {get;private set;}
     public string? KeptModifier {get;private set;}
@@ -43,7 +43,7 @@ public sealed partial class Workspace
     }
     async Task ReleaseAsync(string token)
     {
-        if(client is not IReferences api)return;
+        if((ports?.Pictures ?? client as IReferences) is not IReferences api)return;
         using var cts=new CancellationTokenSource(TimeSpan.FromSeconds(2));
         try{await api.ReleaseImageAsync(token,cts.Token);}
         catch(Exception e) when(e is CoreError or HttpRequestException or OperationCanceledException or ObjectDisposedException or InvalidOperationException or IOException)
@@ -118,7 +118,7 @@ public sealed partial class Workspace
             }
             if(Page is not {} prior)throw Expired();
             // Do not renew after Core has revoked the image or evicted the old list.
-            var checkedPage=await client.PageAsync(prior.ListId,prior.Offset,query.Token);
+            var checkedPage=await NextPageAsync(prior.ListId,prior.Offset,query.Token);
             if(!Same())return;
             if(!Matches(prior,checkedPage,prior.Offset))throw Expired();
             VerifyPicture(checkedPage);
@@ -160,7 +160,7 @@ public sealed partial class Workspace
     async Task PrepareAsync(Origin input,Search scope,byte[]? data,string mode,string modifier,bool remember,
         long serial,CancellationToken cancel,LiveReference? prior)
     {
-        if(!SupportsPictures || client is not IReferences api)
+        if(!SupportsPictures || (ports?.Pictures ?? client as IReferences) is not IReferences api)
             throw new CoreError("ProviderUnavailable",TextOf("本机图片搜索组件不可用。"));
         if((data==null)==(input.Source==null) || !input.Current)throw new CoreError("InvalidInput",TextOf("图片不可用。"));
         var session=sessionEpoch;
@@ -183,7 +183,7 @@ public sealed partial class Workspace
         try
         {
             await SearchAsync(scope with {Description=true,Name=modifier,Reference=grant.Token,Mode=match},
-                false,cancel:cancel);
+                false,cancel:cancel,explicitPictureReview:remember && match=="deep");
             if(Filter.Reference!=grant.Token || Page==null)throw Expired();
         }
         catch

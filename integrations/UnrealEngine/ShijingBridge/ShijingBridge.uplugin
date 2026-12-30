@@ -1,0 +1,15 @@
+{
+    "FileVersion": 3,
+    "Version": 100,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Shijing Bridge · Project delivery",
+    "Description": "Project-local verified asset exchange. No startup import or project discovery.",
+    "Category": "Editor",
+    "CreatedBy": "Shijing",
+    "CanContainContent": false,
+    "EnabledByDefault": false,
+    "IsBetaVersion": true,
+    "Modules": [
+        { "Name": "ShijingBridge", "Type": "Editor", "LoadingPhase": "PostEngineInit", "PlatformAllowList": ["Win64"] }
+    ]
+}

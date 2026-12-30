@@ -1,0 +1,112 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Shijing.Studio.StudioApp" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <SolidColorBrush x:Key="CanvasBrush" Color="#1C1C1E"/>
+    <SolidColorBrush x:Key="Sidebar" Color="#232325"/>
+    <SolidColorBrush x:Key="Toolbar" Color="#272729"/>
+    <SolidColorBrush x:Key="Chrome" Color="#343437"/>
+    <SolidColorBrush x:Key="Stroke" Color="#3E3E41"/>
+    <SolidColorBrush x:Key="Ink" Color="#F2F1ED"/>
+    <SolidColorBrush x:Key="Muted" Color="#AFAFB3"/>
+    <SolidColorBrush x:Key="Amber" Color="#F5C276"/>
+    <SolidColorBrush x:Key="Focus" Color="#E9AF59"/>
+    <SolidColorBrush x:Key="Well" Color="#171719"/>
+    <SolidColorBrush x:Key="Tile" Color="#131315"/>
+    <SolidColorBrush x:Key="SystemAccentColorLight1Brush" Color="#F5C276"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme DensityStyle="Compact">
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#F5C276" RegionColor="#232325"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI, Noto Sans CJK SC, PingFang SC"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.minor">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="11,6"/>
+      <Setter Property="Background" Value="{StaticResource Chrome}"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button:focus-visible /template/ ContentPresenter">
+      <Setter Property="BorderBrush" Value="{StaticResource Focus}"/>
+    </Style>
+    <Style Selector="Button.flat, Button.side">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#DEDEDF"/>
+      <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <Style Selector="Button.side">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="11,6"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="Button.active">
+      <Setter Property="Background" Value="#484034"/>
+      <Setter Property="Foreground" Value="{StaticResource Amber}"/>
+    </Style>
+    <Style Selector="Button.active:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#484034"/>
+      <Setter Property="Foreground" Value="{StaticResource Amber}"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource Amber}"/>
+      <Setter Property="Foreground" Value="#38250B"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#FFD398"/>
+      <Setter Property="Foreground" Value="#38250B"/>
+    </Style>
+    <Style Selector="Button.icon">
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="7"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="PlaceholderForeground" Value="#96969A"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Background" Value="{StaticResource Well}"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Stroke}"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Background" Value="{StaticResource Well}"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Stroke}"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+    </Style>
+  </Application.Styles>
+</Application>

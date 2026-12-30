@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Shijing.Studio.ViewerWindow" Width="1110" Height="730" MinWidth="720" MinHeight="480"
+        Background="{StaticResource CanvasBrush}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        KeyDown="Shortcut">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="{StaticResource Toolbar}" Padding="18,12" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Stroke}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="16">
+        <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+          <Path Stroke="{StaticResource Amber}" StrokeThickness="1.5" Width="20" Height="22" Data="M1,6 L10,1 19,6 19,16 10,21 1,16 Z M1,6 L10,11 19,6 M10,11 L10,21"/>
+          <TextBlock Name="Heading" FontSize="17" FontWeight="SemiBold"/>
+        </StackPanel>
+        <TextBlock Grid.Column="1" Name="Subject" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Name="Reset" Classes="flat" Click="ResetClick"/>
+        <Button Grid.Column="3" Name="Finish" Click="CloseClick"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="*,272">
+      <Grid Name="Stage" Background="#25252B" ClipToBounds="True" Focusable="True"
+            PointerPressed="BeginMotion" PointerMoved="MoveCamera" PointerReleased="EndMotion" PointerWheelChanged="Wheel">
+        <Image Name="Frame" Stretch="Uniform" IsHitTestVisible="False"/>
+        <Border Background="#BA19191D" CornerRadius="5" Margin="15" Padding="10,6"
+                HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+          <TextBlock Name="ViewLabel" FontSize="12" Foreground="#E9E8E5"/>
+        </Border>
+        <Canvas Name="Axis" Width="78" Height="78" Margin="16" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+        <Border Name="Message" MaxWidth="410" CornerRadius="6" Margin="22" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Background="#E6242428" Padding="16,12" IsHitTestVisible="False">
+          <TextBlock Name="Reason" TextWrapping="Wrap" LineHeight="21" Foreground="{StaticResource Amber}"/>
+        </Border>
+      </Grid>
+      <Border Grid.Column="1" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Stroke}" BorderThickness="1,0,0,0">
+        <DockPanel Name="Panel" IsEnabled="False">
+          <StackPanel DockPanel.Dock="Bottom" Margin="16,4,16,10" Spacing="6">
+            <Button Name="Save" Classes="primary" HorizontalAlignment="Stretch" Click="SaveClick" Margin="0,6,0,0"/>
+            <Button Name="Original" HorizontalAlignment="Stretch" Click="SaveClick"/>
+            <TextBlock Name="Feedback" TextWrapping="Wrap" Foreground="{StaticResource Amber}" FontSize="12"/>
+          </StackPanel>
+          <ScrollViewer>
+          <StackPanel Spacing="9" Margin="17,16">
+            <TextBlock Name="ViewTitle" Classes="label"/>
+            <ComboBox Name="Modes" HorizontalAlignment="Stretch" SelectionChanged="Change"/>
+            <TextBlock Name="LightTitle" Classes="label" Margin="0,6,0,0"/>
+            <ComboBox Name="Lights" HorizontalAlignment="Stretch" SelectionChanged="Change"/>
+            <TextBlock Name="SlotTitle" Classes="label" Margin="0,6,0,0"/>
+            <ComboBox Name="Slots" HorizontalAlignment="Stretch" SelectionChanged="Change"/>
+            <UniformGrid Columns="3" Margin="0,3">
+              <Button Name="Front" Tag="front" Click="Orient" Margin="0,0,3,0" HorizontalAlignment="Stretch"/>
+              <Button Name="Back" Tag="back" Click="Orient" Margin="2,0" HorizontalAlignment="Stretch"/>
+              <Button Name="TopView" Tag="top" Click="Orient" Margin="3,0,0,0" HorizontalAlignment="Stretch"/>
+            </UniformGrid>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Button Content="−" Tag="out" Click="Orient"/>
+              <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Name="ZoomValue"/>
+              <Button Grid.Column="2" Content="+" Tag="in" Click="Orient"/>
+            </Grid>
+            <Border Background="{StaticResource Stroke}" Height="1" Margin="0,5"/>
+            <TextBlock Name="Facts" TextWrapping="Wrap" LineHeight="22"/>
+            <TextBlock Name="Maps" Foreground="{StaticResource Muted}" TextWrapping="Wrap" FontSize="12" LineHeight="18"/>
+          </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Stroke}" Padding="18,10">
+      <TextBlock Name="Help" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Muted}"/>
+    </Border>
+  </Grid>
+</Window>

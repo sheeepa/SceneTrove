@@ -17,8 +17,14 @@ public abstract record Edit(string ExpectedRev)
     public sealed record Favorite(string ExpectedRev,string AssetId,bool Selected) : Edit(ExpectedRev);
     public sealed record Correction(string ExpectedRev,string AssetId,string? Note,string? Form=null) : Edit(ExpectedRev);
     public sealed record FileDecision(string SceneId,string EntryId,string AssetId,string Revision):Edit("0");
-    public sealed record Save(string ExpectedRev,string SceneId,string Title,string Note,Choice[] Entries) : Edit(ExpectedRev);
+    public sealed record Save(string ExpectedRev,string SceneId,string Title,string Note,Choice[] Entries, string? ScopeEpoch=null, string? CatalogRev=null) : Edit(ExpectedRev);
 }
+public interface ISelectionUpdates
+{
+    bool BasketReady {get;}
+    bool BasketChanged(string version);
+}
+
 public interface ISelection
 {
     Task<Desk> ReadAsync(CancellationToken ct);

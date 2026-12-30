@@ -1,10 +1,13 @@
+using Shijing.ApplicationContracts;
 using Shijing.Contracts;
 namespace Shijing.Presentation;
 
 public sealed partial class Workspace
 {
-    public bool CanUseExtensions=>Local && client is IExtensions;
-    IExtensions Tools=>CanUseExtensions?(IExtensions)client:throw RegisterChanged();
+    public INumericChecks? NumericChecks { get; init; }
+    public bool UseManagedChecks { get; set; } = true;
+    public bool CanUseExtensions=>Local && (ports?.Presets ?? client as IExtensions) is IExtensions;
+    IExtensions Tools=>CanUseExtensions?(ports?.Presets ?? (IExtensions)client):throw RegisterChanged();
     public static string Measurement(string field)=>field switch{
         "widthMm"=>"X (mm)","depthMm"=>"Y (mm)","heightMm"=>"Z (mm)",
         "widthPx"=>TextOf("像素宽度"),"heightPx"=>TextOf("像素高度"),"triangles"=>TextOf("三角形"),
@@ -44,6 +47,15 @@ public sealed partial class Workspace
         await Tools.SetExtensionAsync(id,expected,action,document,Guid.NewGuid().ToString("N"),lifetime.Token);
         if(generation!=sessionEpoch || !Local)throw RegisterChanged();
     }
+    public Task<CheckPreview> PreviewDocumentAsync(string text)=>Tools.PreviewExtensionAsync(text,lifetime.Token);
+    public async Task AddDocumentAsync(CheckPackage info,string generation,string text)
+    {
+        var epoch=sessionEpoch;
+        var prior=(await Tools.PreviewExtensionAsync(text,lifetime.Token)).Info;
+        if(epoch!=sessionEpoch || !Local || prior.Id!=info.Id || prior.Digest!=info.Digest)throw RegisterChanged();
+        await Tools.SetExtensionAsync(info.Id,generation,"install",text,Guid.NewGuid().ToString("N"),lifetime.Token);
+        if(epoch!=sessionEpoch || !Local)throw RegisterChanged();
+    }
     public Task StopValidationAsync(string op)=>Tools.StopValidationAsync(op,lifetime.Token);
     public async Task<CheckedAsset> ValidateAsync(CheckEntry entry,Asset item,string op)
     {
@@ -58,6 +70,11 @@ public sealed partial class Workspace
            check.AssetId!=item.AssetId || check.Revision!=item.Rev || check.Notes.Length!=entry.Info!.Rules.Length ||
            check.Notes.Zip(entry.Info.Rules).Any(p=>p.First.Field!=p.Second.Field ||
             p.First.Low!=p.Second.Low || p.First.High!=p.Second.High))throw RegisterChanged();
-        return check;
+        if (NumericChecks == null) return check;
+        var verified = NumericChecks.Verify(entry.Info.Rules.Select(r =>
+            new NumericRule(r.Field, r.Low, r.High, r.Required)).ToArray(), check.Notes.Select(r =>
+            new NumericReading(r.Field, r.Value, r.Low, r.High, r.Status)).ToArray(), UseManagedChecks);
+        return check with { Notes = verified.Select(r =>
+            new CheckReading(r.Field, r.Value, r.Low, r.High, r.Status)).ToArray() };
     }
 }

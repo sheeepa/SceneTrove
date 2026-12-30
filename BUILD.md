@@ -1,29 +1,41 @@
-# 从源码构建 / Build from source
+# 从源码构建拾景 / Build Shijing from source
 
-这是 1.0.0-beta.15 原生 Windows 应用的独立源码快照。包含 Rust 核心及 SQLite 迁移、C# / WPF 客户端、离线推理适配器、组件清单和安装引导程序源文件。官方 Logo 和图标不在开源范围，桌面模板使用通用网格图形。官方安装器和便携包沿用官方标志。
+此目录是 Windows 1.0.0 桌面应用的独立源码发行版。可以在空目录中构建，不需要既有的拾景程序、模型、账号、编辑器插件或 Git 历史。建议先用短的本机路径。构建只产生文件，安装须另行决定。
 
-## Windows x64
+## Windows 11 x64
 
-准备 PowerShell 7、Rust stable（支持 Rust 2024，含 x86_64-pc-windows-msvc）、Visual Studio 的 MSVC C++ 工具链和 Windows SDK、.NET 10 SDK 与 Windows Desktop Runtime。首次还原依赖需访问 crates.io 与 NuGet。进入源码根目录执行以下命令。
+使用 PowerShell 7 x64。下列版本对应此快照的锁定输入。
+
+| 工具 | 使用条件 |
+| --- | --- |
+| .NET SDK 10.0.405 x64 | dotnet 所在目录应含 Microsoft.NETCore.App 10.0.16 及其 hostfxr。构建会比对运行文件摘要。 |
+| Python 3.11 或更新版本 | 构建器使用标准库。运行基础桌面功能不要求系统 Python。 |
+| WiX 与 Bal 扩展 4.0.6 | 仅在另建安装器时需要两个原始 NuGet 包。版本与摘要见 [工具锁](packaging/windows-tools.json)。 |
+
+在仓库根目录执行。输出目录必须尚不存在。默认构建可以访问 NuGet 官方源，已有完全缓存时可选离线模式。
 
 ```powershell
-./build.ps1
-./build/app/Shijing.Wpf.exe
+python -B build.py --out ..\shijing-build --test
 ```
 
-脚本构建 light-edition 核心，将其 SHA-256 和公开组件地址绑定到桌面程序。开发构建依赖本机 .NET 桌面运行环境。构建脚本不安装系统依赖、不下载模型、不创建资产库。首次运行建议新建独立资料库。打包的官方发行版自带 .NET。
+第一次构建后打开 `..\shijing-build\Portable\App\Shijing.Avalonia.exe`。完整便携包为 `..\shijing-build\CommunityPortable.zip`。不要把资料库或个人文件放入构建目录。试运行使用新库。
 
-- native/apps/core 负责装配与本机协议，native/crates 包含领域、用例、SQLite、平台、HTTP 与模型适配。
-- desktop/Contracts、Client、Presentation 和 Wpf 分别定义接口、访问服务、处理界面逻辑与实现窗口。
-- tools 中的 Python 文件在编译时嵌入核心，实际模型环境按需安装。release/PublicComponents.json 记录组件内部清单身份。DirectPins.cs 和 PackBlocks.cs 是文件及分块摘要，不含权重。
-- release/NativeSetup.cs 是官方 Windows 引导程序源码。安装器使用构建时生成的 Sealed 常量（便携 ZIP 和清单的 SHA-256）及名为 image 的 ZIP 资源。日常源码构建直接运行桌面程序。
-- 该快照不包含内部开发历史、私人素材、发布凭据、测试作业、旧网页应用或独立的 Unreal Editor Bridge。公开版只做静态工程预查。
+如已有锁定的工具链及本机 NuGet 目录，可用以下命令离线构建，并同时生成社区安装器。示例目录需替换为自己的实际目录。WiX 文件夹须含 `wix.4.0.6.nupkg` 和 `wixtoolset.bal.wixext.4.0.6.nupkg`。不需要时省略 `--wix`。
+
+```powershell
+python -B build.py --out ..\shijing-offline --offline --feed ..\nuget --wix ..\wix --test
+```
+
+- `--test` 会用合成输入验证隔离的 C# 读取器、对构建出的业务程序集执行 C# 检查，再启动桌面自检。桌面自检需要可用的 Windows 图形会话，使用临时空资料库。不会安装应用或加载真实工程。
+- 支持独立修改、重新编译与本机运行。打开 `desktop/Avalonia` 单个工程无法替代完整构建。入口绑定隔离读取器及其依赖的整组摘要，改动后请在新的输出目录重新执行构建。
+- 社区版标注为 `1.0.0-dev`，使用独立的通用图标、安装身份与设置位置。对外提供衍生版本时请更换品牌。两种构建的资源、生成元数据和文件摘要会有差异。
+- `tools/native_encoder.py` 由桌面适配器嵌入。模型及其运行环境不参与编译，未配置时保留名称与属性查找。请阅读[组件条件](guide/Notices/Consent.md)。
+- 无法复现时先核对 SDK、目标平台、依赖锁、文件完整性与剩余空间。不要关闭检查或覆盖旧输出。第三方条款和源码布局见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
 ## English
 
-Use Windows x64 with PowerShell 7, stable Rust with the MSVC target and Rust 2024 support, the MSVC C++ toolchain, Windows SDK, .NET 10 SDK and Windows Desktop Runtime. Run the two commands above from this directory. Initial dependency restore needs crates.io and NuGet. Start with an independent library.
+Start in an PowerShell 7 x64 on Windows 11. Use the x64 .NET SDK 10.0.405 with its 10.0.16 runtime and Python 3.11+ with the standard library. Run either command above from the extracted repository. Pick a short, new local path for each output. The first command uses locked packages from NuGet. The second needs a local NuGet feed and both original WiX 4.0.6 packages. Omit `--wix` to skip the installer.
 
-This builds the desktop app and core, with a generic source-build glyph. The official installer uses separately reserved artwork and a private .NET runtime. Weights, private release infrastructure, engine tools and user assets are excluded. See [dependencies and sources](DEPENDENCIES.md) and [brand rights](TRADEMARKS.md).
+The test switch runs isolated reader tests, checks the compiled business assembly and exercises a desktop window with temporary data. A graphical session is required. It does not install anything. Launch `Portable/App/Shijing.Avalonia.exe` or extract `CommunityPortable.zip` in full. The optional installer is `CommunitySetup.exe`.
 
-
-[独立数值检查示例](examples/checks/Guide.md) · [Check package example](examples/checks/Guide.en.md)
+The public build has a generic icon, a separate installation identity and a development profile. Do not compare its hashes with the branded download. Rebuild from the root after editing the isolated reader or its dependencies so the desktop embeds the updated bundle digest. No editor, model, private SDK, existing Shijing binary or Git history is needed. AI components remain optional. Keep the build directory separate from user data.

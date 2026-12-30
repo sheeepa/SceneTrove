@@ -2,7 +2,7 @@ namespace Shijing.Contracts;
 public sealed record PackScope(string PackId,string Generation,string Name);
 public sealed record PackLocation(string PackId);
 public sealed record Pack(string SourceId,int Meshes,int Blueprints,int Images,string Revision,bool Pinned,
-    string PackId,string Path,string Name,string Generation,string Layout,bool Review,int Total,Dictionary<string,int> Counts,string Category,bool Hidden,bool Paused)
+    string PackId,string Path,string Name,string Generation,string Layout,bool Review,int Total,Dictionary<string,int> Counts,string Category,bool Hidden,bool Paused,long? OfflineCheckedUtc=null)
 {
     public int Selectable=>Meshes+Blueprints+Counts.GetValueOrDefault("model")+Counts.GetValueOrDefault("image");
     public PackScope Scope=>new(PackId,Generation,Name);

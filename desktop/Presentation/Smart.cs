@@ -3,7 +3,7 @@ namespace Shijing.Presentation;
 
 public sealed partial class Workspace
 {
-    public bool CanSearch => Local && client is ISmart && connection.Current!.Capabilities.Contains("localSearch");
+    public bool CanSearch => Local && (ports?.Smart ?? client as ISmart) is ISmart && connection.Current!.Capabilities.Contains("localSearch");
     public bool UseSemantic {get; private set;}
     public string MatchMode {get;private set;}="raw";
     public string Without {get;private set;}="";
@@ -22,12 +22,57 @@ public sealed partial class Workspace
     {
         if(page.Evidence is not {} e)return;
         if(e.Screened<e.Candidates || e.Candidates>200 || e.Refined<0 || e.Refined>Math.Min(20,page.Total)
-            || e.Excluded<0 || e.Insufficient<0 || e.Candidates!=page.Total+e.Excluded+e.Insufficient
+            || e.Excluded<0 || e.Insufficient<0 || e.Suggestions<0 || e.Candidates!=page.Total+e.Excluded+e.Insufficient+(e.Folded?e.Suggestions:0)
             || !page.Items.Select(x=>x.AssetId).SequenceEqual(e.Items.Select(x=>x.AssetId))
             || e.Items.Any(x=>x.Rank<=0 || x.Rank>e.Candidates || !float.IsFinite(x.Score)))
             throw new InvalidDataException(TextOf("检索证据与当前列表不符。"));
         foreach(var item in e.Items)explanation[item.AssetId]=item;
     }
+    (Search Filter,string List,int Offset,string Scope,string Catalog,string? Index)? quickResult;
+    public bool CanRestoreQuick=>quickResult!=null && Online;
+
+    static bool SameQuery(Search a,Search b)
+    {
+        static Search Scalars(Search value)=>value with
+            { Mode="fast", SourceIds=[], Ids=null, ExcludeIds=null, Packs=null, InputPacks=null };
+        static bool Same<T>(T[]? left,T[]? right)=>left==null?right==null:right!=null && left.SequenceEqual(right);
+        return Scalars(a)==Scalars(b) && Same(a.SourceIds,b.SourceIds) && Same(a.Ids,b.Ids) &&
+            Same(a.ExcludeIds,b.ExcludeIds) && Same(a.Packs,b.Packs) && Same(a.InputPacks,b.InputPacks);
+    }
+
+    public async Task RestoreQuickAsync()
+    {
+        if(!Online || quickResult is not {} old)return;
+        var version=epoch;
+        var page=await NextPageAsync(old.List,old.Offset,query.Token);
+        if(version!=epoch || !Online || quickResult!=old)return;
+        if(page.ListId!=old.List || page.Offset!=old.Offset || page.ScopeEpoch!=old.Scope ||
+            page.CatalogRev!=old.Catalog || page.IndexRev!=old.Index || page.Evidence?.Mode!="Fast")
+            throw new CoreError("ListExpired",TextOf("列表版本已变化"));
+        quickResult=null;
+        CancelQuery();
+        ClearSelection();
+        Filter=old.Filter;
+        Apply(page);
+    }
+
+    public async Task ToggleSuggestionsAsync()
+    {
+        if (!Online || Page is not { Evidence.AlternateList: {} id } before) return;
+        var version = epoch;
+        var next = await NextPageAsync(id, 0, query.Token);
+        if (version != epoch || Page != before || !Online) return;
+        if (next.ListId != id || next.Evidence?.AlternateList != before.ListId ||
+            next.Evidence.Folded == before.Evidence.Folded || next.IndexRev != before.IndexRev ||
+            next.ScopeEpoch != before.ScopeEpoch || next.CatalogRev != before.CatalogRev ||
+            next.Evidence.Suggestions != before.Evidence.Suggestions ||
+            (next.Evidence.Folded ? before.Total - next.Total : next.Total - before.Total) != next.Evidence.Suggestions)
+            throw new InvalidDataException(TextOf("列表版本已变化"));
+        ClearSelection();
+        CloseDetail();
+        Apply(next);
+    }
+
     public string MatchReason(string id)
     {
         if(!explanation.TryGetValue(id,out var hit))return "";
@@ -60,14 +105,14 @@ public sealed partial class Workspace
                 "Similar"=>TextOf("以图搜图"),"Dual"=>TextOf("图片查外观与文字"),"Split"=>TextOf("图文分路"),"Combined"=>TextOf("原生图文联合"),
                 "Neighbors"=>TextOf("双路图片近邻"),_=>TextOf("图片检索")
             };
-            title=route+(e.Mode=="Raw"?"":"  ·  "+title)+Phrase($"  ·  略去自身和近重复 {e.Removed} 件");
+            title=route+(e.Mode=="Raw"?"":"  ·  "+title)+Phrase($"  ·  略去参考件 {e.Removed} 件");
         }
         return Phrase($"{title}   ·   检索 {e.Screened:N0} 件，候选 {e.Candidates:N0} 件")+
             (e.Excluded>0?Phrase($"，排除 {e.Excluded} 件"):"")+(e.Insufficient>0?Phrase($"，待核 {e.Insufficient} 件"):"")+note;
     }
     public async Task<string> CaptionAsync(string id)
     {
-        if (!CanSearch || client is not ISmart search || Detail?.Item.AssetId!=id)return "";
+        if (!CanSearch || (ports?.Smart ?? client as ISmart) is not ISmart search || Detail?.Item.AssetId!=id)return "";
         var generation=sessionEpoch;
         var scope=Desk?.ScopeEpoch;
         var reply=await search.ReadCaptionAsync(id,lifetime.Token);
@@ -78,7 +123,7 @@ public sealed partial class Workspace
     }
     public async Task<SearchState> ModelStatus(string? command=null,int? config=null,string? source=null,bool automatic=false,string? expectedOperation=null)
     {
-        if(!CanSearch || client is not ISmart service)
+        if(!CanSearch || (ports?.Smart ?? client as ISmart) is not ISmart service)
             throw new CoreError("CapabilityDenied",TextOf("请检查本机检索组件和资料库。"));
         var generation=sessionEpoch;
         if(command=="build" && Intelligence!=null && (config==null || !Intelligence.Options.Permits(config.Value)))
@@ -92,8 +137,8 @@ public sealed partial class Workspace
             var op=Guid.NewGuid().ToString("N");
             var data=command switch
             {
-                null=>await service.ReadSearchAsync(lifetime.Token),
-                "pause" when client is IIndexControl control && expectedOperation!=null=>
+                null=>await (reads?.ReadSearchAsync(lifetime.Token) ?? service.ReadSearchAsync(lifetime.Token)),
+                "pause" when (ports?.Index ?? client as IIndexControl) is IIndexControl control && expectedOperation!=null=>
                     await control.PauseIndexAsync(expectedOperation,op,lifetime.Token),
                 _=>await service.ChangeSearchAsync(command,config,source,op,lifetime.Token)
             };

@@ -2,7 +2,7 @@ using Shijing.Contracts;
 
 namespace Shijing.Presentation;
 
-// One coordinator per library session. Generations are always owned by the Rust core.
+// One coordinator per library session. The managed index publishes approved generations.
 // A later scan can supersede an in-flight build. Repeated polls never resubmit a failed command.
 internal sealed class AutomaticIndex
 {

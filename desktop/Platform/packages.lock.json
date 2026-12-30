@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "System.IO.Hashing": {
+        "type": "Direct",
+        "requested": "[10.0.8, 10.0.8]",
+        "resolved": "10.0.8",
+        "contentHash": "+dJsbPJ3FyUbTZNplFj0RCKePFizmv6ewDV46JE9q/IVH4c3xTCftHfHelLsAKf0jryIPqgMb5GpS0x7TAY3mg=="
+      },
+      "Shijing.ApplicationContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      },
+      "Shijing.Contracts": {
+        "type": "Project"
+      },
+      "Shijing.Kernel": {
+        "type": "Project"
+      },
+      "Shijing.ModuleContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

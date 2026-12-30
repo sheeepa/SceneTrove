@@ -7,11 +7,12 @@ public sealed partial class Workspace
 {
     [ObservableProperty] public partial Desk? Desk { get; private set; }
     [ObservableProperty] public partial bool Saving { get; private set; }
+    public bool BasketReady=>ports?.Selection is not ISelectionUpdates {BasketReady:false};
     public string? PendingOperation=>activity.Pending?.Id;
 
     public async Task SyncDeskAsync()
     {
-        if (!Online || client is not ISelection selections) return;
+        if (!Online || (ports?.Selection ?? client as ISelection) is not ISelection selections) return;
         var generation = sessionEpoch;
         var value = await selections.ReadAsync(lifetime.Token);
         if (generation != sessionEpoch || !Online) return;
@@ -67,5 +68,5 @@ public sealed partial class Workspace
         return stored;
     }
     public Task<Outcome> SceneAsync(Scene scene) =>
-        SaveAsync(new Edit.Save(scene.Revision,scene.SceneId,scene.Title,scene.Note,scene.Entries));
+        SaveAsync(new Edit.Save(scene.Revision,scene.SceneId,scene.Title,scene.Note,scene.Entries,Desk?.ScopeEpoch,Desk?.CatalogRev));
 }

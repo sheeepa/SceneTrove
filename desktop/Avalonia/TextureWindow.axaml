@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Shijing.Studio.TextureWindow" Width="1060" Height="736" MinWidth="680" MinHeight="456"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource CanvasBrush}"
+        ShowInTaskbar="False" KeyDown="Shortcut">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="{StaticResource Toolbar}" Padding="18,13" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Stroke}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+        <TextBlock Name="Heading" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock Name="AssetName" Grid.Column="1" Foreground="{StaticResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        <Button Name="Reset" Grid.Column="2" Classes="flat" Click="ResetClick"/>
+        <Button Name="Finish" Grid.Column="3" Click="CloseClick"/>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" Background="{StaticResource Tile}">
+      <Grid ColumnDefinitions="*,250">
+        <Grid ClipToBounds="True" Name="Viewport">
+          <Image Name="Artwork" Stretch="Uniform" PointerMoved="InspectPixel" PointerExited="LeavePixel"/>
+          <Border Name="MessagePanel" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24"
+                  Background="{StaticResource Toolbar}" Padding="18,12" CornerRadius="5" MaxWidth="420">
+            <TextBlock Name="Message" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource Amber}"/>
+          </Border>
+        </Grid>
+        <Border Grid.Column="1" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Stroke}" BorderThickness="1,0,0,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="16,17" Spacing="10" Name="SettingsPanel" IsEnabled="False">
+              <UniformGrid Columns="2">
+                <Button Name="Flat" Click="Projection" Margin="0,0,2,0" HorizontalAlignment="Stretch"/>
+                <Button Name="Orb" Click="Projection" Margin="2,0,0,0" HorizontalAlignment="Stretch"/>
+              </UniformGrid>
+              <TextBlock Name="ChannelLabel" Classes="label" Margin="0,6,0,0"/>
+              <ComboBox Name="Channels" SelectionChanged="ChoiceChanged" HorizontalAlignment="Stretch"/>
+              <UniformGrid Columns="4">
+                <Button Name="Red" Tag="Red" Content="R" Foreground="#FF988D" Margin="0,0,3,0" Click="Band" HorizontalAlignment="Stretch"/>
+                <Button Name="Green" Tag="Green" Content="G" Foreground="#A0DAB7" Margin="1,0,2,0" Click="Band" HorizontalAlignment="Stretch"/>
+                <Button Name="Blue" Tag="Blue" Content="B" Foreground="#9BBDFF" Margin="2,0,1,0" Click="Band" HorizontalAlignment="Stretch"/>
+                <Button Name="Alpha" Tag="Alpha" Content="A" Margin="3,0,0,0" Click="Band" HorizontalAlignment="Stretch"/>
+              </UniformGrid>
+              <TextBlock Classes="minor" Name="BandHelp" TextWrapping="Wrap" LineHeight="18"/>
+              <CheckBox Name="GreenDown" IsVisible="False" IsCheckedChanged="OptionsChanged"/>
+              <TextBlock Name="TileLabel" Classes="label" Margin="0,6,0,0"/>
+              <UniformGrid Columns="4">
+                <Button Name="Tile1" Tag="1" Content="1×" Margin="0,0,3,0" Click="Repeat" HorizontalAlignment="Stretch"/>
+                <Button Name="Tile2" Tag="2" Content="2×" Margin="1,0,2,0" Click="Repeat" HorizontalAlignment="Stretch"/>
+                <Button Name="Tile3" Tag="3" Content="3×" Margin="2,0,1,0" Click="Repeat" HorizontalAlignment="Stretch"/>
+                <Button Name="Tile4" Tag="4" Content="4×" Margin="3,0,0,0" Click="Repeat" HorizontalAlignment="Stretch"/>
+              </UniformGrid>
+              <TextBlock Name="SpaceLabel" Classes="label" Margin="0,6,0,0"/>
+              <ComboBox Name="Spaces" SelectionChanged="ChoiceChanged" HorizontalAlignment="Stretch"/>
+              <TextBlock Classes="minor" Name="SpaceHelp" TextWrapping="Wrap" LineHeight="18"/>
+              <StackPanel Name="ExposureControls" IsVisible="False">
+                <TextBlock Name="ExposureLabel" Classes="label"/>
+                <Slider Name="Exposure" Minimum="-8" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="ExposureChanged"/>
+              </StackPanel>
+              <Border Background="{StaticResource Stroke}" Height="1" Margin="0,4"/>
+              <TextBlock Name="SourceLabel" Classes="label"/>
+              <TextBlock Name="ImageFacts" TextWrapping="Wrap" LineHeight="21"/>
+              <TextBlock Name="SpaceFacts" Classes="minor" TextWrapping="Wrap" LineHeight="18"/>
+              <TextBlock Name="Usage" Classes="minor" TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Border>
+    <Border Grid.Row="2" Padding="18,10" Background="{StaticResource Toolbar}" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Stroke}">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Name="Pixel" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Name="PreviewSize" Grid.Column="1" VerticalAlignment="Center" Classes="minor"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

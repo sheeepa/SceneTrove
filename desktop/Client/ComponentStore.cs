@@ -99,9 +99,3 @@ public sealed partial class ComponentStore(string home):IComponents
     }
 }
 
-public sealed partial class CoreHost:IComponents
-{
-    public LocalPack[] ListPacks()=>new ComponentStore(directory).ListPacks();
-    public Task UpdatePackAsync(ComponentUpdate change,IProgress<ComponentProgress> log,CancellationToken ct)=>
-        new ComponentStore(directory).UpdatePackAsync(change,log,ct);
-}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Shijing.Adapters</RootNamespace>
+    <AssemblyName>Shijing.Adapters</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ModelServices/*.cs;Formats/*.cs;Storage/*.cs;Platform/*.cs;Relations/*.cs;Textures/*.cs" />
+    <ProjectReference Include="../Kernel/Kernel.csproj" />
+    <ProjectReference Include="../ModuleContracts/ModuleContracts.csproj" />
+    <ProjectReference Include="../ApplicationContracts/ApplicationContracts.csproj" />
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+  </ItemGroup>
+</Project>

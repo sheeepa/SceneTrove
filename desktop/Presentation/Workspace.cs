@@ -37,10 +37,33 @@ public sealed partial class Tile(Asset asset) : ObservableObject
     [ObservableProperty] public partial bool Selected { get; set; }
 }
 
-public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,LibraryActivity? shared=null) : ObservableObject, IDisposable
+public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,LibraryActivity? shared=null, IWorkspaceReads? reads=null, WorkspacePorts? ports=null) : ObservableObject, IDisposable
 {
     public SmartEdition? Intelligence {get;}=edition;
     readonly Connection connection = new(client);
+    Task<Page> OpenPageAsync(Search search, CancellationToken ct) =>
+        reads?.OpenAsync(search, ct) ?? client.OpenAsync(search, ct);
+    public async Task<AttributeChoices> AttributeChoicesAsync(string? type,string name,bool noParts)
+    {
+        var active=sessionEpoch;
+        var filter=ResolveCollection(Filter) with
+        {
+            Name=name,Kind=type,ExcludeParts=noParts,Description=false,Mode="raw",Without="",Reference=null,
+            MaxHeightMm=null,MaxWidthMm=null,MainColor=null,FileFormat=null,IncludeColors=true,
+            ObjectsOnly=Local && !ProjectView && Filter.Collection==null
+        };
+        var current=await OpenPageAsync(filter,lifetime.Token);
+        if (active!=sessionEpoch || !Online || current.Attributes==null)
+            throw new CoreError("ListExpired",TextOf("资料已变化，请核对最新记录。"));
+        return current.Attributes;
+    }
+
+    Task<Page> NextPageAsync(string id, int start, CancellationToken ct) =>
+        reads?.PageAsync(id, start, ct) ?? client.PageAsync(id, start, ct);
+    Task<Detail> AssetDetailAsync(string id, CancellationToken ct) =>
+        reads?.DetailAsync(id, ct) ?? client.DetailAsync(id, ct);
+    Task<PackList> CurrentPacksAsync(CancellationToken ct) =>
+        reads?.PacksAsync(ct) ?? Packs.PacksAsync(ct);
     readonly HashSet<string> selected = [];
     sealed record PointInList(Search Search,int Offset,string? Anchor,bool Project,Guid? Image,string? Route,
         string? Draft,bool Reselect,bool Semantic,string Ranking,string Avoid,bool AtPacks);
@@ -129,6 +152,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
     {
         if (disposed) return;
         ++sessionEpoch;
+        quickResult=null;
         CancelQuery();
         if(Filter.Reference!=null)
         {
@@ -151,9 +175,11 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
     }
 
     public async Task SearchAsync(Search search, bool remember = true, bool? project=null,CancellationToken cancel=default,
-        bool keepDraft=false)
+        bool keepDraft=false, bool explicitPictureReview=false)
     {
         if (!Online) return;
+        // A refresh, reconnect or history restore never inherits a deep-review request.
+        if(!remember && !explicitPictureReview && search.Mode=="deep")search=search with {Mode="fast"};
         if(remember)RememberLocation();
         AtPackList=false;
         if(search.Reference!=null && (search.Reference!=picture?.Grant.Token || !search.Description))
@@ -169,6 +195,9 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         if(project.HasValue)ProjectView=project.Value;
         search = ResolveCollection(search) with {ObjectsOnly=Local && !ProjectView && search.Collection==null};
         if(!search.Description)search=search with {Mode="raw",Without=""};
+        quickResult=search is { Description:true, Mode:"deep", Reference:null } &&
+            Filter is { Description:true, Mode:"fast", Reference:null } && Page?.Evidence?.Mode=="Fast" &&
+            SameQuery(Filter,search) ? (Filter,Page.ListId,Page.Offset,Page.ScopeEpoch,Page.CatalogRev,Page.IndexRev) : null;
         bool packChanged=Filter.Pack!=search.Pack;
         if(packChanged){Folders=[]; ++treeGeneration;}
         Filter = search;
@@ -184,7 +213,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         try
         {
             using var request=CancellationTokenSource.CreateLinkedTokenSource(query.Token,cancel);
-            var first = await client.OpenAsync(search,request.Token);
+            var first = await OpenPageAsync(search,request.Token);
             if(current==epoch && picture is {} active && !await active.Input.ConfirmAsync(request.Token))
                 throw Expired();
             cancel.ThrowIfCancellationRequested();
@@ -195,6 +224,12 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
             }
         }
         catch (Exception) when (current != epoch) { }
+        catch (OperationCanceledException) when (cancel.IsCancellationRequested && current==epoch && Online)
+        {
+            Status=IsEnglish?"Search cancelled.":"查找已取消。";
+            if(quickResult!=null)await RestoreQuickAsync();
+            throw;
+        }
         catch (CoreError e) when (search.Pack!=null && e.Code=="ScopeChanged")
         {
             Folders=[];
@@ -218,11 +253,12 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         var current = epoch;
         try
         {
-            var next = await client.PageAsync(old.ListId, offset, query.Token);
+            var next = await NextPageAsync(old.ListId, offset, query.Token);
             if (current != epoch || !Online) return;
             if (!Matches(old,next,offset))
                 throw new InvalidDataException(TextOf("列表版本已变化"));
             Apply(next);
+            if (next.RefreshAvailable) Notify(IsEnglish?"New items available. Refresh to include them.":"有新物件，刷新后可见。");
         }
         catch (Exception) when (current != epoch) { }
         catch (CoreError error) when (error.Code is "ListExpired" or "ScopeChanged")
@@ -237,6 +273,8 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         {
             if(!Local || Page is not {Total:0,Unknown:>0,Coverage:"EmptyScope" or "NameOnly"} empty)
                 return null;
+            if (Filter.MaxWidthMm!=null || Filter.FileFormat!=null || Filter.MainColor!=null)
+                return AttributeLabels.Label("Missing",empty.Unknown);
             var criterion=(Filter.MaxHeightMm!=null,Filter.ExcludeParts) switch {
                 (true,true)=>TextOf("高度或完整性"),(true,false)=>TextOf("高度"),(false,true)=>TextOf("完整性"),_=>null
             };
@@ -305,7 +343,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         if (!(next ? forward : history).TryPop(out var old)) return;
         if(Page!=null)(next ? history : forward).Push(Location());
         bool changed=ProjectView!=old.Project;
-        if(CanSearch)SearchMode(old.Semantic,old.Ranking,old.Avoid);
+        if(CanSearch)SearchMode(old.Semantic,old.Ranking=="deep"?"fast":old.Ranking,old.Avoid);
         if(old.Image!=null && old.Image==PictureId && picture is {Valid:true})
         {
             ProjectView=old.Project;
@@ -330,7 +368,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         if(id==null || Page==null || !Online)return false;
         var list=Page.ListId;
         int index=IndexOf(id);
-        if(index<0 && client is IPositions positions)
+        if(index<0 && (ports?.Positions ?? client as IPositions) is IPositions positions)
         {
             var generation=epoch;
             var response=await positions.LocateAsync(list,id,query.Token);
@@ -410,7 +448,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         Package=null;
         try
         {
-            var value = await client.DetailAsync(id, query.Token);
+            var value = await AssetDetailAsync(id, query.Token);
             if (generation == detailEpoch && Online && value.InstanceId == Page?.InstanceId &&
                 LoadedTiles.Any(t => t.Asset.AssetId == id && t.Asset.Rev == value.Item.Rev) && value.Item.AssetId == id)
             {
@@ -459,7 +497,7 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         if(Filter.Pack is {} pack && Local)
         {
             var gen=sessionEpoch;
-            var results=await Packs.PacksAsync(lifetime.Token);
+            var results=await CurrentPacksAsync(lifetime.Token);
             if(gen!=sessionEpoch || !Online || Filter.Pack!=pack)return;
             var revised=results.Items.FirstOrDefault(p=>p.PackId==pack.PackId);
             if(revised!=null)Filter=Filter with {Pack=revised.Scope};
@@ -495,7 +533,12 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
             await ConnectAsync();
             return;
         }
-        if (ulong.Parse(events.ThroughSeq) <= ulong.Parse(Sequence)) return;
+        if (ulong.Parse(events.ThroughSeq) <= ulong.Parse(Sequence))
+        {
+            if(!Saving && Desk!=null && ports?.Selection is ISelectionUpdates updates &&
+                updates.BasketChanged(Desk.BasketRev)) await SyncDeskAsync();
+            return;
+        }
         var through = events.ThroughSeq;
         if (events.Events.Any(e => e.Topic == "scope")) {await RefreshAsync(true);await LoadSourcesAsync();await LoadTreeAsync();}
         else if (events.Events.Any(e => e.Topic == "catalog"))
@@ -516,6 +559,8 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
                 } else if(Detail!=null)OnPropertyChanged(nameof(Detail));
             }
         }
+        if (events.Events.Any(e=>e.Topic=="append") && !PendingRefresh)
+            Notify(IsEnglish?"New items available. Refresh to include them.":"有新物件，刷新后可见。");
         if (events.Events.Any(e=>e.Topic is "scope" or "selection")) await SyncDeskAsync();
         if (generation == sessionEpoch && ulong.Parse(through) > ulong.Parse(Sequence)) Sequence = through;
     }

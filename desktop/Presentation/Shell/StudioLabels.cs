@@ -1,0 +1,92 @@
+using static Shijing.Presentation.InterfaceText;
+
+namespace Shijing.Presentation.Shell;
+
+public sealed class StudioLabels
+{
+    public string Brand => IsEnglish ? "Shijing" : "拾景";
+    public string Language => IsEnglish ? "简体中文" : "English";
+    public string Viewer => IsEnglish ? "View in 3D" : "三维查看";
+    public string Collect => IsEnglish ? "Collect files" : "收集文件";
+    public string CollectFolder => IsEnglish ? "Collect folders" : "收集文件夹";
+    public string Export => IsEnglish ? "Export…" : "导出文件…";
+    public string CopyFiles => IsEnglish ? "Copy originals" : "复制原件";
+    public string Locate => IsEnglish ? "Open folder" : "打开所在目录";
+    public string Drag => IsEnglish ? "Drag original out" : "拖出原件";
+    public string DropHint => IsEnglish ? "Drop files, folders or a ZIP here to collect copies. Link a folder to keep files in place." :
+        "拖入文件、文件夹或 ZIP，复制到指定的资产空间。也可以只链接原目录。";
+    public string TransferHistory => IsEnglish ? "File history & recovery" : "文件记录与恢复";
+    public string Link => IsEnglish ? "Link folder" : "链接目录";
+    public string Search => IsEnglish ? "Search assets" : "在资产库中查找物件";
+    public string Go => IsEnglish ? "Search" : "搜索";
+    public string Clear => IsEnglish ? "Clear" : "清除";
+    public string[] Modes => IsEnglish ? ["Name", "Smart", "Deep"] : ["名称", "智能", "深度"];
+    public string Picture => IsEnglish ? "Search by image" : "以图搜图";
+    public string Back => IsEnglish ? "Back" : "后退";
+    public string Forward => IsEnglish ? "Forward" : "前进";
+    public string Packs => IsEnglish ? "Packs" : "资产包";
+    public string Gallery => IsEnglish ? "All assets" : "全部物件";
+    public string Favorite => IsEnglish ? "Favorites" : "收藏";
+    public string Plans => IsEnglish ? "Scene plans" : "场景方案";
+    public string Folders => IsEnglish ? "Folders" : "来源与目录";
+    public string Basket => IsEnglish ? "Basket" : "选材篮";
+    public string Compare => IsEnglish ? "Compare" : "对比";
+    public string Add => IsEnglish ? "Add to basket" : "加入选材篮";
+    public string Save => IsEnglish ? "Save plan" : "保存方案";
+    public string Mark => IsEnglish ? "Favorite" : "收藏";
+    public string Remove => IsEnglish ? "Remove from basket" : "移出选材篮";
+    public string Deselect => IsEnglish ? "Deselect" : "取消选择";
+    public string Size => IsEnglish ? "Thumbnail size" : "缩略图大小";
+    public string Filter => IsEnglish ? "Filters" : "筛选";
+    public string Reset => IsEnglish ? "Reset" : "重置";
+    public string Files => IsEnglish ? "All files" : "工程资源";
+    public string Refresh => IsEnglish ? "Refresh" : "刷新";
+    public string Organize => IsEnglish ? "Organize" : "整理";
+    public string More => IsEnglish ? "More" : "更多";
+    public string Task => IsEnglish ? "Sources & tasks" : "来源与任务";
+    public string Models => IsEnglish ? "Offline models" : "离线模型";
+    public string Access => IsEnglish ? "AI access" : "AI 访问";
+    public string Settings => IsEnglish ? "Settings" : "设置";
+    public string Pause => IsEnglish ? "Pause" : "暂停";
+    public string Resume => IsEnglish ? "Resume" : "继续";
+    public string Close => IsEnglish ? "Close" : "关闭";
+    public string Edit => IsEnglish ? "Edit" : "编辑";
+    public string Empty => IsEnglish ? "Start your asset library" : "收集你的第一份素材";
+    public string Intro => IsEnglish ? "Shijing finds packs and builds previews. Your files stay in place." :
+        "自动分包并提取预览，原件保留在原位。";
+    public string Zero => IsEnglish ? "No matching assets" : "没有符合条件的物件";
+    public string Details => IsEnglish ? "Details" : "物件详情";
+    public string Collections => IsEnglish ? "Smart collections" : "智能集合";
+    public string Conditions => IsEnglish ? "Advanced filters" : "高级筛选";
+    public string Rights => IsEnglish ? "Source and license" : "来源与许可";
+    public string Channels => IsEnglish ? "Channels and material" : "通道与材质预览";
+    public string Analyze => IsEnglish ? "AI suggestions" : "AI 整理建议";
+    public string Evidence => IsEnglish ? "Check selection" : "选材体检";
+    public string Inspect => IsEnglish ? "Review quality" : "规格检查";
+    public string Relations => IsEnglish ? "Dependencies" : "依赖与版本";
+    public string Undo => IsEnglish ? "Undo" : "撤回";
+    public string Cancel => IsEnglish ? "Cancel" : "取消";
+    public string Apply => IsEnglish ? "Apply" : "应用";
+    public string OK => IsEnglish ? "Confirm" : "确认";
+    public string Similar => IsEnglish ? "Find similar" : "查找相似";
+    public string[] Kinds => IsEnglish ? ["All kinds", "Static mesh", "Blueprint", "Model", "Image"] :
+        ["全部类型", "静态网格", "组合蓝图", "三维模型", "独立图片"];
+    public string Width => AttributeLabels.Label("WidthLimit");
+    public string Appearance => AttributeLabels.Label("Title");
+    public string Height => IsEnglish ? "Maximum height (mm)" : "高度上限（毫米）";
+    public string Without => IsEnglish ? "Exclude description" : "排除描述";
+    public string Parts => IsEnglish ? "Exclude individual parts" : "排除单独部件";
+    public string Multi => IsEnglish ? "Multi-select" : "多选";
+    public string Inspector => IsEnglish ? "Show details" : "查看详情";
+    public string Library => IsEnglish ? "Library" : "资料库";
+    public string Backup => IsEnglish ? "Back up library" : "备份资料库";
+    public string Group => IsEnglish ? "Pack boundaries" : "分包管理";
+    public string Help => IsEnglish ? "Help & shortcuts" : "帮助与快捷键";
+    public string Notes => IsEnglish ? "Notes" : "备注";
+    public string Select => IsEnglish ? "Choose" : "选择";
+    public string Open => IsEnglish ? "Open library" : "打开资料库";
+    public string Create => IsEnglish ? "Create library" : "新建资料库";
+    public string Location => IsEnglish ? "Choose location" : "选择位置";
+    public string Source => IsEnglish ? "Source" : "来源";
+    public string All => IsEnglish ? "All" : "全部";
+}

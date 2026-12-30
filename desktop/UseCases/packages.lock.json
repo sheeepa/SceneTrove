@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Shijing.ApplicationContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      },
+      "Shijing.Kernel": {
+        "type": "Project"
+      },
+      "Shijing.ModuleContracts": {
+        "type": "Project",
+        "dependencies": {
+          "Shijing.Kernel": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

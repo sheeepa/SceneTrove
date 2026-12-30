@@ -45,4 +45,7 @@ public interface ILibrary
     Task<SourceList> SourcesAsync(CancellationToken ct);
     Task<ScanProgress> StartScanAsync(SourceItem source,string operation,CancellationToken ct);
     Task<ScanProgress> AdvanceAsync(ScanProgress progress,bool pause,CancellationToken ct);
+    // Explicit user-facing discovery. Import and migration can keep staging private until reconciliation.
+    Task<ScanProgress> PublishNextAsync(ScanProgress progress,bool pause,CancellationToken ct) =>
+        AdvanceAsync(progress,pause,ct);
 }

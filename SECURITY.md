@@ -1,25 +1,9 @@
-# 安全问题报告 / Reporting a security issue
+# 安全与隐私反馈 / Security and privacy reports
 
-**[通过 GitHub 私下报告安全问题 / Report a vulnerability privately](https://github.com/sheeepa/Shijing/security/advisories/new)**
+当前反馈范围为 Windows 1.0.x。**无签名预览版**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/Shijing` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。只导入已核实来源的组件。外部客户端应从最小授权开始，结束使用后关闭连接。
 
-### 哪些问题需要私下反馈？
+如发现疑似越权、资产泄露或数据损坏，先停止相关操作、撤销连接，保留本机副本。若仓库 Security 页面提供私密漏洞报告入口，可通过该入口发送最小复现说明。没有私密入口时，请等待维护者公布渠道。只需版本、受影响操作、预期的权限边界和删除敏感内容后的观察结果。不要在公开 Issue 发布路径、凭据、真实资产、可执行样本或原始日志。
 
-如果怀疑程序读取了未授权目录、泄露私人信息、执行了意料之外的代码，或发现其他可能危及使用者的问题，请使用上方入口。也可以登录 GitHub 后进入本仓库的 **Security → Report a vulnerability**。
+Reports cover the Windows 1.0.x line. **Unsigned preview.** Windows may show an unknown publisher or block the app. Check the version and SHA-256 against Releases in `sheeepa/Shijing`. A hash checks file contents only. It cannot identify the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file. Use only trusted local components. Limit each client's access and disconnect it when finished.
 
-普通安装失败、使用疑问和搜索结果问题请走[公开反馈表](https://github.com/sheeepa/Shijing/issues/new/choose)。若不确定是否涉及安全风险，请优先私下报告。
-
-### 建议提供的信息
-
-- 拾景版本、安装版或便携版、Windows 版本。
-- 问题出现的条件、观察到的行为和可能的影响。
-- 可在自己有权使用的测试环境中说明的最小示例，尽量用虚构文件名。
-
-请勿把敏感细节发到公开 Issue、PR、评论或截图中。私密报告也请省略真实密钥、客户资产、完整日志和资料库。无需在真实工程上重复风险操作。如果已经泄露凭据，请尽快撤销或更换。
-
-当前公开版本见[发行页](https://github.com/sheeepa/Shijing/releases)。请说明你遇到问题的确切版本。提交报告无需升级、购买服务或上传整个项目。
-
-### English
-
-Use the [private reporting form](https://github.com/sheeepa/Shijing/security/advisories/new) for possible security or privacy issues. Sign in to GitHub and select **Security → Report a vulnerability**. Include the version, environment, impact and a minimal example you are authorized to share. Do not include secrets, private assets, full logs or databases, even in a private report.
-
-Keep sensitive details out of public issues, pull requests and comments. For ordinary installation, search or usage questions, use the [public issue forms](https://github.com/sheeepa/Shijing/issues/new/choose).
+If you suspect unauthorized access, disclosure or data loss, stop the affected operation, revoke access and preserve a local copy. If available, use the private reporting option under Security in this repository. Otherwise wait for a private channel. Include the version, affected operation, expected permissions and a minimal sanitized description. Keep private paths, credentials, real assets, executables and raw logs out of public issues.
