@@ -1,66 +1,156 @@
-# 拾景 Shijing
+<h1 align="center">拾景 Shijing</h1>
 
-**Windows 上的本地美术资产库** · [English](README.en.md) · [快速开始](QUICKSTART.md) · [常见问题](FAQ.md) · [隐私](guide/Privacy.md)
+<p align="center"><strong>你的硬盘，就是你的 3D 资产库。</strong></p>
 
-从几十个文件夹里找到一把椅子，转一圈看材质，确认尺寸和依赖，再把需要的模型与贴图一起取走。拾景保留你已有的目录结构，让你在一个窗口里完成这些事。
+<p align="center">
+  给环境美术师、独立游戏开发者和 3D 创作者的免费开源工具。<br>
+  原件留在原来的文件夹。找模型、看材质、查缺件，把选好的资产带进工程。
+</p>
 
-![拾景图库，右侧显示所选收音机图片的文件信息和取回操作](media/gallery-zh.png)
+<p align="center">
+  <strong>1.0 公开预览</strong> · Windows 11 x64 · 中英双语 · 本地离线 · AI 可选
+</p>
 
-## Windows 1.0.0 预览版
+<p align="center">
+  <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip"><strong>下载便携版 ZIP</strong></a>　·　
+  <a href="https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe">安装版 EXE</a>　·　
+  <a href="https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1">发行说明与校验表</a>　·　
+  <a href="QUICKSTART.md">快速开始</a>　·　<a href="#compare">同类工具对比</a>　·　
+  <a href="README.en.md">English</a>
+</p>
 
-**无签名预览版**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/Shijing` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。
+![拾景的本地图库。左侧按资产包和目录浏览，中间挑选道具，右侧查看原图、属性和取回操作](media/gallery-zh.png)
 
-安装、升级、修复及卸载未在干净 Windows 系统实测。建议先用便携版和独立测试库，保留原件与资料库备份。
+**不用注册，不用上传素材，也不用先把硬盘整理一遍。** 链接已有目录，已扫描完成的批次就能按名称查找。即使没有模型、Python、UE 或 Blender，也能筛选、查看和导出原件。
 
-[发行页与校验表](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1) · [当前用户安装版](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingSetup.exe) · [完整便携版](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingPortable.zip)
+> [!IMPORTANT]
+> **无签名预览版**。Windows 可能提示未知发布者或阻止运行。请从[本仓库的发行页](https://github.com/sheeepa/Shijing/releases/tag/v1.0.0-preview.1)下载并[核对 SHA-256](guide/Acceptance.md)。摘要只能核对文件内容，不能证明发布者身份。请保持系统防护开启，来源不明或系统阻止时请停止。尚未在干净 Windows 系统实测安装、升级、修复和卸载。首次建议用便携版和独立测试库，先备份原件和资料库。
 
-使用 Windows 11 x64。桌面包自带 .NET 运行时。基础功能无需账号、系统 Python、模型、UE 或 Blender。其他 Windows 版本及硬件组合的验证范围见 [兼容性](guide/Compatibility.md)。
+## 墙边只剩 70 厘米，哪把椅子放得下？
 
-1. 核对下载渠道和 SHA-256。把便携包完整解压到新的可写目录，打开 `App\Shijing.Avalonia.exe`。
-2. 创建空资料库。用「链接目录」浏览原位置，或用「收集文件」保存独立副本。
-3. 按 Ctrl+F 输入名称的一部分。打开详情，检查格式、尺寸和缺件，再加入选材篮。用「导出文件」取回选中的原件。
+你记得那把椅子有绿色靠背和黄色抱枕，却想不起它躺在哪个素材包里。就算找到了效果图，你还得确认模型有多宽、面数多不多、贴图齐不齐。
 
-## 查看、选材、交付
+**拿图里的 GLB 试试。** 模型宽 641 mm，放进 700 mm 的空位，横向还剩 59 mm。它有 3,536 个三角面、4 个材质槽和 4 张预览贴图。打开工程前，你已经能决定要不要留下它。
 
-| 想做什么 | 在拾景里 |
+![拾景三维查看器中的休闲椅 GLB，右侧显示 641 × 681 × 914 mm、3,536 个三角面和 4 个材质槽](media/model-zh.png)
+
+*上方图库里的方形渲染图是 PNG。这里旋转查看的是模型本身。拾景用简化光照预览，最终材质请在目标软件中确认。*
+
+| 选材时的问题 | 在拾景里试试 |
 | --- | --- |
-| 确认一件资产是否合用 | 查看原名、展示名和已确认标签。筛选材质主色、格式或实测尺寸。未知值单列。 |
-| 找出缺失贴图 | 查看材质与依赖关系，核对缺件和当前可见的使用者。 |
-| 比较几项候选 | 多选、对比、收藏，或在选材篮里合并本次需要的物件。 |
-| 把文件带走 | 核对原件与关联文件再导出。搬库时另建迁移包，检查包含的原件和依赖。 |
+| 只记得长相，搜什么？ | 有图就用本机智能搜索，支持中英文描述、参考图和图文组合。没装组件也能用原名、相对路径、展示名和标签。 |
+| 能放进这个位置吗？ | 把最大宽度设为 **700 mm**，再按深度、高度、主色或格式筛选。尺寸未知的物件单列待核，不当作符合。常用条件可以保存为智能集合。 |
+| 这几件选哪件？ | 同时对比 **2–4 件**的尺寸、三角面和材质槽。在三维查看器按 <kbd>1</kbd> 到 <kbd>5</kbd> 切换材质、白模、线框、面法线和 UV 棋盘格。 |
+| 这张贴图还被谁用着？ | 打开「依赖与版本」，从模型追到材质和贴图，也能从贴图反查已知的使用者。缺件、版本变化和未核实项分开看。 |
+| 换个工程还能找到这一组吗？ | 从授权的多个库把候选加入选材篮，保存选定项、备选和理由。重开方案时，失效引用会提示复核。 |
 
-![GLB 座椅的静态模型查看器，显示材质槽、三角面与尺寸](media/model-zh.png)
+| 检查贴图 | 收好一整组道具 |
+| :---: | :---: |
+| [![英文贴图检查器，可分别查看 RGBA 通道、平铺和材质球](media/image-en.png)](media/image-en.png) | [![选材篮内的六件演示素材与右侧文件详情](media/basket-zh.png)](media/basket-zh.png) |
+| 拆看 RGBA，检查接缝、法线和 ORM，在材质球上看效果。调整预览不改原图。 | 用「选材体检」核对规格、依赖和已登记的使用许可，再导出原件与确认过的配套文件。 |
 
-*静态 GLB 在拾景中实际渲染。预览采用简化光照，请在目标宿主复核最终材质。*
+支持查看静态 **GLB、glTF、OBJ、部分 FBX 7.x**，以及 **PNG、JPEG、TGA、Radiance HDR、部分 EXR**。已测格式和限制见[兼容性矩阵](guide/Compatibility.md)。
 
-![六件候选素材组成的选材篮](media/basket-zh.png)
+## 现在就试，拿一个小文件夹就行
 
-*图库里的方形图片是专为演示制作的渲染图，与三维模型文件分别记录。*
+1. **打开拾景。** 将便携 ZIP 完整解压到新的可写目录，运行 `App\Shijing.Avalonia.exe`。程序自带 .NET 运行时。
+2. **建空库，链接目录。** 选择一个空目录建库，再用「链接目录」指向素材所在的位置。想保留独立副本时用「收集文件」。
+3. **做一次选材。** <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索，双击看详情。用 <kbd>Ctrl</kbd> + <kbd>B</kbd> 加入选材篮，核对依赖后点「导出文件」，把结果放进新目录。
 
-## 按需启用
+[中文指南](guide/Guide.zh.md) · [常见问题](FAQ.md) · [备份、迁移与回退](guide/Recovery.md) · [更新记录](guide/Changes.md)
 
-**本机智能搜索**需要另行取得兼容的离线检索组件和使用授权。文字、参考图及图文查询都受资料库范围约束。相似项会折叠，可能出现误收和漏检。深度复核仅在明确请求后运行。[组件和模型条款](guide/Notices/Consent.md)
+## 从资料库到 UE 和 Blender，再回到资料库
 
-**AI 客户端访问**默认关闭。通过本机 MCP 配对后，按客户端、资料库、资产包和操作授权。路径和原件内容必须分别批准。外部客户端可能把内容发往其他服务。[配置、撤权与停用](guide/MCP.md)
+普通文件导出无需插件。要在宿主里接收、复用或把选中资产送回拾景，按需下载对应插件。**桌面和两个插件的源码都在这个仓库。**
 
-**工程交付**可先导出文件并手动导入。宿主适配器独立获取，桌面包不含编辑器或插件。使用前请核对宿主版本和许可，并先在独立测试工程中验证。
+| 宿主与已验范围 | 可以尝试的流程 | 获取 |
+| --- | --- | --- |
+| **Unreal Engine 5.9.0** · Win64 · CL 61469031 | 接收单材质槽静态 FBX 与 PNG，定位到内容浏览器。也验证了静态网格、材质和纹理组成的特定 `.uasset` 依赖组，可复用或选中回库。 | [插件源码 ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingBridge-UE5.9-Source.zip) · [构建指南](guide/UE.md) |
+| **Blender 5.2.3 LTS** · Windows | 以自包含的单网格静态 GLB 或 PNG 试跑接收、保存、重开、复用和回库。撤回只处理符合保护条件的本批新增项。 | [插件安装 ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingBlender.zip) · [配置指南](guide/Blender.md) |
 
-[使用指南](guide/Guide.zh.md) · [安装与校验](guide/Acceptance.md) · [恢复与回退](guide/Recovery.md) · [更新记录](guide/Changes.md) · [报告问题](CONTRIBUTING.md) · [安全联系](SECURITY.md)
+UE 附件需要自行准备对应引擎和 C++ 工具链编译。Blender 的验证以后台数据操作为主。请先在独立测试工程中试用，其他版本、动画、骨骼和复杂材质不在本次验证范围内。
 
-## 开源与构建
+## 用一张图搜，或者让 AI 帮你挑
 
-[完整源码 ZIP（桌面、UE、Blender）](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/Shijing-1.0.0-Source.zip) · [从源码构建](BUILD.md) · [代码布局与依赖](DEPENDENCIES.md) · [核验程序](verify_preview.py)
+**本机智能搜索**　选一张 PNG 或 JPEG，再加一句「木扶手，绿色靠背」。用实测宽度收窄范围，展开相似候选逐件检查。深度复核只在你主动选择后运行。检索可能误收或漏检，找不到时也可以回到名称模式。
 
-桌面应用、MCP、读取器和本机推理适配器以 [Apache-2.0](LICENSE) 提供。自行编译时使用通用图标和独立安装标识。官方名称、标志与展示图片适用[品牌说明](guide/Notices/Brand.md)。
+智能检索需要另备[完整离线组件和兼容索引](guide/Notices/Consent.md)。Windows 包不含模型权重或 Python 推理环境，也不会自动下载。
 
-[Blender 插件源码](integrations/Blender/shijing_bridge/__init__.py) · [安装 ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingBlender.zip) · [安装与使用](guide/Blender.md) · [GPL-3.0-or-later](integrations/Blender/shijing_bridge/COPYING)
+**MCP 客户端**　可以把「帮我从这两个素材包里挑几把宽度不超过 70 厘米的椅子」交给支持本机 MCP 的助手。你决定这次连接能看哪些库和资产包、能做哪些操作。
 
-桌面、UE 和 Blender 的源码都在本仓库。安装 Blender 插件时只需下载 `ShijingBlender.zip`。保留原 Apache 贡献声明。
+<details>
+<summary>查看一个真实的检索参数示例与授权边界</summary>
 
-[UE 5.9 插件源码](integrations/UnrealEngine/ShijingBridge/README.md) · [独立源码 ZIP](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/ShijingBridge-UE5.9-Source.zip) · [构建与使用](guide/UE.md)
+桌面配对后，客户端可向 `search_assets` 传入以下参数。这个例子按名称和毫米宽度查询，不需要 AI 模型。
 
-在 UE 内容浏览器中定位静态网格、核对依赖、复用和回库。自研插件代码使用 Apache-2.0。需要自行取得 UE 5.9.0 和 C++ 工具链。桌面程序可以独立使用。
+```json
+{
+  "query": "chair",
+  "mode": "name",
+  "kind": "model",
+  "max_width_mm": 700,
+  "limit": 8
+}
+```
 
-## 许可
+MCP 默认关闭，连接须经桌面批准。路径、原件和写入操作分别授权。撤权能停止后续访问，无法收回已经交出的信息。外部 AI 客户端可能将内容转发给其他服务。
 
-请阅读[使用与转发说明](TERMS.md)及随包的 `Notices`。自有代码、第三方程序、品牌和可选模型各有适用条款。公开资料以本页和各次发行附件列出的实际内容为准。
+[配置、权限与停用](guide/MCP.md) · [隐私说明](guide/Privacy.md)
+
+</details>
+
+<a name="compare"></a>
+
+## 拾景和你正在用的工具，怎么选？
+
+**如果你的素材已经在硬盘里，最费时间的是挑出能用的模型、查齐贴图，再把它们送进工程，建议先试拾景。** 如果你主要做团队审片、版本管理或在特定软件内布景，下面这些工具也各有长处。
+
+| 工具 | 适合它的任务 | 拾景能帮你做什么 |
+| --- | --- | --- |
+| [Connecter Suite](https://connecterapp.com/) | 在 3ds Max、UE、Blender 等多款宿主之间管理 3D 素材，支持本地 AI 标注和 MCP。 | 想要免费开源的 Windows 桌面工作流，可以直接检查拾景的读取器、MCP 权限和两个插件的实现。 |
+| [Eagle](https://en.eagle.cool/) | 从网页收集灵感，用颜色、描述和相似图片找参考。 | 从参考图继续找模型，用真实尺寸筛选，再对比网格和材质槽。 |
+| [Kstudio Project Manager](https://3d-kstudio.com/product/project-manager/) | 在 3ds Max 里管理模型、材质与灯光，查找相似素材、批量重连贴图。 | 在打开宿主之前检查不同来源的静态模型，按需要交给 UE 或 Blender。 |
+| [Adobe Bridge](https://www.adobe.com/products/bridge.html) | 批量编辑元数据，用集合、筛选和元数据搜索整理创意文件。 | 想知道某张贴图改动会影响哪些已知模型，可以沿引用关系反查。 |
+| [Perforce P4 DAM](https://www.perforce.com/products/p4/p4-dam) | 在 P4 版本管理基础上进行团队审阅、标注和动画检查。 | 个人创作者可以直接链接本机文件夹，先完成选材和依赖核对，无需搭建版本服务器。 |
+| [Anchorpoint](https://www.anchorpoint.app/) | 用 Git 管理美术和游戏工程版本，协调大文件锁定。 | 用拾景挑出本次工程所需的原件和依赖，再交给团队已有的版本管理流程。 |
+
+<details>
+<summary>再看 10 款工具 · 灵感收集、图库管理、场景搭建与资产获取</summary>
+
+| 工具 | 适合它的任务 | 拾景能帮你做什么 |
+| --- | --- | --- |
+| [Billfish](https://www.billfish.cn/) | 从网页收集素材，整理灵感，以图搜图。 | 用参考图找候选，再核对模型单位、尺寸和缺件。 |
+| [Pixcall](https://pixcall.com/) | 在多台设备之间同步素材库，支持云端和移动存储。 | 优先在本机按授权范围跨库查找，合并选材。 |
+| [PureRef](https://www.pureref.com/handbook/) | 把多张参考图放在同一块画板上推敲构图和气氛。 | 根据定下来的参考图寻找本地模型，保存方案与备选。 |
+| [digiKam](https://www.digikam.org/about/) | 管理摄影图库、RAW 文件和照片元数据。 | 做材质时可分通道查看贴图，检查法线和平铺接缝。 |
+| [XnView MP](https://www.xnview.com/en/xnviewmp/) | 浏览、编辑、转换多种图片格式。 | 把图像放回模型和材质的上下文里，检查配套关系。 |
+| [Polygonflow Dash](https://www.polygonflow.io/) | 在 UE5 内跨工程浏览资产、散布物件和搭建场景。 | 在工程外先按实测尺寸和面数比较候选，再决定导入什么。 |
+| [UE Content Browser](https://dev.epicgames.com/documentation/en-us/unreal-engine/content-browser-in-unreal-engine) | 在 Unreal 工程里组织、筛选和使用原生资产。 | 将工程外的参考图、源模型与获准的 UE 资产放进同一套选材流程。 |
+| [ResourceSpace](https://www.resourcespace.com/) | 开源的团队数字资产管理，强调元数据、检索和工作流。 | 优先在 Windows 本机查看三维模型、检查贴图和导出依赖。 |
+| [Fab](https://dev.epicgames.com/documentation/en-us/fab/fab-documentation) | 从市场查找并获取可用于不同引擎的资产。 | 下载后把已获许可的素材与自己的作品一起管理，保留来源记录。 |
+| [Chaos Cosmos](https://www.chaos.com/cosmos) | 为可视化项目挑选 Chaos 生态中的成品 3D 资产。 | 从自建目录和不同来源的已有文件里做选择。 |
+
+</details>
+
+*产品名链接到官方页面或文档。表格按使用场景选取代表性工具，不作性能排名。功能随版本、套餐和插件而异，未列出的能力不代表不支持。*
+
+## 从桌面到插件，源码都在这里
+
+**拾景桌面免费使用。** 桌面、MCP、读取器、本机推理适配器和自研 UE 插件代码采用 [Apache-2.0](LICENSE)。Blender 插件单独采用 [GPL-3.0-or-later](integrations/Blender/shijing_bridge/COPYING)。[品牌与展示图](guide/Notices/Brand.md)、第三方依赖、宿主和可选模型分别适用各自条款。
+
+拾景用 C# 和 Avalonia 构建桌面，资料库保存在本机 SQLite 中。打开模型时，独立进程按需读取获准的主件和配套文件。想看一张贴图是怎样被找到、核对或拒绝的，可以从[配套文件读取逻辑](desktop/Adapters/Formats/CompanionReads.cs)读起。
+
+| 想了解 | 从源码看 |
+| --- | --- |
+| 桌面和数据 | [C# / .NET 10 与 Avalonia](desktop/Avalonia) · [SQLite 存储](desktop/Storage) · [业务模块](desktop/Modules) |
+| 模型如何进入视口 | [独立场景读取进程](desktop/SceneWorker) · [格式适配](desktop/Adapters/Formats) · [三维材质视口](desktop/Avalonia/MaterialViewport.cs) |
+| AI 能访问什么 | [MCP 服务](desktop/Mcp) · [本地检索](desktop/Modules/Search) · [可选 Python 编码器](tools/native_encoder.py) |
+| 工程如何接收资产 | [UE 项目插件](integrations/UnrealEngine/ShijingBridge/README.md) · [Blender 插件](integrations/Blender/shijing_bridge/__init__.py) |
+
+[下载完整源码](https://github.com/sheeepa/Shijing/releases/download/v1.0.0-preview.1/Shijing-1.0.0-Source.zip) · [从源码构建](BUILD.md) · [依赖清单](DEPENDENCIES.md) · [校验工具](verify_preview.py) · [使用与转发条款](TERMS.md)
+
+## 带一个真实的选材难题来
+
+**1.0 正在公开试用。** 欢迎拿一份你熟悉的素材包，走一遍「查找 → 检查 → 导出」。哪一步替你省了时间？哪一步还得回到资源管理器？如果搜错了，告诉我们你用的查找方式、期待的结果和实际看到的内容。请隐去私人路径，不要上传未获授权的素材或工程。
+
+[反馈搜索结果](https://github.com/sheeepa/Shijing/issues/new?template=02-search.md) · [报告问题或提建议](https://github.com/sheeepa/Shijing/issues/new/choose) · [参与贡献](CONTRIBUTING.md) · [安全联系](SECURITY.md)
