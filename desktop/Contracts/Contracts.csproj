@@ -2,8 +2,8 @@
   <PropertyGroup>
     <Version>1.0.0</Version>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Shijing.Contracts</RootNamespace>
-    <AssemblyName>Shijing.Contracts</AssemblyName>
+    <RootNamespace>SceneTrove.Contracts</RootNamespace>
+    <AssemblyName>SceneTrove.Contracts</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

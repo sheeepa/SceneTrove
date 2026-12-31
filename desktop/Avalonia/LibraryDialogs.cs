@@ -1,12 +1,12 @@
 using Avalonia.Controls;
 using Avalonia.Media;
-using Shijing.Contracts;
-using Shijing.Presentation;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.Contracts;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed partial class LibraryDialogs(Window owner, StudioShell model)
 {
@@ -230,7 +230,7 @@ internal sealed partial class LibraryDialogs(Window owner, StudioShell model)
         byte[]? bytes = null;
         if(supplied!=null)
         {
-            if(similar)throw new Shijing.Kernel.ReadFailure("invalid_input");
+            if(similar)throw new SceneTrove.Kernel.ReadFailure("invalid_input");
             bytes=await supplied();
         }
         else if (!similar)
@@ -271,7 +271,7 @@ internal sealed partial class LibraryDialogs(Window owner, StudioShell model)
             var e = list[(choice - 1) / 2];
             await Desk.SetExtensionAsync(e.Id,e.Generation,choice % 2 == 0 ? "remove" : e.Enabled ? "disable" : "enable");
         }
-        else if (choice == 0 && await FileAsync(owner,L.Inspect,"*.json","*.sjcheck") is {} path)
+        else if (choice == 0 && await FileAsync(owner,L.Inspect,"*.json","*.stcheck") is {} path)
         {
             var item = await Desk.PreviewExtensionAsync(path);
             var label = $"{item.Id}   v{item.Version}\n{item.Publisher}\n" +

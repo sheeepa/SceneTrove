@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-namespace Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+namespace SceneTrove.Modules.Search.Contracts;
 
 public sealed record VectorScope(string LibraryId, string Epoch, string Catalog)
 {

@@ -1,7 +1,7 @@
 // Build against the actual published business assembly. No fixtures, credentials or data folders.
-using Shijing.Modules.Catalog.Domain;
-using Shijing.Modules.Validation.Domain;
-using Shijing.Modules.Search.Domain;
+using SceneTrove.Modules.Catalog.Domain;
+using SceneTrove.Modules.Validation.Domain;
+using SceneTrove.Modules.Search.Domain;
 
 static void Check(bool ok, string name)
 {

@@ -1,7 +1,7 @@
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.Modules.Search.Contracts;
+namespace SceneTrove.Modules.Search.Contracts;
 
 public sealed record SearchCondition(string Test, string? Value, decimal? Number, string? Unit, string? Field,
     SearchCondition[] Children);

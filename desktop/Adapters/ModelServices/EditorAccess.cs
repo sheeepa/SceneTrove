@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Models.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Models.Contracts;
 
-namespace Shijing.Adapters.Models;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class LocalModelKit : IForegroundAccess
 {

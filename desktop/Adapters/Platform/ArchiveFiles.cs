@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 // Leases do not follow links and never grant file access based solely on a string prefix.
 internal static class ArchiveFiles

@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Library.Domain;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Library.Domain;
 
 public static class FolderScope
 {

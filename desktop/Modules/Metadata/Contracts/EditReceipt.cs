@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Metadata.Contracts;
+namespace SceneTrove.Modules.Metadata.Contracts;
 
 // A label is for display only. The desktop assigns the principal, restricted to one library.
 public sealed record EditOwner(string Id,string Label);

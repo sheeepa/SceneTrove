@@ -1,10 +1,10 @@
 using System.Text.Json;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using static Shijing.UseCases.OrganizationMapping;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using static SceneTrove.UseCases.OrganizationMapping;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 internal sealed class OrganizationEdits(OrganizationAccess access, IMetadataRules rules, TimeProvider clock,ICommonMetadata? common=null)
 {

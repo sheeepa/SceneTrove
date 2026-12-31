@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record CommonFields(string Product,string[] Tags,string? Description=null,string? Author=null,
     string? Vendor=null,string? Source=null,string? License=null,string? Evidence=null,

@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record IsolatedTarget(string TargetId,string State,string Reason,string? Descriptor=null,
     string? Identity=null,string? Name=null,string? Engine=null,string? Hash=null,string? Content=null,

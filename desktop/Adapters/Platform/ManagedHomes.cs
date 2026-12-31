@@ -1,14 +1,14 @@
 using System.Text;
 using System.Text.Json;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 public sealed class ManagedHomes(string program, string account,string? protectedApp=null) : ILibraryHomes
 {
-    public const string Marker = "Shijing.Managed1";
+    public const string Marker = "SceneTrove.Managed1";
     sealed record Location(string Folder,string Id);
-    string Pointer => Path.Combine(account,"Shijing","Studio","current.json");
+    string Pointer => Path.Combine(account,"SceneTrove","Studio","current.json");
     public string DefaultParent => program;
 
     public LibraryChoice? Current()

@@ -2,10 +2,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ProjectDelivery
 {
@@ -19,12 +19,12 @@ internal sealed partial class ProjectDelivery
 
     async Task<(Observation Data,string Target)> ReadEngineAsync(FileInfo report,ProjectScope source,CancellationToken ct)
     {
-        if(report.Directory is not {Parent:{Name:"Shijing",Parent:{Name:"Saved",Parent:{} project}}} directory ||
+        if(report.Directory is not {Parent:{Name:"SceneTrove",Parent:{Name:"Saved",Parent:{} project}}} directory ||
             report.Name!="reopened.json" || !Guid.TryParseExact(directory.Name,"N",out _) ||
             source.Inputs.Length!=2 || source.Inputs.Count(i=>i.Format=="fbx")!=1 ||
             source.Inputs.Count(i=>i.Format=="png")!=1)throw Unavailable();
         using var root=new ArchiveFiles.Folder(project.FullName);
-        var key=$"Saved/Shijing/{directory.Name}/reopened.json";
+        var key=$"Saved/SceneTrove/{directory.Name}/reopened.json";
         var bytes=root.Small(key,65536);
         ReopenedProject value;
         try {value=JsonSerializer.Deserialize<ReopenedProject>(bytes,Wire)??throw Unavailable();}
@@ -46,7 +46,7 @@ internal sealed partial class ProjectDelivery
         }
         Validate(value.Mesh,"fbx");
         Validate(value.Texture,"png");
-        string folder="SJ_"+value.Mesh.Sha256[..12]+value.Texture.Sha256[..12];
+        string folder="ST_"+value.Mesh.Sha256[..12]+value.Texture.Sha256[..12];
         string material="M_"+value.Mesh.Name;
         if(value.Folder!="/Game/"+folder || value.Material!=material ||
             material.Equals(value.Texture.Name,StringComparison.OrdinalIgnoreCase))throw Stale();

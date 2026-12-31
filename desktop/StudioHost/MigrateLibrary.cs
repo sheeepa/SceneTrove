@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 /// <summary>Explicit preview, new library only, atomic publication after a closed-library recheck.</summary>
 public sealed class MigrateLibrary(string workerPath, string expectedSha256, IPreviewEncoder encoder,

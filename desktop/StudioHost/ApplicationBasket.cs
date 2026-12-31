@@ -1,11 +1,11 @@
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Selection.Domain;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Selection.Domain;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // The account owns one basket. Each session supplies a fresh projection of the references it can resolve.
 internal sealed partial class ApplicationBasket : IDisposable
@@ -22,7 +22,7 @@ internal sealed partial class ApplicationBasket : IDisposable
         this.session=session;
         this.scope=scope;
         this.roots=roots;
-        string root=FileIdentity.Plain(Path.Combine(account,"Shijing","Studio"),true);
+        string root=FileIdentity.Plain(Path.Combine(account,"SceneTrove","Studio"),true);
         if (new LocalSources().Overlaps(root,session.Home)) throw new ReadFailure("overlap");
         Directory.CreateDirectory(root);
         directory=new ArchiveFiles.Folder(root);
@@ -51,7 +51,7 @@ internal sealed partial class ApplicationBasket : IDisposable
                 if(lease.Length<header.Length) throw new ReadFailure("invalid_record");
                 lease.ReadExactly(header);
                 if(!header[..16].SequenceEqual("SQLite format 3\0"u8) ||
-                    System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(header[68..])!=1397375537)
+                    System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(header[68..])!=1398030897)
                     throw new ReadFailure("invalid_record");
             }
             store=new BasketStore(file,fresh);

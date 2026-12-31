@@ -1,8 +1,8 @@
-using Shijing.Adapters.Platform;
+using SceneTrove.Adapters.Platform;
 using System.Diagnostics;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+namespace SceneTrove.Adapters.Models;
 
 // Only the trusted program's embedded worker is sent down the bootstrap pipe.
 // No path, environment, interpreter option or script originates in a query.
@@ -44,8 +44,8 @@ internal sealed class ModelWorker : IDisposable
         env["NUMEXPR_NUM_THREADS"] = env["OPENBLAS_NUM_THREADS"] = "1";
         if (accelerator != null)
         {
-            env["SHIJING_ACCELERATOR"] = accelerator;
-            env["SHIJING_BUILD_DTYPE"] = "fp32";
+            env["SCENETROVE_ACCELERATOR"] = accelerator;
+            env["SCENETROVE_BUILD_DTYPE"] = "fp32";
         }
         scratch = ModelFiles.PinDirectory(temp);
         try

@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Catalog.Contracts;
+namespace SceneTrove.Modules.Catalog.Contracts;
 
 /// <summary>Evidence for one already authorized file. Key is relative to the selected root.</summary>
 public sealed record FormatFile(string Key, long Bytes, string Sha256);

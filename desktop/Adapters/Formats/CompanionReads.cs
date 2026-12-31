@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using static Shijing.Adapters.Formats.FormatInputs;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using static SceneTrove.Adapters.Formats.FormatInputs;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 internal sealed class CompanionReads(FormatFile primary, IFormatInputs inputs,FormatDependency[]? allowed=null)
 {

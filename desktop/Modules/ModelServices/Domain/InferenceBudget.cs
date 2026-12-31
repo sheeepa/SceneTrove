@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Models.Domain;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Models.Domain;
 
 public static class InferenceBudget
 {

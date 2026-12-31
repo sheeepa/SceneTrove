@@ -2,11 +2,11 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed record MigrateIdentity(string Owner, bool Backup, string FileId, long Bytes, string Sha256);
 
@@ -156,7 +156,7 @@ internal sealed class MigrateSource : IDisposable
             throw new ReadFailure("storage_budget");
         using var hold = FileIdentity.DirectoryHandle(temp);
         FileIdentity.Inspect(hold, temp, true);
-        var name = Path.Combine(temp, "shijing-v15-" + Guid.NewGuid().ToString("N") + ".sqlite");
+        var name = Path.Combine(temp, "scenetrove-v15-" + Guid.NewGuid().ToString("N") + ".sqlite");
         string? fileId = null;
         try
         {

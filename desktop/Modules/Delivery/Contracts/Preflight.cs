@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Delivery.Contracts;
+namespace SceneTrove.Modules.Delivery.Contracts;
 
 // Keys are logical destinations. Only a receiving application can turn them into real host objects.
 public sealed record ProjectTarget(string Project,string Session,string Host,string Version,string Name,

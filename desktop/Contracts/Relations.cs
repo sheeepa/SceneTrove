@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public sealed record PeerKey(string AssetId,string Revision);
 public sealed record RelatedAsset(Asset? Item,string Kind,string Role,bool Preferred,string Label);
 public sealed record AssetHistory(string Revision,string? Bytes,string Status,string Format,string Reason,bool Known,bool SameMain,bool SameInputs);

@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Numerics;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 public sealed class StaticMesh
 {
@@ -38,7 +38,7 @@ public sealed class StaticMesh
 
     public StaticMesh(byte[] data,CancellationToken ct)
     {
-        Require(data.Length is >=16 and <=(48<<20) && data.AsSpan(0,4).SequenceEqual("SJV1"u8));
+        Require(data.Length is >=16 and <=(48<<20) && data.AsSpan(0,4).SequenceEqual("STV1"u8));
         int pos=4;
         int Int()
         {

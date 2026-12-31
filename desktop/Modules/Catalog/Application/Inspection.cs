@@ -1,9 +1,9 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.Modules.Catalog.Application;
+namespace SceneTrove.Modules.Catalog.Application;
 
 public sealed class Inspection(IFormatInspector inspector,IInputFactory factory,IManagedCatalog catalog,ISourceFiles files)
 {

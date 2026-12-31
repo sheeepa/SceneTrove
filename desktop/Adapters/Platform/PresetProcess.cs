@@ -1,10 +1,10 @@
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Text.Json;
-using Shijing.Kernel;
-using Shijing.Modules.Validation.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Validation.Contracts;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 public static class PresetProcess
 {
@@ -34,7 +34,7 @@ public static class PresetProcess
     {
         if(!OperatingSystem.IsWindows()) throw new ReadFailure("platform_unverified");
         var root=FileIdentity.Plain(AppContext.BaseDirectory);
-        string exe=Path.Combine(root,"Shijing.PresetWorker.exe");
+        string exe=Path.Combine(root,"SceneTrove.PresetWorker.exe");
         using var pin=File.OpenHandle(exe);
         using var dll=File.OpenHandle(Path.ChangeExtension(exe,".dll"));
         FileIdentity.Inspect(pin,exe,false);

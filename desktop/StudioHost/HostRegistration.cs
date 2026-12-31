@@ -1,11 +1,11 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed record SessionBinding(HostSession Endpoint,long ExpiresUtc);
 
@@ -14,7 +14,7 @@ internal sealed record SessionBinding(HostSession Endpoint,long ExpiresUtc);
 internal sealed record HostRegistration(string Directory,string RootId,HostSession Endpoint,
     Identity Marker,string DescriptorSha)
 {
-    const string Prefix="ShijingSession-";
+    const string Prefix="SceneTroveSession-";
     const string Descriptor="session.json";
     static readonly JsonSerializerOptions Json=new()
     {

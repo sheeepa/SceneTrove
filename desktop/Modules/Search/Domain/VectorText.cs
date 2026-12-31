@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-namespace Shijing.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Domain;
 
 public static class VectorText
 {

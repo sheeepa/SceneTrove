@@ -1,11 +1,11 @@
 using Avalonia.Controls;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed class ModelDialogs(Window owner,StudioShell shell)
 {
@@ -100,7 +100,7 @@ internal sealed class ModelDialogs(Window owner,StudioShell shell)
                     "reuse"=>await FolderAsync(owner,Say("选择 Components 下启用的组件子目录","Select an active subfolder under Components")),
                     "native"=>await FolderAsync(owner,Say("选择含 config.json 和 model.safetensors 的已核验目录",
                         "Choose a verified folder containing config.json and model.safetensors")),
-                    _=>await FileAsync(owner,shell.L.Models,"*.sjpack","*.sjmodel")
+                    _=>await FileAsync(owner,shell.L.Models,"*.stpack","*.stmodel")
                 };
                 if (file==null)return;
                 var offer=await Models.InspectAsync(file,default);

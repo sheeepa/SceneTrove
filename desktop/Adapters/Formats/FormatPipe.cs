@@ -1,11 +1,11 @@
 using System.Buffers.Binary;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Kernel;
-using Shijing.ApplicationContracts;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 internal sealed record WorkerFacts(string Status, string Format, string Kind, string Version, string Unit,
     string Basis, int?[] XyzMm, double[]? Raw, uint? Triangles, uint? Instances, uint? Slots, uint? Lods,

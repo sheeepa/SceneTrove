@@ -1,7 +1,7 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 using System.Text;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 public sealed partial class Workspace
 {

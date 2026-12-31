@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record Choice(string EntryId, string? AssetId, bool Chosen, string Note);
 public sealed record Scene(string SceneId, string Title, string Note, string Revision, Choice[] Entries,bool ProjectFile=false);

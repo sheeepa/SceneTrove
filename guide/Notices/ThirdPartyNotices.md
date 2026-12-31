@@ -20,9 +20,9 @@
 
 本机安装器使用 WiX 4.0.6 标准安装引擎。请随同分发 Notices/WiX/MS-RL.txt。Microsoft .NET 运行文件及其附属组件分别受原发布者条款约束。使用或转发前请核对 Notices/DotNet/LICENSE.txt、ThirdPartyNotices.txt 和对应的 Microsoft 许可。应用图标按 Notices/Brand.md 单独管理。系统字体由 Windows 提供。
 
-# Shijing · Third-party software and sources
+# SceneTrove · Third-party software and sources
 
-Shijing’s original code is provided under Apache License 2.0. See Notices/NOTICE and Notices/LICENSE. The brand and official artwork are addressed separately in Notices/Brand.md. Third-party software, user-selected models and artwork retain their own terms.
+SceneTrove’s original code is provided under Apache License 2.0. See Notices/NOTICE and Notices/LICENSE. The brand and official artwork are addressed separately in Notices/Brand.md. Third-party software, user-selected models and artwork retain their own terms.
 
 ## Windows x64 application
 

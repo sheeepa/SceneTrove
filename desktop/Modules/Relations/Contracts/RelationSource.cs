@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Relations.Contracts;
+namespace SceneTrove.Modules.Relations.Contracts;
 
 // Keys are slash-separated within the source. TargetKey is normalized relative to that source.
 // UE keys retain their mount (e.g. /Game/...). Unavailable or restricted nodes must not be projected.

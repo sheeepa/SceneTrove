@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Shijing.PresetWorker</RootNamespace>
-    <AssemblyName>Shijing.PresetWorker</AssemblyName>
+    <RootNamespace>SceneTrove.PresetWorker</RootNamespace>
+    <AssemblyName>SceneTrove.PresetWorker</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

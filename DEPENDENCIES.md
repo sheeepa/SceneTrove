@@ -1,6 +1,6 @@
 # 源码与依赖 / Source and dependencies
 
-[Apache License 2.0](LICENSE) 与 [NOTICE](NOTICE) 适用于桌面和 UE 自研代码。同一仓库中的 Blender 插件位于 `integrations/Blender/shijing_bridge/`，单独适用 GPL-3.0-or-later。品牌、界面展示图、第三方运行组件、宿主及外部模型分别适用其本身的条款。自行构建或分发前请核对[使用与转发说明](TERMS.md)及[品牌说明](guide/Notices/Brand.md)。
+[Apache License 2.0](LICENSE) 与 [NOTICE](NOTICE) 适用于桌面和 UE 自研代码。同一仓库中的 Blender 插件位于 `integrations/Blender/scenetrove_bridge/`，单独适用 GPL-3.0-or-later。品牌、界面展示图、第三方运行组件、宿主及外部模型分别适用其本身的条款。自行构建或分发前请核对[使用与转发说明](TERMS.md)及[品牌说明](guide/Notices/Brand.md)。
 
 | 位置 | 内容 |
 | --- | --- |
@@ -25,4 +25,4 @@
 
 The Apache License covers original desktop and UE code. Names, logos, screenshots, third-party packages, external models and host software have separate terms. Check the linked notices and brand policy. The application comprises the C# desktop and MCP entry point, business modules and adapters, an isolated preset worker, a managed scene and format reader and an embedded local Python adapter. Managed dependencies are pinned per project. The published inventory describes the branded downloads. Review dependencies and notices again when redistributing a modified build.
 
-The Blender add-on lives in this repository at `integrations/Blender/shijing_bridge/` under GPL-3.0-or-later. The installation ZIP contains exactly those files. The desktop communicates through files and can be built without it. The optional ShijingBridge editor plug-in is provided as Apache-2.0 source under `integrations/UnrealEngine/ShijingBridge` and as a separate ZIP. It requires a separately licensed Unreal Engine installation. The code license excludes Epic technology and trademarks.
+The Blender add-on lives in this repository at `integrations/Blender/scenetrove_bridge/` under GPL-3.0-or-later. The installation ZIP contains exactly those files. The desktop communicates through files and can be built without it. The optional SceneTroveBridge editor plug-in is provided as Apache-2.0 source under `integrations/UnrealEngine/SceneTroveBridge` and as a separate ZIP. It requires a separately licensed Unreal Engine installation. The code license excludes Epic technology and trademarks.

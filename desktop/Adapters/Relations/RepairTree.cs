@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.Adapters.Relations;
+namespace SceneTrove.Adapters.Relations;
 
 // Validate the exact tree including intermediate directories, volume, file identities and content.
 // The proof deliberately excludes the top-level location so a checked no-replace move preserves it.

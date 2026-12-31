@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Domain;
 
 public enum Visibility { Included, Excluded, Unknown, TooTall }
 

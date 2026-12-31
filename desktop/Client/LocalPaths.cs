@@ -1,4 +1,4 @@
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 internal static class LocalPaths
 {

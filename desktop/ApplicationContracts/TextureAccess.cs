@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.ApplicationContracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.ApplicationContracts;
 
 public enum TextureChannel { Color, Rgb, Red, Green, Blue, Alpha, Normal, Orm, Occlusion, Roughness, Metallic }
 public enum TextureSpace { Auto, Srgb, Linear }

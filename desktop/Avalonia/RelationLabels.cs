@@ -1,6 +1,6 @@
-using static Shijing.Studio.Language;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class RelationWindow
 {

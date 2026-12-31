@@ -1,7 +1,7 @@
-global using static Shijing.Client.ClientText;
+global using static SceneTrove.Client.ClientText;
 using System.Globalization;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 /// Only program-owned literals are keys. User text, paths, names and model results
 /// are arguments. They must never be looked up or rewritten.
@@ -22,7 +22,7 @@ internal static class ClientText
         ["组件清单已变化。"]="The component manifest has changed.",
         ["组件大小与清单不一致。"]="The file size differs from the manifest.",
         ["组件内容损坏，未激活。"]="Damaged component. It has not been activated.",
-        ["请选择 .sjpack 离线组件包。"]="Choose a local .sjpack file.",
+        ["请选择 .stpack 离线组件包。"]="Choose a local .stpack file.",
         ["组件包大小异常。"]="Unexpected package size.",
         ["组件包没有清单。"]="The package has no manifest.",
         ["组件文件集合与清单不一致。"]="The package contents differ from the manifest.",

@@ -1,7 +1,7 @@
 using System.Text;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 // The source is explicitly chosen, read-only and untrusted. Never link to it,
 // execute old code or copy database files along with a component.

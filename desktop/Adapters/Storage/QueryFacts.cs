@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Do not read thumbnails, UE package metadata or historical observations into a search page.
 public sealed record QueryFact(string Format,int? WidthMm,int? DepthMm,ImageSwatch? Swatch,FormatDependency[] Inputs);

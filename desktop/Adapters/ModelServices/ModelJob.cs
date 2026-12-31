@@ -1,8 +1,8 @@
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-namespace Shijing.Adapters.Models;
+namespace SceneTrove.Adapters.Models;
 
 internal static class ModelJob
 {

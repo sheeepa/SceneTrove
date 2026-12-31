@@ -1,11 +1,11 @@
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Search.Domain;
-using static Shijing.Modules.Search.Domain.RankingFormula;
-namespace Shijing.Modules.Search.Application;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Search.Domain;
+using static SceneTrove.Modules.Search.Domain.RankingFormula;
+namespace SceneTrove.Modules.Search.Application;
 
 public sealed partial class VectorSearch
 {

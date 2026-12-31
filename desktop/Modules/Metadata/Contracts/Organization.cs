@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Metadata.Contracts;
+namespace SceneTrove.Modules.Metadata.Contracts;
 
 public sealed record AliasEntry(string Tag, string Alias);
 public sealed record TypedField(string Name, string Kind, string? Text, decimal? Number, string? Unit, string[] Choices);

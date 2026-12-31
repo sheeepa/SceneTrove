@@ -1,14 +1,14 @@
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Formats;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Adapters.Storage;
-using Shijing.Adapters.Textures;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Domain;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Formats;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Adapters.Textures;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Domain;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class ModelViewer(LibraryScope scope,CatalogStore catalog,ModelCovers covers,
     IViewportReader reader,LocalSources disk,MaterialReader? materials) : IModelViewer,IAsyncDisposable

@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record ProjectPlugin(string Name,bool Enabled);
 public sealed record PackagePart(string Extension,string Bytes,string Digest);

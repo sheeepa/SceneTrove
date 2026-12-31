@@ -1,11 +1,11 @@
 using Avalonia.Controls;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class StudioWindow
 {
@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
             "installed-layout"=>Say("安装版目录","Installed layout"),
             _=>Say("本机体验","Local build")
         };
-        var panel=Stack(Text("Shijing   "+info.Version+"   ·   "+mode),
+        var panel=Stack(Text("SceneTrove   "+info.Version+"   ·   "+mode),
             Text($"{info.Runtime}     {info.Architecture}     "+Say($"资料库格式 {info.LibraryFormat}",$"Library format {info.LibraryFormat}"),true),
             Text(WindowsLayout.Stable(info.Version)
                 ? Say("请在 Windows 文件属性中核验发行者和数字签名。公开更新已关闭，不会联网检查或下载。",

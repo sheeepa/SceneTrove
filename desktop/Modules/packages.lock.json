@@ -2,13 +2,13 @@
   "version": 1,
   "dependencies": {
     "net10.0": {
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       },
-      "Shijing.ModuleContracts": {
+      "SceneTrove.ModuleContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       }
     }

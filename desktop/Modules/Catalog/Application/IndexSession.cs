@@ -1,9 +1,9 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.Modules.Catalog.Application;
+namespace SceneTrove.Modules.Catalog.Application;
 
 // A scan owns an enumerator and a persisted lease. Each call advances one bounded batch.
 // Never remove an old catalog because a root became unavailable halfway through enumeration.

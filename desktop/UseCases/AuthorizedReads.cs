@@ -1,12 +1,12 @@
 using System.Text;
 using System.Text.Json;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 // One instance per approved connection. Tool output is projected from an explicit allowlist.
 public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope scope, ICatalogReader catalog,

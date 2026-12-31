@@ -3,11 +3,11 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Search.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 // Only the standalone legacy adapter uses local heads. Managed and secondary reads use the catalog decision.
 public sealed partial class SqliteVectorStore(string home, string libraryId,IIndexPublication? publication=null) : IVectorStore

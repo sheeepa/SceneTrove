@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Validation.Domain;
+namespace SceneTrove.Modules.Validation.Domain;
 
 /// <summary>Numeric values keep their original units. Missing is distinct from zero.</summary>
 public static class NumericCheck

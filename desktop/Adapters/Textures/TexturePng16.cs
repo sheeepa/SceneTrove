@@ -2,10 +2,10 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.IO.Hashing;
 using Hjg.Pngcs;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 // The codec handles row filtering. Check framing and the expanded byte limit separately.
 internal static class TexturePng16

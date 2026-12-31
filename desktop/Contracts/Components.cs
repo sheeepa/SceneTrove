@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public enum PackStatus { Missing, Disabled, Registered, Damaged }
 public enum PackAction { Install, Verify, Disable, Enable, Copy }

@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Modules.Library.Application;
+namespace SceneTrove.Modules.Library.Application;
 
 // A grant is for exactly one instance, source epoch and set of pack generations.
 // A local view reuses the application's own permissions instead of impersonating a peer.

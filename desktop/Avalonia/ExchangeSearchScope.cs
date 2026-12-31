@@ -3,11 +3,11 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed partial class ExchangeSearchWindow
 {

@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Text;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 // This preference stores only one UI language code. No library or search state lives here.
 public static class LanguageSettings
 {
-    static string Parent(string account)=>Path.Combine(account,"Shijing","Preferences");
+    static string Parent(string account)=>Path.Combine(account,"SceneTrove","Preferences");
     public static bool Read(string account)
     {
         bool fallback=CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="en";

@@ -6,7 +6,7 @@
 
 ## 本机保存什么
 
-- 应用用户数据下的 Shijing / Studio / Basket.sqlite 保存选材引用、顺序、操作范围摘要、回执和已批准的客户端标识与显示名。它不保存图片、原件路径或连接密钥。关闭库和撤销授权后，旧引用与操作历史仍在本机，需重新核权。单库备份不包含应用全局选材篮。
+- 应用用户数据下的 SceneTrove / Studio / Basket.sqlite 保存选材引用、顺序、操作范围摘要、回执和已批准的客户端标识与显示名。它不保存图片、原件路径或连接密钥。关闭库和撤销授权后，旧引用与操作历史仍在本机，需重新核权。单库备份不包含应用全局选材篮。
 - 资料库中的 Catalog 保存目录、缩略图、文件修订、人工更正、标签、备注、选材、来源记录、任务与操作历史。它们可能包含文件名、本机路径或商业信息。
 - 每库每天首次变更触发一次本地备份，默认保留七份。在「备份资料库」里可以调整或关闭自动备份。备份包含来源记录和手选封面。即使已解除链接，历史副本也可能保留这些信息。
 - Backups 中的数据库备份与手动生成的归档、RepairCopies 中的修复副本各有自己的范围。数据库备份不包含外部原件、模型或全部工作副本。另行备份这些资料。迁移时保留旧库，按需重新批准来源。
@@ -30,15 +30,15 @@ CSV 和 JSON 整理资料以明文保存在你指定的本机位置。内容可�
 
 获准客户端可以收到查询结果、物件名称和已知属性。外部客户端可能保存这些信息，或把问题、结果及图片发送到云端。撤销只能阻止后续访问，无法收回已经返回的数据。请在批准前核实客户约定、资产许可和客户端的数据处理方式。
 
-# Shijing · Local data and privacy
+# SceneTrove · Local data and privacy
 
-## What Shijing reads
+## What SceneTrove reads
 
-You choose the linked directories and files. Shijing reads selected assets, previews, format information and required companion files. Change detection checks the configured roots. Unlinking a source leaves originals in place. Cross-library searches read only the approved scope of the selected closed library.
+You choose the linked directories and files. SceneTrove reads selected assets, previews, format information and required companion files. Change detection checks the configured roots. Unlinking a source leaves originals in place. Cross-library searches read only the approved scope of the selected closed library.
 
 ## What stays on this computer
 
-- Shijing / Studio / Basket.sqlite in application data stores ordered references, scope digests, receipts and approved client IDs and labels. It contains no images, source paths or session keys. References and operation history remain local after closure or revocation and need fresh access checks. Library backups exclude the shared basket.
+- SceneTrove / Studio / Basket.sqlite in application data stores ordered references, scope digests, receipts and approved client IDs and labels. It contains no images, source paths or session keys. References and operation history remain local after closure or revocation and need fresh access checks. Library backups exclude the shared basket.
 - Catalog stores the inventory, thumbnails, revisions, corrections, tags, notes, selections, provenance, tasks and operation history. These may include filenames, local paths or confidential information.
 - The first change of the day creates a local backup for that library. Seven are kept by default. Adjust or disable automatic backups in Back up library. Backups include source records and custom covers. Existing copies can retain them after a source is unlinked.
 - Database backups in Backups, user-created archives and repair copies in RepairCopies have separate scopes. Back up external originals, models and working copies separately. Keep the old library during migration and review source permissions.
@@ -64,15 +64,15 @@ Approved clients can receive search results, asset names and known attributes. A
 
 ## 宿主交换 / Host exchange
 
-配对时授权的参考图仅供本次连接检索，客户端不能获得参考图字节。工程历史查询不返回本机工程路径。归档包含所选原件、相对文件名、资料库与修订标识、许可摘要和校验表。独立 Blender 资产文件及其相邻的 .blend.shijing 文件夹可保存对象名、操作号、来源标识、原件副本、历史状态和文件摘要。登记重开回执时仅读取用户所选报告和对应本机工程，核对后在库中记录历史使用。请勿随意分享归档、工程或回执。移除程序不会删除这些文件。
+配对时授权的参考图仅供本次连接检索，客户端不能获得参考图字节。工程历史查询不返回本机工程路径。归档包含所选原件、相对文件名、资料库与修订标识、许可摘要和校验表。独立 Blender 资产文件及其相邻的 .blend.scenetrove 文件夹可保存对象名、操作号、来源标识、原件副本、历史状态和文件摘要。登记重开回执时仅读取用户所选报告和对应本机工程，核对后在库中记录历史使用。请勿随意分享归档、工程或回执。移除程序不会删除这些文件。
 
-A reference approved in the desktop stays in the current connection and is not sent to the client. Historical usage responses omit local project paths. Archives include selected originals, relative names, library and revision identifiers, rights digests and checksums. The dedicated Blender file and adjacent .blend.shijing folder can contain source copies, object names, identifiers, receipts and hashes. Recording a reopen receipt reads the selected report and corresponding local file, then records a historical use in the library. Review them before sharing. Removing the application leaves these files in place.
+A reference approved in the desktop stays in the current connection and is not sent to the client. Historical usage responses omit local project paths. Archives include selected originals, relative names, library and revision identifiers, rights digests and checksums. The dedicated Blender file and adjacent .blend.scenetrove folder can contain source copies, object names, identifiers, receipts and hashes. Recording a reopen receipt reads the selected report and corresponding local file, then records a historical use in the library. Review them before sharing. Removing the application leaves these files in place.
 
 ## UE 工程本机记录 / Local UE project records
 
-在获准的新工程启用插件并确认导入时，Saved/Shijing 会保存本机目标路径、操作号、会话标识、资产与许可摘要、版本和原生包摘要。插件在重开核实后保存报告。主动回库会保留所选网格与材质、贴图的副本。回执包含工程路径，请与工程一同保护。拾景核对后保存工程身份摘要与历史使用信息。重新配对不会恢复原工程的写入授权。
+在获准的新工程启用插件并确认导入时，Saved/SceneTrove 会保存本机目标路径、操作号、会话标识、资产与许可摘要、版本和原生包摘要。插件在重开核实后保存报告。主动回库会保留所选网格与材质、贴图的副本。回执包含工程路径，请与工程一同保护。拾景核对后保存工程身份摘要与历史使用信息。重新配对不会恢复原工程的写入授权。
 
-The project-local adapter records the target path, operation and session identifiers, input revisions, permission and file digests under Saved/Shijing. A new session checks the objects before creating the reopen report. An explicitly requested return preserves copies of the mesh, material and texture. Protect these files with the project. The library records a project identity digest and historical usage. Reconnecting cannot restore a prior approval.
+The project-local adapter records the target path, operation and session identifiers, input revisions, permission and file digests under Saved/SceneTrove. A new session checks the objects before creating the reopen report. An explicitly requested return preserves copies of the mesh, material and texture. Protect these files with the project. The library records a project identity digest and historical usage. Reconnecting cannot restore a prior approval.
 
 ## 单独批准的路径与原件 / Separate file permissions
 
@@ -88,11 +88,11 @@ Each session records a project filename, host version and capabilities, a sessio
 
 ## 工程副本与运行状态 / Project copies and process state
 
-原生交接清单可以包含虚拟包名、类、依赖、所需模块、所选范围和内容摘要。工程内 Saved/Shijing 保存目标路径、意图、包归属、重开历史和主动回库的文件副本。只在可信的本机位置保留这些文件。关闭连接或撤权不会收回先前确认的副本。
+原生交接清单可以包含虚拟包名、类、依赖、所需模块、所选范围和内容摘要。工程内 Saved/SceneTrove 保存目标路径、意图、包归属、重开历史和主动回库的文件副本。只在可信的本机位置保留这些文件。关闭连接或撤权不会收回先前确认的副本。
 
 选择与当前 UE 同时进行 CPU 查找时，会在内存中比对进程编号和启动时间，核实可用内存及编译状态。不会读取工程内容或记录编辑器命令行。可在离线模型面板撤销，关闭资料库后也会失效。
 
-A native transfer can carry virtual package names, classes, dependencies, required modules, selection scope and content digests. Saved/Shijing in the project holds target paths, intents, package ownership, restart records and copies explicitly returned for collection. Store them locally in a trusted location. Disconnecting or revoking access cannot recall copies already made.
+A native transfer can carry virtual package names, classes, dependencies, required modules, selection scope and content digests. Saved/SceneTrove in the project holds target paths, intents, package ownership, restart records and copies explicitly returned for collection. Store them locally in a trusted location. Disconnecting or revoking access cannot recall copies already made.
 
 An opt-in CPU lookup alongside UE checks process identity and start time in memory, available memory and compilation activity. This check does not read project content or store the editor command line. Revoke access in Offline models or close the library.
 

@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Filesystem steps never take place in a transaction. The final registration and receipt are indivisible.
 public sealed class CopyJournal(LibraryDatabase database) : ICopyJournal

@@ -8,11 +8,11 @@ using Aura3D.Core.Resources;
 using Aura3D.Pipeline.PBRForward;
 using Avalonia.OpenGL;
 using Avalonia.Threading;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 using SkiaSharp;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 // A control owns one device binding. The library lends only normalized geometry and
 // checked pixel buffers. Only a requested cover reads back this control's framebuffer.

@@ -1,15 +1,15 @@
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class CatalogAttributes
 {
     readonly IReadOnlyDictionary<string,QueryFact> facts;
-    readonly Func<Shijing.Modules.Library.Contracts.LinkedRoot,Shijing.Modules.Library.Contracts.SourceFile,bool> current;
-    readonly Dictionary<string,Shijing.Modules.Library.Contracts.LinkedRoot> roots;
+    readonly Func<SceneTrove.Modules.Library.Contracts.LinkedRoot,SceneTrove.Modules.Library.Contracts.SourceFile,bool> current;
+    readonly Dictionary<string,SceneTrove.Modules.Library.Contracts.LinkedRoot> roots;
     readonly Dictionary<(string Source,string Key),StoredAsset> files;
     readonly HashSet<(string Source,string Key)> controls=[];
     readonly HashSet<(string Source,string Key)> colors=[];
@@ -26,7 +26,7 @@ internal sealed class CatalogAttributes
         : this(view,store.QueryFacts(view.Stamp,ct),scope.Observed,approved) { }
 
     public CatalogAttributes(Inventory view,IReadOnlyDictionary<string,QueryFact> measurements,
-        Func<Shijing.Modules.Library.Contracts.LinkedRoot,Shijing.Modules.Library.Contracts.SourceFile,bool> observed,
+        Func<SceneTrove.Modules.Library.Contracts.LinkedRoot,SceneTrove.Modules.Library.Contracts.SourceFile,bool> observed,
         string[]? approved)
     {
         current=observed;
@@ -48,7 +48,7 @@ internal sealed class CatalogAttributes
 
     internal static bool AmbiguousChannel(string key)
     {
-        var stem=Shijing.Modules.Catalog.Domain.CatalogPaths.Stem(key);
+        var stem=SceneTrove.Modules.Catalog.Domain.CatalogPaths.Stem(key);
         var parts=stem.Split(['.','-','_'],StringSplitOptions.RemoveEmptyEntries);
         if(parts.Length<2)return false;
         // Optional texture orientation qualifier after the channel designation.

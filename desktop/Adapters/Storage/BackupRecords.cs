@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed record SnapshotFacts(long Sequence,long Revision,long Files,long Thumbnails,long Operations,string? Migration);
 public sealed record DailySnapshot(string Operation,int Day,string FolderId,string Receipt,string Database,string? Migration);

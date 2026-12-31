@@ -1,5 +1,5 @@
-using Shijing.Modules.Catalog.Contracts;
-namespace Shijing.Modules.Preview.Application;
+using SceneTrove.Modules.Catalog.Contracts;
+namespace SceneTrove.Modules.Preview.Application;
 
 public static class CoverChoice
 {

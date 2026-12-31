@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 // Pinned compressed sizes and archive hashes. PackSpec separately authenticates
 // the full (uncompressed) member manifest. These checks use the same open file.

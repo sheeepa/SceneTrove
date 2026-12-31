@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 internal static class FormatResults
 {

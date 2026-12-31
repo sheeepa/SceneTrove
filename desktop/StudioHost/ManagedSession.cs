@@ -1,23 +1,23 @@
-using Shijing.Adapters;
-using Shijing.Adapters.Formats;
-using Shijing.Adapters.Models;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Client;
-using Shijing.Contracts;
-using Shijing.Host;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Application;
-using Shijing.Modules.Library.Application;
-using Shijing.Modules.Metadata.Application;
-using Shijing.Modules.Models.Application;
-using Shijing.Modules.Preview.Application;
-using Shijing.Modules.Search.Application;
-using Shijing.Modules.Selection.Application;
-using Shijing.UseCases;
+using SceneTrove.Adapters;
+using SceneTrove.Adapters.Formats;
+using SceneTrove.Adapters.Models;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Client;
+using SceneTrove.Contracts;
+using SceneTrove.Host;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Application;
+using SceneTrove.Modules.Library.Application;
+using SceneTrove.Modules.Metadata.Application;
+using SceneTrove.Modules.Models.Application;
+using SceneTrove.Modules.Preview.Application;
+using SceneTrove.Modules.Search.Application;
+using SceneTrove.Modules.Selection.Application;
+using SceneTrove.UseCases;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // The composition root owns exactly one library. No work runs after its resources are retired.
 public sealed class ManagedSession : IAsyncDisposable
@@ -88,7 +88,7 @@ public sealed class ManagedSession : IAsyncDisposable
         var backup=Backups=new LibraryBackup(owner.Home,db);
         var policy=new SourcePolicy(sources,owner.Home);
         var materials=string.IsNullOrEmpty(sceneDigest)?null:new MaterialReader(
-            Path.Combine(AppContext.BaseDirectory,"Shijing.SceneWorker.exe"),sceneDigest);
+            Path.Combine(AppContext.BaseDirectory,"SceneTrove.SceneWorker.exe"),sceneDigest);
         var inspection=new Inspection(new StaticInspection(inspector,materials),sources,inventory,sources);
         scans=new ScanService(scope,sources,inventory,inspection);
         var library=new SourceService(scope,roots,inventory,sources,policy,changes,scans,backup);
@@ -197,7 +197,7 @@ public sealed class ManagedSession : IAsyncDisposable
                 db.UpgradeMetadata(before,operation,verified.Snapshot,ct);
             }
             if(!string.IsNullOrEmpty(sceneDigest) && (!string.Equals(sceneDigest,expectedSha256,StringComparison.OrdinalIgnoreCase) ||
-                !string.Equals(workerPath,Path.Combine(AppContext.BaseDirectory,"Shijing.SceneWorker.exe"),StringComparison.OrdinalIgnoreCase)))
+                !string.Equals(workerPath,Path.Combine(AppContext.BaseDirectory,"SceneTrove.SceneWorker.exe"),StringComparison.OrdinalIgnoreCase)))
                 throw new ReadFailure("unverified_worker");
             session=new ManagedSession(owner,new FormatInspector(workerPath,expectedSha256),encoder,contact,sceneDigest,layout)
                 {ApplicationHome=applicationHome};

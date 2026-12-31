@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Preview.Domain;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Preview.Domain;
 using SkiaSharp;
 
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 public static class ModelArtwork
 {

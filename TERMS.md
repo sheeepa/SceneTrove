@@ -4,7 +4,7 @@
 
 | 内容 / Material | 许可与范围 / Terms |
 |---|---|
-| 明确标注的拾景代码 / Identified Shijing code | Apache License 2.0。保留 LICENSE、NOTICE、版权及适用的修改说明。参看 [许可全文](guide/Notices/LICENSE) 和 [声明](guide/Notices/NOTICE)。 |
+| 明确标注的拾景代码 / Identified SceneTrove code | Apache License 2.0。保留 LICENSE、NOTICE、版权及适用的修改说明。参看 [许可全文](guide/Notices/LICENSE) 和 [声明](guide/Notices/NOTICE)。 |
 | Windows .NET 运行文件 / Windows .NET binaries | 适用 [Microsoft .NET Library License](guide/Notices/DotNet/LICENSE.txt) 和 [第三方声明](guide/Notices/DotNet/ThirdPartyNotices.txt)。使用、分发与再分发按原文执行，尤其核对目标代码、下游保护条件和责任约定。 |
 | 其他运行组件 / Other runtime components | [第三方清单](guide/Notices/ThirdPartyNotices.md)、发行包的 Components.csv 和 Notices 目录列出各软件版本、分发范围与附属条款。 |
 | 安装器 / Installer | 使用 WiX 4.0.6 的原始 Burn 引擎和标准引导界面。[MS-RL](guide/Notices/WiX/MS-RL.txt) · [上游对应版本](https://github.com/wixtoolset/wix/tree/73c897383236ddbbbc6ba257634013c1269ceec2)。 |
@@ -17,9 +17,9 @@
 These references identify the applicable terms. Read the original Windows runtime and dependency licenses before installing, using or redistributing the software. Preserve applicable notices, attribution and modification statements. Review the downstream conditions for Microsoft binaries. The software license grants no rights to external content, brands or model weights. Obtain the necessary permissions before copying or delivering assets.
 
 
-[Blender 插件 / Blender add-on](integrations/Blender/shijing_bridge/README.md) 与主程序同仓库，单独适用 [GPL-3.0-or-later](integrations/Blender/shijing_bridge/COPYING)，保留[原始声明](integrations/Blender/shijing_bridge/NOTICE)。
+[Blender 插件 / Blender add-on](integrations/Blender/scenetrove_bridge/README.md) 与主程序同仓库，单独适用 [GPL-3.0-or-later](integrations/Blender/scenetrove_bridge/COPYING)，保留[原始声明](integrations/Blender/scenetrove_bridge/NOTICE)。
 
 The Blender add-on is licensed separately under GPL-3.0-or-later. Its folder contains the original attribution and license texts.
 
 
-[ShijingBridge](integrations/UnrealEngine/ShijingBridge/README.md) 的自研代码采用 Apache-2.0。引擎、SDK 和第三方资产另行授权。The Apache-2.0 grant covers original plug-in source only. Unreal Engine must be licensed separately.
+[SceneTroveBridge](integrations/UnrealEngine/SceneTroveBridge/README.md) 的自研代码采用 Apache-2.0。引擎、SDK 和第三方资产另行授权。The Apache-2.0 grant covers original plug-in source only. Unreal Engine must be licensed separately.

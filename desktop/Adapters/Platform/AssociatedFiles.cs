@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 // The standard Windows chooser owns application selection. No executable, parameters,
 // environment expansion, extension registration or command string can be supplied.

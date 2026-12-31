@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Selection.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class MigrateDecisions(ManagedSession session, LegacySnapshot legacy, MigrateRoots roots,
     HashSet<string> warnings)

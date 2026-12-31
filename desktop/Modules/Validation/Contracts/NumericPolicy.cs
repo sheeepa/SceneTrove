@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Validation.Contracts;
+namespace SceneTrove.Modules.Validation.Contracts;
 
 public interface INumericPolicy
 {

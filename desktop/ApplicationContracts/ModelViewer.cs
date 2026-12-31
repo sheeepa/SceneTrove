@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public enum MeshMode { Material, Clay, Wireframe, FaceNormals, Uv }
 public enum LightRig { Studio, Daylight, Evening }

@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Per-target exclusion applies to installed and portable instances. The handle is never
 // a reusable approval. Evidence in the application account survives a closed source.
@@ -31,7 +31,7 @@ internal sealed class OutputOperation : IDisposable
             throw new ReadFailure("invalid_input");
         var target=Key(parentId,leaf);
         intent=new(1,operation,library,target,input,count,"intent",null);
-        exclusion=new Mutex(false,(OperatingSystem.IsWindows()?@"Global\":"")+"Shijing.Output."+target,out var acquired);
+        exclusion=new Mutex(false,(OperatingSystem.IsWindows()?@"Global\":"")+"SceneTrove.Output."+target,out var acquired);
         try
         {
             if (!acquired) throw new ReadFailure("target_busy");
@@ -40,7 +40,7 @@ internal sealed class OutputOperation : IDisposable
             var root=FileIdentity.Plain(account,true);
             Directory.CreateDirectory(root);
             using var pin=new ArchiveFiles.Folder(root);
-            var scope=Path.Combine(root,"Shijing","TransfersV1",target);
+            var scope=Path.Combine(root,"SceneTrove","TransfersV1",target);
             Directory.CreateDirectory(FileIdentity.Plain(scope,true));
             log=new ArchiveFiles.Folder(scope);
             var names=Directory.EnumerateFileSystemEntries(log.Name).Take(3073)

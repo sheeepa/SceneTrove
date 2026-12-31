@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 // Only the caller-supplied evidence port can return bytes. This adapter never resolves a disk path.
 internal static class FormatInputs

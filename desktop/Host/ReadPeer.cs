@@ -1,11 +1,11 @@
 using System.Text.Json;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.UseCases;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.UseCases;
 
-namespace Shijing.Host;
+namespace SceneTrove.Host;
 
 internal sealed class ReadPeer : IDisposable
 {

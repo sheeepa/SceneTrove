@@ -1,15 +1,15 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Storage;
-using Shijing.UseCases;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Metadata.Application;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.UseCases;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Metadata.Application;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // All product edits affect this library only. The physical pack keys continue to
 // control visibility. No merge creates a new source grant or a file-copy approval.

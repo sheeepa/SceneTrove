@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
-using Shijing.Adapters.Storage;
-using Shijing.Adapters.Textures;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Adapters.Textures;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Only the catalog owner resolves source previews. Never use personal cover edits for inference.
 internal sealed class SearchPictures(LibraryScope scope, CatalogStore store, ModelCovers covers,

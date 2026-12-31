@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Metadata.Contracts;
+namespace SceneTrove.Modules.Metadata.Contracts;
 
 public sealed record Annotation(AssetReference Asset, string Note, string Form);
 public sealed record Annotations(long Version, Annotation[] Notes);

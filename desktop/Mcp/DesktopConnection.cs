@@ -5,9 +5,9 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text.Json;
 using Microsoft.Win32.SafeHandles;
-using Shijing.ApplicationContracts;
+using SceneTrove.ApplicationContracts;
 
-namespace Shijing.Mcp;
+namespace SceneTrove.Mcp;
 
 // Per stdio session. A reconnect opens a new, unapproved peer; an interrupted call is never replayed.
 internal sealed class DesktopConnection : IDisposable
@@ -113,7 +113,7 @@ internal sealed class DesktopConnection : IDisposable
             using var process = Process.GetProcessById((int)pid);
             var executable = process.MainModule?.FileName ?? throw new IOException();
             var name = Path.GetFileName(executable);
-            if (name is not ("Shijing.Avalonia.exe"
+            if (name is not ("SceneTrove.Avalonia.exe"
                 ) || !string.Equals(Path.Combine(AppContext.BaseDirectory, name), executable,
                     StringComparison.OrdinalIgnoreCase) || new FileInfo(executable).LinkTarget != null || process.HasExited)
                 throw new UnauthorizedAccessException();

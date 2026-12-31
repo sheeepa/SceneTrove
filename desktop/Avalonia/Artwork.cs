@@ -5,12 +5,12 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Shijing.Contracts;
-using Shijing.Presentation;
-using Shijing.Presentation.Gallery;
-using static Shijing.Studio.Language;
+using SceneTrove.Contracts;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Gallery;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 // Cache entries stay alive while displayed, even after they leave the recency list.
 internal sealed class Pictures(Workspace desk)

@@ -1,9 +1,9 @@
 using Microsoft.Data.Sqlite;
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed record LegacyRoot(string Id, string Path, string Label, string State, string Phase, byte[] Identity,
     bool Watch, int Assets, bool Hidden);
@@ -35,10 +35,11 @@ public sealed record LegacySnapshot(LegacyRoot[] Roots, LegacyAsset[] Assets, Le
 
     public static LegacySnapshot Read(string snapshot, string expectedId, CancellationToken ct)
     {
+        const string prefix = "scenetrove-v15-";
         var temp = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
         if (!Path.IsPathFullyQualified(snapshot) || !Guid.TryParseExact(expectedId, "N", out _) ||
-            Path.GetDirectoryName(snapshot) != temp || !Path.GetFileName(snapshot).StartsWith("shijing-v15-") ||
-            !Guid.TryParseExact(Path.GetFileNameWithoutExtension(snapshot)[12..], "N", out _) ||
+            Path.GetDirectoryName(snapshot) != temp || !Path.GetFileName(snapshot).StartsWith(prefix, StringComparison.Ordinal) ||
+            !Guid.TryParseExact(Path.GetFileNameWithoutExtension(snapshot)[prefix.Length..], "N", out _) ||
             Path.GetExtension(snapshot) != ".sqlite" || new FileInfo(snapshot).LinkTarget != null)
             throw new ReadFailure("invalid_legacy");
         try

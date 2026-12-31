@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Selection.Contracts;
-using static Shijing.Modules.Selection.Domain.CollectionIdentity;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Selection.Contracts;
+using static SceneTrove.Modules.Selection.Domain.CollectionIdentity;
 
-namespace Shijing.Modules.Selection.Application;
+namespace SceneTrove.Modules.Selection.Application;
 
 public sealed class CollectionRules : ICollectionRules
 {

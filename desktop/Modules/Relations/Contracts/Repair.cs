@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Relations.Contracts;
+namespace SceneTrove.Modules.Relations.Contracts;
 
 public sealed record Relocation(AssetReference Owner, string Role, string TargetKey, AssetReference Candidate);
 public sealed record RepairFile(AssetReference Source, string Key, long Bytes, string Sha256);

@@ -2,11 +2,11 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // The desktop selects a local directory or report. Clients receive opaque offers only.
 // A receipt records a historical, user-reviewed observation, never authorization to modify a project.
@@ -170,7 +170,7 @@ internal sealed partial class ProjectDelivery
         var report=new FileInfo(FileIdentity.Plain(path,true));
         if(source.Inputs.Any(i=>i.Format=="fbx"))return await ReadEngineAsync(report,source,ct);
         if(report.Name!="reopened.json" || report.Directory?.Parent?.Parent is not {} parent ||
-            !report.Directory.Parent.Name.EndsWith(".blend.shijing",StringComparison.OrdinalIgnoreCase) ||
+            !report.Directory.Parent.Name.EndsWith(".blend.scenetrove",StringComparison.OrdinalIgnoreCase) ||
             !Guid.TryParseExact(report.Directory.Name,"N",out _))throw Unavailable();
         using var folder=new ArchiveFiles.Folder(report.Directory.FullName);
         var bytes=folder.Small(report.Name,1<<20);

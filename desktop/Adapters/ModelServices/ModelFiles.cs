@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+namespace SceneTrove.Adapters.Models;
 
 internal static class ModelFiles
 {

@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed partial class CatalogStore(LibraryDatabase database) : IManagedCatalog
 {

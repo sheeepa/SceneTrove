@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record ColumnBinding(string Column,string? Field);
 public sealed record SheetInspection(string Ticket,string Format,int Rows,ColumnBinding[] Columns,string Digest);

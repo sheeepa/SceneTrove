@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Domain;
 
 /// <summary>One vote per visible identity per lane. Scores never cross lane boundaries.</summary>
 public static class ReciprocalRankFusion

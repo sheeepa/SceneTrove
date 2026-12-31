@@ -1,10 +1,10 @@
-using Shijing.Adapters.Textures;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Domain;
-using static Shijing.Adapters.Formats.FormatInputs;
+using SceneTrove.Adapters.Textures;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Domain;
+using static SceneTrove.Adapters.Formats.FormatInputs;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 // Catalogue, viewport and source pixels share the same verified managed process image.
 public sealed class FormatInspector : IFormatInspector, IFormatChannels, IViewportReader

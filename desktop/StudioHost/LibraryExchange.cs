@@ -1,7 +1,7 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 public sealed class LibraryExchange(ManagedSession session) : ILibraryExchange,ISharedBasket,ILibraryMove,IComparisonAccess
 {

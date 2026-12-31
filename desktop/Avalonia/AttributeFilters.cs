@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Shijing.Contracts;
-using Shijing.Presentation;
-using static Shijing.Presentation.AttributeLabels;
+using SceneTrove.Contracts;
+using SceneTrove.Presentation;
+using static SceneTrove.Presentation.AttributeLabels;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class StudioWindow
 {

@@ -2,11 +2,11 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ProjectDelivery
 {
@@ -20,14 +20,14 @@ internal sealed partial class ProjectDelivery
         var source=await inputs.ReadAsync(selected,false,ct,true);
         var expected=NativeSet.Prepare(owner,source,false);
         var file=new FileInfo(FileIdentity.Plain(path,true));
-        if(file.Name!="reopened.json" || file.Directory is not {Parent:{Name:"Shijing",Parent:{Name:"Saved",Parent:{} root}}} folder ||
+        if(file.Name!="reopened.json" || file.Directory is not {Parent:{Name:"SceneTrove",Parent:{Name:"Saved",Parent:{} root}}} folder ||
             !Guid.TryParseExact(folder.Name,"N",out _))throw Unavailable();
         var inputsByName=source.Inputs.ToDictionary(p=>p.SourceKey);
         var all=source.Inputs.Select(s=>s.Item).ToArray();
         async Task<(string Target,string Digest,ReopenedPackages Data,string Id)> Verify(CancellationToken token)
         {
             using var host=new ArchiveFiles.Folder(root.FullName);
-            string key="Saved/Shijing/"+folder.Name+"/reopened.json";
+            string key="Saved/SceneTrove/"+folder.Name+"/reopened.json";
             var raw=host.Small(key,65536);
             ReopenedPackages data;
             try {data=JsonSerializer.Deserialize<ReopenedPackages>(raw,Wire)??throw Unavailable();}

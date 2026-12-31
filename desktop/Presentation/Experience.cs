@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 public sealed partial class Branch(string name,string source,string? path,int count,bool children,long generation) : ObservableObject
 {

@@ -5,13 +5,13 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Shijing.Contracts;
-using Shijing.Presentation;
-using Shijing.Presentation.Gallery;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Language;
+using SceneTrove.Contracts;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Gallery;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class StudioWindow : Window
 {
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow : Window
         if (Navigation == null || Viewport == null) return;
         bool compact = Bounds.Width < 1050 || Bounds.Width < 1250 && Model.Inspecting;
         History.IsVisible = Bounds.Width >= 980;
-        Wordmark.Width = Bounds.Width < 980 ? 109 : 179;
+        Wordmark.Width = Bounds.Width < 980 ? (Model.English ? 161 : 109) : 190;
         Submark.IsVisible = Bounds.Width >= 980 && !Model.English;
         Navigation.IsVisible = !compact || !Model.Inspecting && Bounds.Width >= 940;
         Inspector.Width = Bounds.Width < 1000 ? 260 : 307;

@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 // Only the desktop can choose a local exchange directory. No client supplies a host path or session.
 public sealed record HostSession(int Protocol,string Host,string Version,string Session,string Project,string Name,string Preset);

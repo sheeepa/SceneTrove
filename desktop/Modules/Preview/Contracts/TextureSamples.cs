@@ -1,5 +1,5 @@
 using System.Numerics;
-namespace Shijing.Modules.Preview.Contracts;
+namespace SceneTrove.Modules.Preview.Contracts;
 
 // Unassociated source values. Sampling is independent of UI resolution, display transfer and alpha.
 public interface ITextureSamples

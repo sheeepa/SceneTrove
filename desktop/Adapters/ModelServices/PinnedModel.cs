@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+namespace SceneTrove.Adapters.Models;
 
 // Hold the approved runtime, weights and ancestor directories until every dependent process exits.
 internal sealed class PinnedModel : IDisposable
@@ -50,7 +50,7 @@ internal sealed class PinnedModel : IDisposable
         var data = files.Where(p => p.Key.StartsWith("gem/", StringComparison.Ordinal))
             .ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal);
         data["gem/model.safetensors"] = custom.Sha256;
-        data.Add("model.sjmodel", ModelFiles.Hash(JsonSerializer.SerializeToUtf8Bytes(custom, ModelPackages.Json)));
+        data.Add("model.stmodel", ModelFiles.Hash(JsonSerializer.SerializeToUtf8Bytes(custom, ModelPackages.Json)));
         return new(root, data, ct);
     }
 

@@ -2,12 +2,12 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Hjg.Pngcs;
 using Hjg.Pngcs.Chunks;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 using TinyEXR;
 
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 // Share the same source decoders with inspection and the pixel picker. No disk paths or gamma conversion.
 public static class ChannelComposer

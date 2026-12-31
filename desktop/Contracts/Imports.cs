@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record ImportIntent(string Action,string TargetId,string SceneId,string Revision,string Seal,string? Original=null,string? LoadProof=null);
 public sealed record Confirmation(string Operation,string Ticket,string Seal,int ExpiresIn);

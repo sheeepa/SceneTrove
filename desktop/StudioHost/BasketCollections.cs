@@ -1,10 +1,10 @@
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Selection.Contracts;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Selection.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ApplicationBasket
 {

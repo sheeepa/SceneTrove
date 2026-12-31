@@ -1,5 +1,5 @@
-using Shijing.Modules.Catalog.Contracts;
-namespace Shijing.Modules.Preview.Contracts;
+using SceneTrove.Modules.Catalog.Contracts;
+namespace SceneTrove.Modules.Preview.Contracts;
 
 public interface IThumbnailSource
 {

@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace Shijing.Modules.Preview.Domain;
+namespace SceneTrove.Modules.Preview.Domain;
 
 public static class PreviewBudget
 {

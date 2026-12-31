@@ -15,7 +15,7 @@ The application includes the Windows x64 components listed below. Models, AI run
 
 ## Windows 安装包 / Windows installer
 
-ShijingSetup.exe 使用 WiX Toolset 4.0.6 的 Burn 和标准安装界面。WiX Toolset Team，Copyright (c) .NET Foundation and contributors. All rights reserved. [Microsoft Reciprocal License](https://licenses.nuget.org/MS-RL) · [WiX source revision](https://github.com/wixtoolset/wix/tree/73c897383236ddbbbc6ba257634013c1269ceec2)。
+SceneTroveSetup.exe 使用 WiX Toolset 4.0.6 的 Burn 和标准安装界面。WiX Toolset Team，Copyright (c) .NET Foundation and contributors. All rights reserved. [Microsoft Reciprocal License](https://licenses.nuget.org/MS-RL) · [WiX source revision](https://github.com/wixtoolset/wix/tree/73c897383236ddbbbc6ba257634013c1269ceec2)。
 The packaging tools come from the official NuGet feed. The portable application requires neither the WiX command-line tools nor a machine-wide .NET installation.
 
 请保留 [WiX 许可全文](WiX/MS-RL.txt) 与 [对应版本源码](https://github.com/wixtoolset/wix/tree/73c897383236ddbbbc6ba257634013c1269ceec2)。安装包使用未修改的标准安装引擎。

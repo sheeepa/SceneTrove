@@ -1,14 +1,14 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Shijing.Contracts;
-using Shijing.StudioHost;
-using Shijing.Kernel;
-using Shijing.Presentation;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Language;
+using SceneTrove.Contracts;
+using SceneTrove.StudioHost;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class LibraryWindow : Window
 {

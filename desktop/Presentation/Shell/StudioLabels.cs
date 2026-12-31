@@ -1,10 +1,10 @@
-using static Shijing.Presentation.InterfaceText;
+using static SceneTrove.Presentation.InterfaceText;
 
-namespace Shijing.Presentation.Shell;
+namespace SceneTrove.Presentation.Shell;
 
 public sealed class StudioLabels
 {
-    public string Brand => IsEnglish ? "Shijing" : "拾景";
+    public string Brand => IsEnglish ? "SceneTrove" : "拾景";
     public string Language => IsEnglish ? "简体中文" : "English";
     public string Viewer => IsEnglish ? "View in 3D" : "三维查看";
     public string Collect => IsEnglish ? "Collect files" : "收集文件";
@@ -52,7 +52,7 @@ public sealed class StudioLabels
     public string Close => IsEnglish ? "Close" : "关闭";
     public string Edit => IsEnglish ? "Edit" : "编辑";
     public string Empty => IsEnglish ? "Start your asset library" : "收集你的第一份素材";
-    public string Intro => IsEnglish ? "Shijing finds packs and builds previews. Your files stay in place." :
+    public string Intro => IsEnglish ? "SceneTrove finds packs and builds previews. Your files stay in place." :
         "自动分包并提取预览，原件保留在原位。";
     public string Zero => IsEnglish ? "No matching assets" : "没有符合条件的物件";
     public string Details => IsEnglish ? "Details" : "物件详情";

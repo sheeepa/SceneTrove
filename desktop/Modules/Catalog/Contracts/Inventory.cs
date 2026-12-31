@@ -1,6 +1,6 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
-namespace Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
+namespace SceneTrove.Modules.Catalog.Contracts;
 
 public sealed record PackOverride(string Action, string Folder, string Value, string? Identity = null, string? TargetIdentity = null);
 public sealed record PackSettings(long Version, PackOverride[] Rules, PackOverride[]? Previous, bool? WasWatched);

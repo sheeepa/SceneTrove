@@ -1,9 +1,9 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Read-only, on the library's single connection. Fetch live rows and their historical observations
 // in one read transaction. No filesystem or parser work while the transaction is open.

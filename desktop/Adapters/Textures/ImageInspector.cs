@@ -1,10 +1,10 @@
 using Hjg.Pngcs;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Application;
-using Shijing.Modules.Preview.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Application;
+using SceneTrove.Modules.Preview.Contracts;
 
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 // Evidence always comes from the original channels, never from a viewer, contact sheet or saved cover.
 public sealed class ImageInspector(ISourcePixels? pixels) : IImageInspector

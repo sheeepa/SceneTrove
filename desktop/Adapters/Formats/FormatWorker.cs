@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Security.Cryptography;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 /// <summary>One trusted image, one request, one system job. No worker survives cancellation or caller exit.</summary>
 internal sealed class FormatWorker(string executable, string expectedSha256)
@@ -27,7 +27,7 @@ internal sealed class FormatWorker(string executable, string expectedSha256)
             var token = deadline.Token;
             await capacity.WaitAsync(token).ConfigureAwait(false);
             acquired=true;
-            const string expectedName="Shijing.SceneWorker.exe";
+            const string expectedName="SceneTrove.SceneWorker.exe";
             if (Path.GetFileName(executable) != expectedName || expectedSha256 is not { Length: 64 }
                 || !expectedSha256.All(char.IsAsciiHexDigit)) throw new ReadFailure("unverified_worker");
             var folder = FileIdentity.Plain(Path.GetDirectoryName(executable)!);
@@ -44,8 +44,8 @@ internal sealed class FormatWorker(string executable, string expectedSha256)
             // Apphost alone does not identify a managed program. Keep its complete
             // non-framework load set pinned until the supervised child terminates.
             string[] bundle=
-                ["Shijing.SceneWorker.exe","Shijing.SceneWorker.dll","Shijing.SceneWorker.deps.json",
-                    "Shijing.SceneWorker.runtimeconfig.json","SharpGLTF.Core.dll","SharpGLTF.Runtime.dll","StbImageSharp.dll","TinyEXR.NET.dll",
+                ["SceneTrove.SceneWorker.exe","SceneTrove.SceneWorker.dll","SceneTrove.SceneWorker.deps.json",
+                    "SceneTrove.SceneWorker.runtimeconfig.json","SharpGLTF.Core.dll","SharpGLTF.Runtime.dll","StbImageSharp.dll","TinyEXR.NET.dll",
                     "Clay.dll","Vector.dll","System.IO.Hashing.dll"];
             byte[] evidence=new byte[bundle.Length*32];
             for (int i=0;i<bundle.Length;i++)

@@ -7,31 +7,31 @@
         "resolved": "10.0.8",
         "contentHash": "+dJsbPJ3FyUbTZNplFj0RCKePFizmv6ewDV46JE9q/IVH4c3xTCftHfHelLsAKf0jryIPqgMb5GpS0x7TAY3mg=="
       },
-      "Shijing.ApplicationContracts": {
+      "SceneTrove.ApplicationContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Contracts": {
+      "SceneTrove.Contracts": {
         "type": "Project"
       },
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       },
-      "Shijing.ModuleContracts": {
+      "SceneTrove.ModuleContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Platform": {
+      "SceneTrove.Platform": {
         "type": "Project",
         "dependencies": {
-          "Shijing.ApplicationContracts": "[1.0.0, )",
-          "Shijing.Contracts": "[1.0.0-beta.15, )",
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )",
+          "SceneTrove.ApplicationContracts": "[1.0.0, )",
+          "SceneTrove.Contracts": "[1.0.0-beta.15, )",
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )",
           "System.IO.Hashing": "[10.0.8, 10.0.8]"
         }
       }

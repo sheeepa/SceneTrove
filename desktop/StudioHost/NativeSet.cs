@@ -1,9 +1,9 @@
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Raw package locations come from the reader, not from the position in the library.
 // Engine module names are requirements to check in the editor, never files to fetch or execute.

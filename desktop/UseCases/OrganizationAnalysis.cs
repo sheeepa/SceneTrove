@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using static Shijing.UseCases.OrganizationMapping;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using static SceneTrove.UseCases.OrganizationMapping;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 internal sealed class OrganizationAnalysis(OrganizationAccess access, OrganizationEdits edits)
 {

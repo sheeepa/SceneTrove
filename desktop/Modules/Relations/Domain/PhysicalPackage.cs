@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Relations.Domain;
+namespace SceneTrove.Modules.Relations.Domain;
 
 // Content roots determine physical identity independently of the display pack.
 // A header can disambiguate nested Content directories but never grant access outside a source.

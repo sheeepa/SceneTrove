@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Search.Contracts;
-namespace Shijing.UseCases;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+namespace SceneTrove.UseCases;
 
 public sealed partial class ModelCenter
 {

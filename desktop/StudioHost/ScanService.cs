@@ -1,19 +1,19 @@
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Application;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.StudioHost.LibraryScope;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Application;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.StudioHost.LibraryScope;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class ScanService(LibraryScope scope,ISourceFiles files,CatalogStore catalog,Inspection inspect) : IDisposable
 {
     readonly SemaphoreSlim gate = new(1,1);
     IndexSession? session;
-    Shijing.Modules.Catalog.Contracts.ScanLease? current;
+    SceneTrove.Modules.Catalog.Contracts.ScanLease? current;
 
-    static ScanProgress Map(Shijing.Modules.Catalog.Contracts.ScanLease lease) =>
+    static ScanProgress Map(SceneTrove.Modules.Catalog.Contracts.ScanLease lease) =>
         new(lease.Operation,lease.SourceId,lease.Revision.ToString(),lease.Step.ToString(),lease.Seen,
             lease.Updated,lease.Blocked,lease.State);
 

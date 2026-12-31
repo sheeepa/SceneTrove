@@ -1,5 +1,5 @@
-using Shijing.Contracts;
-namespace Shijing.Presentation;
+using SceneTrove.Contracts;
+namespace SceneTrove.Presentation;
 
 public enum ConditionKind { Source, Kind, Height, Composition, Omitted, Without, Filters }
 

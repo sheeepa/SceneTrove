@@ -1,6 +1,6 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
-namespace Shijing.Adapters.Storage;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
+namespace SceneTrove.Adapters.Storage;
 
 // The consumer advances in the same transaction that records the replacement work.
 // A lost wake-up or a repeated delivery therefore cannot lose a request or start it twice.

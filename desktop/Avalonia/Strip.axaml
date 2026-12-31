@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:p="using:Shijing.Presentation" xmlns:g="using:Shijing.Presentation.Gallery"
-             xmlns:s="using:Shijing.Studio" x:Class="Shijing.Studio.Strip"
+             xmlns:p="using:SceneTrove.Presentation" xmlns:g="using:SceneTrove.Presentation.Gallery"
+             xmlns:s="using:SceneTrove.Studio" x:Class="SceneTrove.Studio.Strip"
              Height="{Binding $parent[Window].DataContext.Gallery.RowHeight}">
   <UserControl.Styles>
     <Style Selector="Border.frame">

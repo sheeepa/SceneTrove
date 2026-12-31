@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Contracts;
-using static Shijing.Modules.Delivery.Domain.ProjectMapping;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Contracts;
+using static SceneTrove.Modules.Delivery.Domain.ProjectMapping;
 
-namespace Shijing.Modules.Delivery.Application;
+namespace SceneTrove.Modules.Delivery.Application;
 
 // Planning is pure. A matching file name or an old receipt alone is never evidence of an import.
 public sealed class ProjectDecisions : IProjectDecisions

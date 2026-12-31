@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.ApplicationContracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.ApplicationContracts;
 
 // A trusted desktop first presents a local selection, then approves that exact ticket.
 // No operation here can be reached by the read-only MCP protocol.

@@ -1,8 +1,8 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Application;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Application;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ProjectDelivery
 {

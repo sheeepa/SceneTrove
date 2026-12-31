@@ -2,12 +2,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Shijing.ApplicationContracts;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static class EvidenceDialogs
 {

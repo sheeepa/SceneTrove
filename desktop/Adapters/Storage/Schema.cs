@@ -1,4 +1,4 @@
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 internal static class Schema
 {

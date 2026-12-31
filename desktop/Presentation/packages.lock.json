@@ -8,16 +8,16 @@
         "resolved": "8.4.2",
         "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
       },
-      "Shijing.ApplicationContracts": {
+      "SceneTrove.ApplicationContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Contracts": {
+      "SceneTrove.Contracts": {
         "type": "Project"
       },
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       }
     }

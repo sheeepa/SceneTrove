@@ -2,20 +2,20 @@
   "version": 1,
   "dependencies": {
     "net10.0": {
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       },
-      "Shijing.ModuleContracts": {
+      "SceneTrove.ModuleContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Modules": {
+      "SceneTrove.Modules": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )"
         }
       }
     }

@@ -2,8 +2,8 @@
   <PropertyGroup>
     <Version>1.0.0</Version>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Shijing.Presentation</RootNamespace>
-    <AssemblyName>Shijing.Presentation</AssemblyName>
+    <RootNamespace>SceneTrove.Presentation</RootNamespace>
+    <AssemblyName>SceneTrove.Presentation</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

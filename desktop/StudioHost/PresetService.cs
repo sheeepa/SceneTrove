@@ -3,15 +3,15 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Validation.Contracts;
-using static Shijing.StudioHost.LibraryScope;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Validation.Contracts;
+using static SceneTrove.StudioHost.LibraryScope;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class PresetService(LibraryScope scope,PresetStore store,CatalogStore catalog,INumericChecks numeric)
     : IExtensions
@@ -34,7 +34,7 @@ internal sealed partial class PresetService(LibraryScope scope,PresetStore store
     {
         var folder=FileIdentity.Plain(Path.GetDirectoryName(file)!);
         using var hold=FileIdentity.DirectoryHandle(folder);
-        if(Path.GetExtension(file).ToLowerInvariant() is not (".json" or ".sjcheck"))throw Error("InvalidInput");
+        if(Path.GetExtension(file).ToLowerInvariant() is not (".json" or ".stcheck"))throw Error("InvalidInput");
         using var stream=File.Open(file,FileMode.Open,FileAccess.Read,FileShare.Read);
         var info=FileIdentity.Inspect(stream.SafeFileHandle,file,false);
         if (info.Length is <=0 or >32768) throw Error("InvalidInput");

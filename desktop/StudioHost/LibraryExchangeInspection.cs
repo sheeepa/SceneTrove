@@ -1,9 +1,9 @@
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // A valid checksum is not authorization. On restore, re-read model dependencies from the
 // declared tree. This reader never follows a key outside that model's original source group.

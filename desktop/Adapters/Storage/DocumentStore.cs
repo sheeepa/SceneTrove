@@ -1,9 +1,9 @@
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Selection.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Typed endpoints only: table names below are constants chosen by the owner, never by a caller.
 public sealed class DocumentStore(LibraryDatabase db) : IMetadataStore, ICollectionStore, IRightsStore, IEditReceipts

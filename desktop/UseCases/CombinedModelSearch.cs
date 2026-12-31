@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed partial class ModelCenter
 {

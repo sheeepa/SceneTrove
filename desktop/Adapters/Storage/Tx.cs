@@ -2,9 +2,9 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Storage-private. Business modules receive only their typed ports.
 internal sealed class Tx(SqliteConnection connection,SqliteTransaction? transaction,string library,string instance)

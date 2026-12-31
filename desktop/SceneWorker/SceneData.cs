@@ -2,7 +2,7 @@ using System.Numerics;
 using SharpGLTF.Schema2;
 using StbImageSharp;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 // The pipe carries indexed, normalized display data. Never reinterpret display
 // coordinates or filtered texture pixels as real measurements or source files.

@@ -1,11 +1,11 @@
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Delivery.Contracts;
-using Shijing.Modules.Relations.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Delivery.Contracts;
+using SceneTrove.Modules.Relations.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed record ProjectScope(CatalogStamp Stamp,DeliverySource[] Inputs,PackKey[] Packs,
     AssetReference[] Selected,long Links,string? CheckId,string? CheckVersion);

@@ -3,7 +3,7 @@ using System.IO.Hashing;
 using System.Text;
 using StbImageSharp;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 // Read just the editor summary, index and thumbnail tables. No object deserialization,
 // package loading, disk or module resolution. Large packages arrive as verified ranges.

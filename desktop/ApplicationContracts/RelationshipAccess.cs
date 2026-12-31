@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record RelationNode(AssetReference Asset, string Name, string RelativePath, string Kind, string Format,
     string PackId, bool Online, bool CanCopy, string? Origin = null);

@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 // Scoped to this account, library and edition. Contains no query, model path or asset information.
 public enum SmartConsent { Ask, Basic, Enabled }

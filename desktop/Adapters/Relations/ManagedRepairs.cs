@@ -1,9 +1,9 @@
 using Microsoft.Win32.SafeHandles;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.Adapters.Relations;
+namespace SceneTrove.Adapters.Relations;
 
 // The only destinations are three siblings under a library-owned area. No user path is accepted here.
 public sealed class ManagedRepairs : IRepairWorkspace

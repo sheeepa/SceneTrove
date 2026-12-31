@@ -77,49 +77,49 @@
         "resolved": "1.3.0",
         "contentHash": "KJmq4e9B+Z7qOdj/L3i37XE0cxhiJ5WMBweb7/0s7YoGwDr3WZWa7Y0hj4dmyM6dsiYhKxP/f0hi20sqKgwtrg=="
       },
-      "Shijing.ApplicationContracts": {
+      "SceneTrove.ApplicationContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Contracts": {
+      "SceneTrove.Contracts": {
         "type": "Project"
       },
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       },
-      "Shijing.ModuleContracts": {
+      "SceneTrove.ModuleContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Modules": {
+      "SceneTrove.Modules": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )"
         }
       },
-      "Shijing.Platform": {
+      "SceneTrove.Platform": {
         "type": "Project",
         "dependencies": {
-          "Shijing.ApplicationContracts": "[1.0.0, )",
-          "Shijing.Contracts": "[1.0.0-beta.15, )",
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )",
+          "SceneTrove.ApplicationContracts": "[1.0.0, )",
+          "SceneTrove.Contracts": "[1.0.0-beta.15, )",
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )",
           "System.IO.Hashing": "[10.0.8, 10.0.8]"
         }
       },
-      "Shijing.TextureAdapters": {
+      "SceneTrove.TextureAdapters": {
         "type": "Project",
         "dependencies": {
           "Hjg.Pngcs": "[1.1.5, 1.1.5]",
-          "Shijing.ApplicationContracts": "[1.0.0, )",
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )",
-          "Shijing.Modules": "[1.0.0, )",
+          "SceneTrove.ApplicationContracts": "[1.0.0, )",
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )",
+          "SceneTrove.Modules": "[1.0.0, )",
           "SkiaSharp": "[3.119.4, 3.119.4]",
           "System.IO.Hashing": "[10.0.8, 10.0.8]",
           "TinyEXR.NET": "[1.3.0, 1.3.0]"

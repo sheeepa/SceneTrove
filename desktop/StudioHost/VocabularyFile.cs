@@ -1,11 +1,11 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Application;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Application;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Exchange the public terms only. Local redirect history, counts, item aliases and library identity stay local.
 internal static class VocabularyFile

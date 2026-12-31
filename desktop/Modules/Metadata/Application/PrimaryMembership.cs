@@ -1,10 +1,10 @@
 using System.Globalization;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using static Shijing.Modules.Metadata.Domain.MetadataValues;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using static SceneTrove.Modules.Metadata.Domain.MetadataValues;
 
-namespace Shijing.Modules.Metadata.Application;
+namespace SceneTrove.Modules.Metadata.Application;
 
 // Do not turn a shared texture or a reference to another asset into membership.
 // A folder decision follows the scanner's stable scope, a fixed pick follows the reviewed revision.

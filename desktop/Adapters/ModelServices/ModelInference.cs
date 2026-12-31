@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text.Json;
-using Shijing.Kernel;
-using Shijing.Modules.Models.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Models.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class LocalModelKit
 {
@@ -95,7 +95,7 @@ public sealed partial class LocalModelKit
         {
             if (profile.Id.Length != 64 || !profile.Id.All(Uri.IsHexDigit)) throw new ReadFailure("incompatible_model");
             var dest = Path.Combine(Weights,profile.Id);
-            var data = CustomWeights.Read(Path.Combine(dest, "model.sjmodel"));
+            var data = CustomWeights.Read(Path.Combine(dest, "model.stmodel"));
             if (!Accepts(ModelPackages.Profile(data))) throw new ReadFailure("incompatible_model");
             if (data.Sha256 != ModelPackages.Weights) custom ??= PinnedModel.Custom(dest, path, data, ct);
         }

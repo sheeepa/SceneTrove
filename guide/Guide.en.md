@@ -1,8 +1,10 @@
-# Shijing · Local library
+# SceneTrove · Local library
+
+**Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.
 
 ## First launch
 
-Start App/Shijing.Avalonia.exe on Windows x64. The portable build recognizes Portable.json beside App automatically. Choose an empty parent folder to create LibraryData. To reopen, select the LibraryData created by this edition. Switch languages on the opening screen or in More. The runtime is included. **Unsigned preview.** Windows may show an unknown publisher or block the app. Check the version and SHA-256 against Releases in `sheeepa/Shijing`. A hash checks file contents only. It cannot identify the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file. Keep the previous application and its matching library.
+Start App/SceneTrove.Avalonia.exe on Windows x64. The portable build recognizes Portable.json beside App automatically. Choose an empty parent folder to create LibraryData. To reopen, select the LibraryData created by this edition. Switch languages on the opening screen or in More. The runtime is included. **Unsigned release.** Windows may show an unknown publisher or block the app. Check the version and SHA-256 against Releases in `sheeepa/SceneTrove`. A hash checks file contents only. It cannot identify the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file. Keep the previous application and its matching library.
 
 Link one parent folder after checking its scope. Source files stay in place. Packs and selectable assets appear separately. Open More → All files to see supporting files. Indexing is incremental. A listing does not prove complete parsing.
 
@@ -17,8 +19,8 @@ Link one parent folder after checking its scope. Source files stay in place. Pac
 
 ## Versions, data and recovery
 
-- **Portable**  Extract all of ShijingPortable.zip into a new folder. Keep Portable.json beside App. UserData stores settings and the default library. Cache holds temporary inference data. Models is the location for optional components of new libraries. You can choose another library and reuse verified models. Keep components still in use.
-- **Installer**  Run `ShijingSetup.exe` to install for the current user under `%LOCALAPPDATA%\Programs\Shijing-stable\1.0.0`. Open Shijing from Start. For an optional desktop shortcut, pass `ShijingDesktop=1` when starting Setup. Stable releases use separate folders for libraries, settings, cache and models under `%LOCALAPPDATA%\Shijing\Windows`. They do not import candidate data from ShijingCandidates automatically. Back up your earlier library first.
+- **Portable**  Extract all of SceneTrovePortable.zip into a new folder. Keep Portable.json beside App. UserData stores settings and the default library. Cache holds temporary inference data. Models is the location for optional components of new libraries. You can choose another library and reuse verified models. Keep components still in use.
+- **Installer**  Run `SceneTroveSetup.exe` to install for the current user under `%LOCALAPPDATA%\Programs\SceneTrove-stable\1.0.0`. Open SceneTrove from Start. For an optional desktop shortcut, pass `SceneTroveDesktop=1` when starting Setup. This build uses separate folders for libraries, settings, cache and models under `%LOCALAPPDATA%\SceneTrove\Windows`. This location is separate from earlier installations.
 - **Verify**  The outer ReleaseManifest.json lists the build and its limits. SHA256SUMS.txt covers the handoff. Payload.sha256 inside both distributions lists the common files. In More → Version and recovery, check program files and guides, then preview diagnostics. Review the version, mode and architecture before saving JSON to a separate location. There is no automatic upload or online update.
 - **Switch builds**  Stop jobs and resolve pending receipts. Close connections and exit. Keep the old program, library and models. Verify the new package separately. If interrupted, keep both folders and verify what completed. For rollback use the older program and its independent pre-upgrade backup. Preserve the upgraded library.
 - **Remove**  The installer targets Windows Installed apps. For portable use, keep UserData, Models, Cache and libraries. Remove only verified program files. Keep components in use by other versions, edited client settings and independent backups. Manage host integrations separately.
@@ -34,7 +36,7 @@ Link one parent folder after checking its scope. Source files stay in place. Pac
 
 ### Offline components
 
-Name search works offline without a model. In Offline models select a verified .sjpack archive, a compatible .sjmodel data descriptor or a currently enabled component subfolder under another library’s Components folder. Reuse is read-only and requires separate approval. No weights are included.
+Name search works offline without a model. In Offline models select a verified .stpack archive, a compatible .stmodel data descriptor or a currently enabled component subfolder under another library’s Components folder. Reuse is read-only and requires separate approval. No weights are included.
 
 Read [Offline models and terms](Notices/Consent.md) first. You need the verified local search component before selecting EmbeddingGemma 2 weights. A weights folder alone cannot run inference. To reuse native weights, choose Verify a local Hugging Face model folder. This build accepts the verified set of eight files only, including config.json, model.safetensors, tokenizer and preprocessing files. Keep the folder intact and free of scripts. It is verified in place. Legacy GGUF descriptions and GPU indexing remain disabled pending validation.
 
@@ -118,7 +120,7 @@ Each batch accepts up to 128 selections, 2,048 files and 30 GiB. ZIP support is 
 
 ## Specification checks
 
-Use More → Custom checks to create, duplicate or edit a preset. Import plain JSON or a legacy .sjcheck under the checks menu. Enable it separately. Editing increments the version. Enable the new version before making it the library default. Removing, replacing or disabling a default clears the selection.
+Use More → Custom checks to create, duplicate or edit a preset. Import plain JSON or a .stcheck under the checks menu. Enable it separately. Editing increments the version. Enable the new version before making it the library default. Removing, replacing or disabling a default clears the selection.
 
 Select items and open More → Batch checks and export. Check the readings, units and inclusive limits. Save a report or preset in a new location. Missing readings remain unknown. This UTF-8 JSON example uses an illustrative height range.
 
@@ -138,14 +140,14 @@ Use mm for widthMm, depthMm and heightMm, px for widthPx and heightPx, and count
 
 ## Upgrade saved metadata
 
-This build uses library format 4. When opening a format 1–3 library, choose Back up and upgrade. Shijing first verifies a snapshot in a separate folder under Backups, even if daily backups are off. Cancelling or a failed backup leaves the earlier schema in place. After upgrading, use the new version. To return to the earlier version, close this app and restore the pre-upgrade snapshot to a separate location in the earlier app. Keep later edits separately.
+This build uses library format 4. When opening a format 1–3 library, choose Back up and upgrade. SceneTrove first verifies a snapshot in a separate folder under Backups, even if daily backups are off. Cancelling or a failed backup leaves the earlier schema in place. After upgrading, use the new version. To return to the earlier version, close this app and restore the pre-upgrade snapshot to a separate location in the earlier app. Keep later edits separately.
 
 Batch editing supports up to 128 items. Review changes before applying them. Unspecified fields stay intact. Metadata and the current undo record share a 4 MiB limit. A batch that would exceed the limit is rejected in full. Result cards explain matches on the original name, title, tags, item aliases, category or description.
 
 ## Move a library using ZIP
 
 1. Select the items to bring along. In the cross-library tools choose Library migration ZIP with selected files. Choose a separate local destination. Review each original, dependency and permission, then select Back up and create ZIP.
-2. Save the SHA-256 digest in the export receipt. Shijing.zip includes a complete library snapshot with unselected records, local paths, saved covers and receipts. The ZIP is unencrypted. The migration.json manifest records the selection and omitted keys by source. SHA256SUMS.txt lists the internal digests. Keep all other originals, external libraries, models, working copies and projects separately.
+2. Save the SHA-256 digest in the export receipt. SceneTrove.zip includes a complete library snapshot with unselected records, local paths, saved covers and receipts. The ZIP is unencrypted. The migration.json manifest records the selection and omitted keys by source. SHA256SUMS.txt lists the internal digests. Keep all other originals, external libraries, models, working copies and projects separately.
 3. Close the original library. At startup choose Migrate or restore, then Restore a library migration ZIP. Choose a trusted file and a new location. Compare the digest to the original receipt. Internal checksums alone cannot authenticate the sender.
 4. Review LibraryData and Files in the recovered folder. Select the library, open it and grant access to sources again. If the original folder cannot be reconnected, link the relevant source under Files separately and check its identity. Old references may require review. The library keeps its ID. Only one copy can be writable at a time. Rebuild indexes after verifying the restored data.
 
@@ -157,7 +159,7 @@ When only a source drive goes offline, authorized records show **Offline** and t
 
 Choose **Back up library** to create a snapshot in Backups or a separate local folder. Keep the whole backup folder together. It covers catalog decisions, custom covers and any migration receipt. Older backups may cover less.
 
-The first change of the day triggers a backup in Backups / Daily. Shijing keeps seven by default. Change the automatic backup setting to retain 1 to 90 copies or turn it off. Manual copies are kept separately. Failed snapshots leave previous copies in place. Altered or busy backup sets are skipped.
+The first change of the day triggers a backup in Backups / Daily. SceneTrove keeps seven by default. Change the automatic backup setting to retain 1 to 90 copies or turn it off. Manual copies are kept separately. Failed snapshots leave previous copies in place. Altered or busy backup sets are skipped.
 
 Back up originals, managed copies, model files and host projects separately. Database recovery does not undo external file changes.
 
@@ -167,12 +169,12 @@ Restore into a separate location. Approve sources again after recovery. To roll 
 
 ## Blender delivery and return
 
-The tested configuration uses Blender 5.2.3 LTS in background mode on Windows with an empty, dedicated asset file, PNGs and self-contained static GLBs. When available, ShijingBlender.zip is a separate add-on outside both Windows packages. Shijing does not install it. Use an isolated profile and a new directory. Enable the verified add-on there and save a fresh .blend without scene objects. Interactive menus and mouse use still need human verification.
+The tested configuration uses Blender 5.2.3 LTS in background mode on Windows with an empty, dedicated asset file, PNGs and self-contained static GLBs. When available, SceneTroveBlender.zip is a separate add-on outside both Windows packages. SceneTrove does not install it. Use an isolated profile and a new directory. Enable the verified add-on there and save a fresh .blend without scene objects. Interactive menus and mouse use still need human verification.
 
 1. Select items with confirmed usage and copying rights. Open Project delivery and history, choose Blender → Prepare a new archive and select a local folder outside the library and sources. Review the names and size. The limits are 32 items, 64 MiB each and 128 MiB total. GLB support covers one static mesh with applied transforms and embedded PNGs. Resolve external references, unsupported formats and naming conflicts in a separate copy.
-2. In the dedicated Blender file use File → Import → Shijing and choose ShijingArchive.json. Review the destination and proposed additions or reuse. Confirmation saves asset data blocks without placing scene instances. Keep the adjacent .blend.shijing directory. If an operation was interrupted, keep this directory and project together and verify the original operation before continuing.
-3. Close and reopen the file. In the Asset Browser select local assets from one batch and choose Verify. In Shijing select the original revisions, choose Verify a reopen receipt and select reopened.json from the corresponding operation folder. Check the source and target before confirming. Project history reports observations made at that time. A later edit may have changed the file.
-4. Use Export to Shijing in the Asset Browser to return selected items. Collect the new Return folder into a separate managed location. Review counts, duplicates and rights before committing. If you choose to link instead, keep the export folder. Check the mesh, materials and transforms of newly exported GLBs.
+2. In the dedicated Blender file use File → Import → SceneTrove and choose SceneTroveArchive.json. Review the destination and proposed additions or reuse. Confirmation saves asset data blocks without placing scene instances. Keep the adjacent .blend.scenetrove directory. If an operation was interrupted, keep this directory and project together and verify the original operation before continuing.
+3. Close and reopen the file. In the Asset Browser select local assets from one batch and choose Verify. In SceneTrove select the original revisions, choose Verify a reopen receipt and select reopened.json from the corresponding operation folder. Check the source and target before confirming. Project history reports observations made at that time. A later edit may have changed the file.
+4. Use Export to SceneTrove in the Asset Browser to return selected items. Collect the new Return folder into a separate managed location. Review counts, duplicates and rights before committing. If you choose to link instead, keep the export folder. Check the mesh, materials and transforms of newly exported GLBs.
 5. Back up the project and receipts before withdrawing a batch. Review the operation ID under Withdraw batch. Only unchanged new objects without later references are eligible. Reused objects and the original archive remain. The operation stops on modified files, missing evidence or mismatched receipts. Finish current operations before disabling the add-on. Keep your project and receipt folder.
 
 ## Library filters and exported copies
@@ -186,9 +188,9 @@ Project delivery and history can export selected originals with or without their
 Use the optional editor module only in a new authorized test project on Windows x64 with UE 5.9.0, BuildId 61469031. Neither Windows package installs it. Read UE.md first. Verify the separate source, distribution channel and editor build.
 
 1. Select one self-contained static FBX and one base color PNG. Review usage and copying rights, the single material slot and the names. In Project delivery and history choose Blender / UE → Prepare a new archive. Use a folder outside the library and its sources.
-2. In the dedicated editor enter `Shijing.Receive`. Select ShijingArchive.json. Confirm the project, operation, names and material mapping. The module saves three packages and requests selection in the Content Browser. Keep the project's Saved/Shijing folder.
-3. Close and reopen the project. Enter `Shijing.Verify` and choose saved.json under the original operation ID. Back in Shijing select the two original revisions and choose Blender / UE → Verify a reopen receipt. Select reopened.json beside saved.json. Shijing reads the report, project descriptor and three saved packages. Verify the origin of the report before recording it. Project history records an observation at a specific time.
-4. To return assets select the mesh in the Content Browser. Use `Shijing.Return`, review the same saved.json and confirm the mesh, material and texture. Once result.json appears, collect the complete Returned/Content folder into a separate managed location. Keep the source available if you explicitly choose a link.
+2. In the dedicated editor enter `SceneTrove.Receive`. Select SceneTroveArchive.json. Confirm the project, operation, names and material mapping. The module saves three packages and requests selection in the Content Browser. Keep the project's Saved/SceneTrove folder.
+3. Close and reopen the project. Enter `SceneTrove.Verify` and choose saved.json under the original operation ID. Back in SceneTrove select the two original revisions and choose Blender / UE → Verify a reopen receipt. Select reopened.json beside saved.json. SceneTrove reads the report, project descriptor and three saved packages. Verify the origin of the report before recording it. Project history records an observation at a specific time.
+4. To return assets select the mesh in the Content Browser. Use `SceneTrove.Return`, review the same saved.json and confirm the mesh, material and texture. Once result.json appears, collect the complete Returned/Content folder into a separate managed location. Keep the source available if you explicitly choose a link.
 5. Stop on a changed target, missing permission, collision, missing receipt or disconnection. Review the original operation and actual project before another action. Check later references and keep an independent backup before withdrawing anything. A library restore cannot undo an import. See UE.md and Recovery.md.
 
 ## Reconnect linked sources
@@ -204,10 +206,10 @@ When a source goes offline, cached records can remain visible. Reconnect the ori
 ## Send to a connected project
 
 1. Create a private local exchange folder outside your library, source files and projects. Avoid shared drives, synchronized folders and locations writable by others.
-2. In the new dedicated UE project use `Shijing.Connect`. In Blender save the dedicated asset file and choose File → Import → Connect to Shijing. Select the folder and check the project name and code. Connecting only advertises the current session and supported inputs.
-3. Select the revisions in Shijing. In Project delivery and history choose Send to a connected project, then select the same folder. Check the host, version, project and eight-character code. Explicitly select the destination when several projects are available.
-4. Verify the files and confirm sending. In UE drag the manifest from the pending-dialog handle to the Content Browser root, or select ShijingArchive.json with `Shijing.Receive`. In Blender use File → Import → Shijing. Review the transfer in the host within five minutes. Import requires separate confirmation. No instance is placed in a scene.
-5. Close the project, use `Shijing.Disconnect` in UE or choose Disconnect Shijing in Blender to end the session. A broken connection never redirects content to another project. Keep the archive and receipts. Reconcile any uncertain operation before starting a new one. Disconnection cannot retrieve earlier copies.
+2. In the new dedicated UE project use `SceneTrove.Connect`. In Blender save the dedicated asset file and choose File → Import → Connect to SceneTrove. Select the folder and check the project name and code. Connecting only advertises the current session and supported inputs.
+3. Select the revisions in SceneTrove. In Project delivery and history choose Send to a connected project, then select the same folder. Check the host, version, project and eight-character code. Explicitly select the destination when several projects are available.
+4. Verify the files and confirm sending. In UE drag the manifest from the pending-dialog handle to the Content Browser root, or select SceneTroveArchive.json with `SceneTrove.Receive`. In Blender use File → Import → SceneTrove. Review the transfer in the host within five minutes. Import requires separate confirmation. No instance is placed in a scene.
+5. Close the project, use `SceneTrove.Disconnect` in UE or choose Disconnect SceneTrove in Blender to end the session. A broken connection never redirects content to another project. Keep the archive and receipts. Reconcile any uncertain operation before starting a new one. Disconnection cannot retrieve earlier copies.
 
 ## Search alongside an editor
 
@@ -218,15 +220,15 @@ Only single foreground CPU requests use this permission. Existing client and ass
 ## UE native packages and batch return
 
 - This build was tested with UE 5.9.0 CL 61469031. Keep standalone static mesh, Material and Texture2D .uasset files under their original Content-relative paths. Select the static meshes and send to a connected project. Verified dependencies are included by default. Opt into a whole group before review if needed. Check every mesh, module and mount. The editor refuses incomplete, conflicting or edited targets.
-- Confirm in the editor, reopen the project and verify saved.json for the original operation. In Shijing select every mesh entry in that operation and review the adjacent reopened.json. Counts include dependencies.
-- Select saved meshes in the Content Browser, right-click **Add to Shijing** and check dependencies, size and permission to copy. Collect the indicated Content folder in Shijing. A renamed managed copy preserves the Content layer. Keep linked sources available. See the [UE project guide](UE.md).
+- Confirm in the editor, reopen the project and verify saved.json for the original operation. In SceneTrove select every mesh entry in that operation and review the adjacent reopened.json. Counts include dependencies.
+- Select saved meshes in the Content Browser, right-click **Add to SceneTrove** and check dependencies, size and permission to copy. Collect the indicated Content folder in SceneTrove. A renamed managed copy preserves the Content layer. Keep linked sources available. See the [UE project guide](UE.md).
 
-## Leaving Shijing and recovering work
+## Leaving SceneTrove and recovering work
 
 Open Sources & tasks to review pending work. Economy, Balanced and Performance change only the gap between batches of scanning, analysis and preview generation. Balanced is the default. The preview memory limit is 32, 80 or 128 MiB, with 80 MiB as the default. Usage is a pixel estimate. Currently displayed images may occupy additional memory. Freeing idle previews leaves originals, disk caches, indexes and manual covers intact. Both settings apply to this open library session.
 
 Pause background work to retain scan progress at a batch boundary and request a pause of current indexing. You can also pause indexing on its own. Check sources before resuming. Review failed or cancelled work and changed sources separately.
 
-- Minimize keeps a taskbar button. More → Hide in tray keeps active grants and tasks running. In the tray open Shijing, view progress, pause, resume or request exit.
-- Close exits directly when there is no pending work. Otherwise check the listed tasks and recovery details. Cancel or dismiss the prompt to keep working. Keep running hides the window in the tray. Quit Shijing stops new requests, waits for safe completion and releases the library.
+- Minimize keeps a taskbar button. More → Hide in tray keeps active grants and tasks running. In the tray open SceneTrove, view progress, pause, resume or request exit.
+- Close exits directly when there is no pending work. Otherwise check the listed tasks and recovery details. Cancel or dismiss the prompt to keep working. Keep running hides the window in the tray. Quit SceneTrove stops new requests, waits for safe completion and releases the library.
 - On reopening check Sources & tasks or Offline models. Reconcile uncertain file and project operations before sending again.

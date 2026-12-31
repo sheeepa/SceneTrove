@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Models.Domain;
-namespace Shijing.Modules.Models.Application;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Models.Domain;
+namespace SceneTrove.Modules.Models.Application;
 
 public sealed class ModelService(IModelRuntime runtime) : IModelService, IForegroundAccess
 {

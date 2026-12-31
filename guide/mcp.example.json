@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "shijing": {
-      "command": "C:\\Applications\\Shijing\\App\\Shijing.Mcp.exe",
+    "scenetrove": {
+      "command": "C:\\Applications\\SceneTrove\\App\\SceneTrove.Mcp.exe",
       "args": []
     }
   }

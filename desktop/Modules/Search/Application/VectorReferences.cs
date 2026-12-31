@@ -1,9 +1,9 @@
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Search.Contracts;
-namespace Shijing.Modules.Search.Application;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+namespace SceneTrove.Modules.Search.Application;
 
 public sealed partial class VectorSearch
 {

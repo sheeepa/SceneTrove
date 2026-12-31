@@ -3,12 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Shijing.ApplicationContracts;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class StudioWindow
 {
@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         cancel.IsCancel=true;
         var controls=Line(cancel,
             Button(Say("后台继续运行","Keep running"),()=>dialog.Close(Choice.Background)),
-            Button(Say("退出拾景","Quit Shijing"),()=>dialog.Close(Choice.Quit),true));
+            Button(Say("退出拾景","Quit SceneTrove"),()=>dialog.Close(Choice.Quit),true));
         controls.HorizontalAlignment=HorizontalAlignment.Right;
         controls.Margin=new(0,15,0,0);
         DockPanel.SetDock(controls,Dock.Bottom);

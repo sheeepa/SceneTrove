@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 // A location is a selection, never an instruction to import a foreign database.
 public sealed record LibraryChoice(string Folder,string? ExistingId,long FreeBytes);

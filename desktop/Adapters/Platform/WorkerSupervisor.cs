@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 /// <summary>
 /// Attach an owned child before sending any request. Closing this scope ends the entire job.

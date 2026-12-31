@@ -1,12 +1,12 @@
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Search.Domain;
-using Shijing.Modules.Metadata.Application;
-using static Shijing.StudioHost.LibraryScope;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Search.Domain;
+using SceneTrove.Modules.Metadata.Application;
+using static SceneTrove.StudioHost.LibraryScope;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Adapts the desktop protocol while preserving one authorization snapshot per list.
 internal sealed class CatalogQueries(LibraryScope scope, RootStore roots, CatalogStore store, SelectionStore decisions, DocumentStore documents)
@@ -128,7 +128,7 @@ internal sealed class CatalogQueries(LibraryScope scope, RootStore roots, Catalo
             var reasons=new List<string>();
             if(search.Name.Length>0)
             {
-                if (Matches(entry.Name) || Matches(Shijing.Modules.Catalog.Domain.CatalogPaths.Leaf(entry.File.Key)))
+                if (Matches(entry.Name) || Matches(SceneTrove.Modules.Catalog.Domain.CatalogPaths.Leaf(entry.File.Key)))
                     reasons.Add("name");
                 else if (search.MatchRelativePath && Matches(entry.File.Key)) reasons.Add("relative_path");
                 if (Matches(note?.Title)) reasons.Add("title");
@@ -170,7 +170,7 @@ internal sealed class CatalogQueries(LibraryScope scope, RootStore roots, Catalo
             if (version>0)
             {
                 var matching=rows.Select(a=>new AssetReference(view.Stamp.LibraryId,a.AssetId,a.Rev)).ToHashSet();
-                var groups=Shijing.Modules.Relations.Application.RelationEngine.Confirmed(view.Stamp,version,document,matching);
+                var groups=SceneTrove.Modules.Relations.Application.RelationEngine.Confirmed(view.Stamp,version,document,matching);
                 var hidden=groups.SelectMany(g=>g.Members.Where(m=>m!=g.Preferred)).Select(m=>m.AssetId).ToHashSet();
                 var heads=groups.Select(g=>g.Preferred.AssetId).ToHashSet();
                 rows.RemoveAll(a=>hidden.Contains(a.AssetId));

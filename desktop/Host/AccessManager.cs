@@ -1,17 +1,17 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Adapters;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Host;
+namespace SceneTrove.Host;
 
 public sealed class AccessManager(ReadServices services, string library) : IClientApproval, IClientWork, IAsyncDisposable
 {
     static readonly string Config = JsonSerializer.Serialize(new
     {
-        mcpServers = new { shijing = new { command = Path.Combine(AppContext.BaseDirectory, "Shijing.Mcp.exe"),
+        mcpServers = new { scenetrove = new { command = Path.Combine(AppContext.BaseDirectory, "SceneTrove.Mcp.exe"),
             args = Array.Empty<string>() } }
     }, new JsonSerializerOptions { WriteIndented = true });
 

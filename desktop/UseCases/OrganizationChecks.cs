@@ -1,8 +1,8 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Validation.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Validation.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed class OrganizationChecks(INumericPolicy policy) : INumericChecks
 {

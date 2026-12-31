@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Library.Contracts;
 
 public interface ILibraryVersion
 {

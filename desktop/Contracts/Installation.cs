@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public enum InstallationTask { New, CopyLibrary, RestoreBackup, Remove }
 public sealed record InstallationRequest(InstallationTask Task,string Parent,string? Source);
 public sealed record InstallationResult(string ProgramDirectory,int Verified,bool Removed,bool PreferencesSkipped=false);

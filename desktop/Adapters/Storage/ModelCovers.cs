@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // Cover changes are independent of the source revision. Keep the original preview for a lossless reset.
 public sealed class ModelCovers(LibraryDatabase db)

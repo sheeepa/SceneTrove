@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Contracts;
-using static Shijing.Modules.Delivery.Domain.ProjectMapping;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Contracts;
+using static SceneTrove.Modules.Delivery.Domain.ProjectMapping;
 
-namespace Shijing.Modules.Delivery.Application;
+namespace SceneTrove.Modules.Delivery.Application;
 
 public static class TrialActions
 {

@@ -1,8 +1,8 @@
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed class RootStore(LibraryDatabase database) : IRootStore
 {

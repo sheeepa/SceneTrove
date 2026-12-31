@@ -2,9 +2,9 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 /// Immutable release manifest. Only the compiled catalog can choose membership and digests.
 internal sealed record PackSpec(string Role,int Format,string Archive,string Seal,long Bytes,int Files,string[] Requires)
@@ -12,7 +12,7 @@ internal sealed record PackSpec(string Role,int Format,string Archive,string Sea
     internal static readonly PackSpec[] Catalog=Read();
     static PackSpec[] Read()
     {
-        using var stream=typeof(PackSpec).Assembly.GetManifestResourceStream("Shijing.PublicComponents.json")
+        using var stream=typeof(PackSpec).Assembly.GetManifestResourceStream("SceneTrove.PublicComponents.json")
             ?? throw new InvalidDataException();
         var specs=JsonSerializer.Deserialize<PackSpec[]>(stream,new JsonSerializerOptions(JsonSerializerDefaults.Web)
             {RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true})!;
@@ -98,8 +98,8 @@ internal static class ComponentPackage
     public static void Install(PackSpec spec,string source,string fresh,IProgress<ComponentProgress> progress,CancellationToken token)
     {
         LocalPaths.ValidateLocal(source);
-        if(!Path.GetExtension(source).Equals(".sjpack",StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException(TextOf("请选择 .sjpack 离线组件包。"));
+        if(!Path.GetExtension(source).Equals(".stpack",StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException(TextOf("请选择 .stpack 离线组件包。"));
         using var file=ReadFile(source);
         if(file.Length<128 || file.Length>spec.Bytes+64L*1024*1024)throw new InvalidDataException(TextOf("组件包大小异常。"));
         ArchivePin.Get(spec.Role).Verify(file,progress,token);

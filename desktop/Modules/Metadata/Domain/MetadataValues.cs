@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Metadata.Domain;
+namespace SceneTrove.Modules.Metadata.Domain;
 
 internal static class MetadataValues
 {

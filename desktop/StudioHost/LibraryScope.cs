@@ -1,10 +1,10 @@
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class LibraryScope(LibraryDatabase db,RootStore roots,CatalogStore catalog,ISourceFiles files)
 {

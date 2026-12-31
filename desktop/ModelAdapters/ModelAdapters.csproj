@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <DefineConstants Condition="'$(ShijingManagedDesktop)' == 'true'">$(DefineConstants);SHIJING_MANAGED_DESKTOP</DefineConstants>
-    <RootNamespace>Shijing.ModelAdapters</RootNamespace>
-    <AssemblyName>Shijing.ModelAdapters</AssemblyName>
+    <DefineConstants Condition="'$(SceneTroveManagedDesktop)' == 'true'">$(DefineConstants);SCENETROVE_MANAGED_DESKTOP</DefineConstants>
+    <RootNamespace>SceneTrove.ModelAdapters</RootNamespace>
+    <AssemblyName>SceneTrove.ModelAdapters</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -16,8 +16,8 @@
     <ProjectReference Include="../Contracts/Contracts.csproj" />
     <ProjectReference Include="../ApplicationContracts/ApplicationContracts.csproj" />
     <Compile Include="../Adapters/ModelServices/*.cs" LinkBase="Models" />
-    <EmbeddedResource Include="../../tools/native_encoder.py" LogicalName="Shijing.Models.Encoder.py" />
-    <EmbeddedResource Include="../../release/PublicComponents.json" LogicalName="Shijing.Models.Components.json" />
+    <EmbeddedResource Include="../../tools/native_encoder.py" LogicalName="SceneTrove.Models.Encoder.py" />
+    <EmbeddedResource Include="../../release/PublicComponents.json" LogicalName="SceneTrove.Models.Components.json" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="[10.0.16]" />
     <PackageReference Include="SkiaSharp" Version="[3.119.4]" />
   </ItemGroup>

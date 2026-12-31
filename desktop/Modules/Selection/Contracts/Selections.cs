@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Selection.Contracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Selection.Contracts;
 
 public sealed record SelectionEntry(string Id, AssetReference? Asset, bool Chosen, string Note);
 public sealed record SceneRecord(string Id, string Name, string Note, long Revision, SelectionEntry[] Choices, bool File = false,

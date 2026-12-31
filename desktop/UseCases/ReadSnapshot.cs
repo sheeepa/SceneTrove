@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public delegate bool InputAccess(AssetReference asset,CatalogStamp stamp,IReadOnlySet<PackKey> allowed,CancellationToken ct);
 

@@ -1,13 +1,13 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Selection.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 internal static class OrganizationMapping
 {

@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Library.Contracts;
 
 // Scope and catalog revisions are part of the persisted job, instance IDs and permissions are not.
 public sealed record IndexPreference(bool Automatic,string Profile,bool Captions);

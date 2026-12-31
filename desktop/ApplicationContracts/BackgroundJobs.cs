@@ -1,4 +1,4 @@
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record IndexPolicy(bool Automatic, string Profile, bool Captions);
 public sealed record IndexWork(string State,string? Operation,string? Problem,int Attempts,long Sequence,

@@ -2,7 +2,7 @@
   {
     "role": "Search",
     "format": 1,
-    "archive": "Shijing-Search-2.sjpack",
+    "archive": "SceneTrove-Search-2.stpack",
     "seal": "9487ab96aaeef35e310123939b9ed182b3be37f5470ca145bae17f4bf18f5052",
     "bytes": 2048843225,
     "files": 8574,
@@ -11,7 +11,7 @@
   {
     "role": "Caption",
     "format": 1,
-    "archive": "Shijing-Caption-2.sjpack",
+    "archive": "SceneTrove-Caption-2.stpack",
     "seal": "d901b84d5f225c53987d9941fdc293afda2c069500d1a8cbd5bf8e32073a51c2",
     "bytes": 1977508864,
     "files": 29,
@@ -22,7 +22,7 @@
   {
     "role": "Accelerator",
     "format": 1,
-    "archive": "Shijing-Accelerator-2.sjpack",
+    "archive": "SceneTrove-Accelerator-2.stpack",
     "seal": "16a9891c95a5c381f233117ecb2be0e7bd9b3a28d337369ed6ed9018b01c3755",
     "bytes": 4545004461,
     "files": 2510,

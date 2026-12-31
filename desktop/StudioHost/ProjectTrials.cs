@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Application;
-using Shijing.Modules.Delivery.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Application;
+using SceneTrove.Modules.Delivery.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ProjectDelivery
 {
@@ -139,7 +139,7 @@ internal sealed partial class ProjectDelivery
                 await validate(item);
                 ct.ThrowIfCancellationRequested();
             }
-            catch(Exception e) when(e is OperationCanceledException or ReadFailure or Shijing.Contracts.CoreError or IOException or UnauthorizedAccessException)
+            catch(Exception e) when(e is OperationCanceledException or ReadFailure or SceneTrove.Contracts.CoreError or IOException or UnauthorizedAccessException)
             {
                 ledger.Finish(start.Id,TrialActions.Summary);
                 throw;

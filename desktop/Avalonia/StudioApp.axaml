@@ -1,6 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Shijing.Studio.StudioApp" RequestedThemeVariant="Dark">
+             x:Class="SceneTrove.Studio.StudioApp" RequestedThemeVariant="Dark">
   <Application.Resources>
     <SolidColorBrush x:Key="CanvasBrush" Color="#1C1C1E"/>
     <SolidColorBrush x:Key="Sidebar" Color="#232325"/>

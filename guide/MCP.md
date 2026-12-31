@@ -1,8 +1,12 @@
 # 拾景 · 本机客户端访问
 
+**全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。
+
+**Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.
+
 ## 开始与停止
 
-打开同一套程序中的 Shijing.Avalonia.exe，选择独立资料库。打开「AI 访问」，启用本次访问。复制面板中的配置到支持本机 stdio 的客户端。也可将客户端命令设为同目录的 Shijing.Mcp.exe，参数留空。命令行不需要密钥。客户端须与正在运行的桌面来自同一目录。
+打开同一套程序中的 SceneTrove.Avalonia.exe，选择独立资料库。打开「AI 访问」，启用本次访问。复制面板中的配置到支持本机 stdio 的客户端。也可将客户端命令设为同目录的 SceneTrove.Mcp.exe，参数留空。命令行不需要密钥。客户端须与正在运行的桌面来自同一目录。
 
 1. 客户端调用 `library_status`，等待批准时会收到 `not_available` 和 8 位配对码。三分钟内回到桌面核对配对码，选择允许分享的包。请先检查客户端是否会向云端转发数据。
 2. 默认只读。按需要单独批准缩略图、单件加标签或改展示名及撤销、导出预查、关联、选材篮、集合保存及单次备份。客户端名称仅供核对，留空时无法跨连接找回回执。不同客户端同名也彼此隔离。
@@ -34,15 +38,15 @@
 
 遇到 `stale_snapshot` 重新核对范围、物件和修订，`operation_mismatch` 表示请求号的输入不一致。遇到 `library_not_ready` 请检查桌面版本和开关。切换版本前关闭访问，保留新资料库和回执，使用旧程序及配套旧库回退。
 
-# Shijing · Local client access
+# SceneTrove · Local client access
 
 ## Connect and revoke
 
-Open Shijing.Avalonia.exe with a separate library. Enable AI access. Copy the configuration from the panel into a local stdio client, or set its command to the adjacent Shijing.Mcp.exe without arguments. Both executables must be in the same directory.
+Open SceneTrove.Avalonia.exe with a separate library. Enable AI access. Copy the configuration from the panel into a local stdio client, or set its command to the adjacent SceneTrove.Mcp.exe without arguments. Both executables must be in the same directory.
 
 1. Call `library_status`. A pending request returns `not_available` with an eight-character code. Within three minutes, match the code on the desktop and select the permitted packs. Review any cloud forwarding by your client.
 2. Read access is the default. Approve thumbnails, edits, export checks, relationship changes, basket access, saving collections and a local backup separately. Leave the label blank for session-only receipts. Identical labels do not share access.
-3. Call `library_status` again and refresh tool discovery. Grants last up to 30 minutes. Revoke one connection or disable access to end all connections. Closing Shijing ends access. Already disclosed information cannot be recalled.
+3. Call `library_status` again and refresh tool discovery. Grants last up to 30 minutes. Revoke one connection or disable access to end all connections. Closing SceneTrove ends access. Already disclosed information cannot be recalled.
 
 ## Find an asset and change a tag
 
@@ -76,7 +80,7 @@ For `stale_snapshot` refresh the scope and revision. For `operation_mismatch` ve
 - Inferred results are suggestions. Check `match_group`, evidence and unknown fields. For alternatives pass the visible asset handle and revision with preview permission, `mode=fast`, `action=alternatives` and an empty query or a modifier. Deep review is never automatic. The desktop must grant it separately for the current connection. Only request `mode=deep` when explicitly delegated. Check `mode_used` and `deep_not_completed` before relying on the result.
 - 深搜需要用户在配对时单独勾选，只限当前连接和已授权包。确认 `library_status` 的模式中包含 `deep`，并且用户明确委托后，才发送该模式。若返回 `deep_not_completed`，请按普通结果处理。
 - 委托文件归档或重开回执登记时，在桌面逐次选定资产、目录或报告并确认。只有获准连接可用 `host_exchange`。用 `library_status` 的 `project_plan` 和 `host_action` 分别填写 `plan_id` 与 `action`。客户端不能指定路径、启动宿主或确认工程写入。`get_asset` 的 `action=usage` 只读当前可见修订的历史。
-- Approve each archive or receipt on the desktop. Only that connection can use `host_exchange` with the returned plan and action. No paths or host commands are accepted. A files-ready response records delivery of files only. Use `get_asset` with `action=usage` for historical observations. Revoke access in Shijing to stop a client.
+- Approve each archive or receipt on the desktop. Only that connection can use `host_exchange` with the returned plan and action. No paths or host commands are accepted. A files-ready response records delivery of files only. Use `get_asset` with `action=usage` for historical observations. Revoke access in SceneTrove to stop a client.
 
 普通文件导出也可由桌面核准一次。选择「导出原件副本」或「导出原件与依赖」并复核全部成员、权限与目标目录，再使用 `host_exchange` 和桌面返回的动作。结果仅含核验状态和数量。客户端不能更换目录、读取源路径或扩大到其他资产。
 

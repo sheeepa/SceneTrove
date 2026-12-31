@@ -1,10 +1,10 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed partial class RelationService(ILibraryVersion library, IRelationSource source,
     IRelationEngine engine, IRepairWorkspace workspace, IFormatInspector inspector, TimeProvider clock)

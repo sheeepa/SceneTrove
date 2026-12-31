@@ -1,8 +1,8 @@
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
 using SkiaSharp;
-namespace Shijing.Adapters.Models;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class ManagedSearch
 {

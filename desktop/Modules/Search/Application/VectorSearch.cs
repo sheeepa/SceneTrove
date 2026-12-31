@@ -1,12 +1,12 @@
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Search.Domain;
-namespace Shijing.Modules.Search.Application;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Application;
 
 public sealed partial class VectorSearch(IModelService models, IVectorStore store, IPreviewPolicy previews) : IVectorSearch
 {

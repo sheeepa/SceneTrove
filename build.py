@@ -96,7 +96,7 @@ def main():
         stage = output/role
         project = ROOT/'desktop'/role
         common = ['--artifacts-path', output/('scene' if role=='SceneWorker' else 'build'),
-                  '-m:1','-p:Version=1.0.0','-p:ShijingManagedDesktop=true']
+                  '-m:1','-p:Version=1.0.0','-p:SceneTroveManagedDesktop=true']
         run('dotnet','restore',project,*common,'--source',feed,'--locked-mode',*(['-p:NuGetAudit=false'] if opts.offline else []))
         for f in common[1].rglob('*.nuget.g.targets'):
             require('Avalonia.BuildServices.targets' not in f.read_text('utf-8-sig'),'Unexpected build service')
@@ -118,7 +118,7 @@ def main():
         if role=='Avalonia':
             for name in plan['native']:
                 copy(stage/name,app/name)
-            assembly=(app/'Shijing.Avalonia.dll').read_bytes()
+            assembly=(app/'SceneTrove.Avalonia.dll').read_bytes()
             require(scene.encode() in assembly,'Reader binding failed')
     for name,digest in plan['runtime'].items():
         require(sha(dotnet/name)==digest, 'Runtime does not match the reviewed x64 SDK '+name)
@@ -146,14 +146,14 @@ def main():
         require(sorted(z.namelist())==sorted(files) and all(sha256(z.read(k)).hexdigest()==v
                 for k,v in files.items()),'Portable verification failed')
     if opts.test:
-        run(sys.executable,'-I','-B',ROOT/'checks/media_checks.py',app/'Shijing.SceneWorker.exe',cwd=temp)
+        run(sys.executable,'-I','-B',ROOT/'checks/media_checks.py',app/'SceneTrove.SceneWorker.exe',cwd=temp)
         test = ROOT/'checks/Checks.csproj'
         flags = ['--artifacts-path',output/'checks','-p:ProgramDirectory='+str(app)]
         run('dotnet','restore',test,*flags,'--source',feed,'--locked-mode',
             *(['-p:NuGetAudit=false'] if opts.offline else []))
         run('dotnet','build',test,*flags,'--no-restore','-c','Release','-m:1')
         run('dotnet',output/'checks/bin/Checks/release/Checks.dll',cwd=temp)
-        run(app/'Shijing.Avalonia.exe','--self-check',cwd=temp)
+        run(app/'SceneTrove.Avalonia.exe','--self-check',cwd=temp)
         require(all(sha(image/k)==v for k,v in files.items()),'Application files changed during test')
     print('OK',archive,sha(archive))
 

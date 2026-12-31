@@ -1,5 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Shijing.Studio.LibraryWindow" Title="拾景  ·  Shijing" Width="744" Height="438"
+        x:Class="SceneTrove.Studio.LibraryWindow" Title="拾景  ·  SceneTrove" Width="744" Height="438"
         MinWidth="540" MinHeight="390" WindowStartupLocation="CenterScreen">
   <Grid RowDefinitions="Auto,*,Auto" Margin="32,26">
     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">

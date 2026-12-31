@@ -1,6 +1,6 @@
 using Prowl.Clay.Importer;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 // A logical root cannot fall back to the host's working directory. Only the bound parent can return bytes.
 internal sealed class SceneInput : IFileResolver

@@ -1,11 +1,11 @@
 using System.Text;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.StudioHost.ArchivePreflight;
-using static Shijing.StudioHost.LibraryExchange;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.StudioHost.ArchivePreflight;
+using static SceneTrove.StudioHost.LibraryExchange;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class LibraryExchangeArchives(ManagedSession session)
 {
@@ -138,7 +138,7 @@ internal sealed class LibraryExchangeArchives(ManagedSession session)
             if (archive != null && (archive.Identity.Value != task.RestoreIdentity ||
                 Hash(Encode(Read(archive, ct))) != task.Digest)) throw new ReadFailure("archive_changed");
             foreach (var file in task.Document.Files) Current(task, file);
-            string staging = Path.Combine(parent.Name, ".Shijing-" + task.Ticket + ".pending");
+            string staging = Path.Combine(parent.Name, ".SceneTrove-" + task.Ticket + ".pending");
             OutsideLibrary(staging);
             ct.ThrowIfCancellationRequested();
             pending = null;

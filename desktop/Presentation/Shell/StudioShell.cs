@@ -1,12 +1,12 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Gallery;
-using Shijing.Presentation.Selection;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Gallery;
+using SceneTrove.Presentation.Selection;
 
-namespace Shijing.Presentation.Shell;
+namespace SceneTrove.Presentation.Shell;
 
 public sealed partial class StudioShell : ObservableObject, IDisposable
 {

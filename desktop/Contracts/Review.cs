@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record Estimate(string SceneId,string Revision,string TargetId,string[] Approved,
     string Status,string Message,string[] Facts);

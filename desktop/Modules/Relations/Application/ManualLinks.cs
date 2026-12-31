@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.Modules.Relations.Application;
+namespace SceneTrove.Modules.Relations.Application;
 
 // Replay only explicit decisions, pinned to both revisions. Never infer a group from a name or digest.
 internal sealed class ManualLinks

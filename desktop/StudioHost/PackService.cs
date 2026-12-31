@@ -1,14 +1,14 @@
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Modules.Catalog.Application;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Preview.Application;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
-using static Shijing.StudioHost.LibraryScope;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Modules.Catalog.Application;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Preview.Application;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
+using static SceneTrove.StudioHost.LibraryScope;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class PackService(LibraryScope scope,RootStore roots,CatalogStore catalog,SelectionStore selection,
     CatalogQueries queries,ScanService scans,RootChanges changes,LocalSources files,Func<byte[][],byte[]> contactSheet) : IPacks

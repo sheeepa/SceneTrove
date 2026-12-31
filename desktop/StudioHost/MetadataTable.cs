@@ -4,11 +4,11 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.VisualBasic.FileIO;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Search.Application;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Application;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // A sheet is an interchange of personal metadata only. It never carries terms of use,
 // automatic suggestions, operation IDs, executable extensions or local storage paths.

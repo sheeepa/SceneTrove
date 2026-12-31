@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 // A plan describes a single approved request. It never contains a library path,
 // search phrase, private bearer URL, account identifier or machine identifier.

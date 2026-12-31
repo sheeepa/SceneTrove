@@ -1,6 +1,6 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 public sealed record NoteRow(Asset Asset,string Source,string? Note)
 {

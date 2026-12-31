@@ -1,11 +1,11 @@
 using Avalonia.Controls;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static partial class ProjectDialogs
 {
@@ -68,9 +68,9 @@ internal static partial class ProjectDialogs
         if(client==null)
         {
             await exchange.ConfirmAsync(plan.Ticket,default);
-            model.Desk.Notify(send && ue?Say("在隔离 UE 工程内用 Shijing.Receive 选择归档清单。","Use Shijing.Receive in an isolated UE project to select the archive manifest."):
-                send?Say("已生成归档。请在 Blender 中打开归档内的 ShijingArchive.json。",
-                "Archive ready. Choose its ShijingArchive.json in Blender."):
+            model.Desk.Notify(send && ue?Say("在隔离 UE 工程内用 SceneTrove.Receive 选择归档清单。","Use SceneTrove.Receive in an isolated UE project to select the archive manifest."):
+                send?Say("已生成归档。请在 Blender 中打开归档内的 SceneTroveArchive.json。",
+                "Archive ready. Choose its SceneTroveArchive.json in Blender."):
                 Say("已登记重开回执。","Reopen receipt recorded."));
         }
         return plan.Ticket;

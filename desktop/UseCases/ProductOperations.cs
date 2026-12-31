@@ -1,7 +1,7 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public interface IClientProducts : IPrimaryPacks
 {

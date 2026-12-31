@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public sealed record PackScope(string PackId,string Generation,string Name);
 public sealed record PackLocation(string PackId);
 public sealed record Pack(string SourceId,int Meshes,int Blueprints,int Images,string Revision,bool Pinned,

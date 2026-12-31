@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed class PreviewQuery(ReadSnapshot reads, IThumbnailSource source, IPreviewPolicy policy,
     IPreviewEncoder encoder,Func<CatalogItem,string,CancellationToken,Task<byte[]>>? matched=null) : IPreviewQuery

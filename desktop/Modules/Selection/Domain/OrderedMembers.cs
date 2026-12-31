@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Selection.Domain;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Selection.Domain;
 
 public static class OrderedMembers
 {

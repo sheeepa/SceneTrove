@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 // Desktop-only capability. A remote request supplies neither a path nor a grant.
 public sealed record ApprovedComparison(string Client,string Library,

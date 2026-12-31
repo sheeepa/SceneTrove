@@ -1,5 +1,5 @@
 using System.Numerics;
-namespace Shijing.Modules.Preview.Domain;
+namespace SceneTrove.Modules.Preview.Domain;
 
 // Deterministic studio illumination for a static material sample, not a host material import.
 public static class TextureLight

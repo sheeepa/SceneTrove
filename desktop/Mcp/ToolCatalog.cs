@@ -4,9 +4,9 @@ using System.Text.Json.Nodes;
 using ModelContextProtocol.Server;
 using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
-using Shijing.ApplicationContracts;
+using SceneTrove.ApplicationContracts;
 
-namespace Shijing.Mcp;
+namespace SceneTrove.Mcp;
 
 // The public schema is narrower than the desktop API. Only these properties can cross the pipe.
 internal static class ToolCatalog
@@ -24,7 +24,7 @@ internal static class ToolCatalog
     public static readonly Tool[] Tools =
     [
         Define("library_status", "检查本次授权与检索状态。 Check access, available search modes and index coverage. " +
-            "Ask the user to match the pairing code in Shijing if access is pending.", new { }),
+            "Ask the user to match the pairing code in SceneTrove if access is pending.", new { }),
         Define("list_packs", "分页列出获准资产包。 List only approved packs in this desktop session.",
             new { cursor = Cursor, limit = Limit }),
         Define("search_assets", "按名称或本地语义查找物件。 Search by name or local semantics. Deep requires separate desktop delegation and an explicit request. " +

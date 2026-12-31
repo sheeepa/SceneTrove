@@ -1,5 +1,5 @@
-using Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Catalog.Contracts;
 
-namespace Shijing.Modules.Relations.Contracts;
+namespace SceneTrove.Modules.Relations.Contracts;
 
 public sealed record CatalogRelation(StoredAsset Item, FormatObservation? Observation, bool Current, bool CanCopy);

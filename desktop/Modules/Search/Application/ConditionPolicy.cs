@@ -1,9 +1,9 @@
-using Shijing.Kernel;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Search.Domain;
-using static Shijing.Modules.Search.Domain.ConditionEvidence;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Search.Domain;
+using static SceneTrove.Modules.Search.Domain.ConditionEvidence;
 
-namespace Shijing.Modules.Search.Application;
+namespace SceneTrove.Modules.Search.Application;
 
 public sealed class ConditionPolicy : IConditionPolicy
 {

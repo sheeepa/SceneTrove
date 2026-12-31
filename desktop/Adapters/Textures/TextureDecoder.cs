@@ -1,12 +1,12 @@
 using System.Buffers.Binary;
 using System.Numerics;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Application;
-using Shijing.Modules.Preview.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Application;
+using SceneTrove.Modules.Preview.Contracts;
 using SkiaSharp;
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 internal sealed class TextureRaster(TextureInfo info, byte[] data) : ITextureSamples
 {

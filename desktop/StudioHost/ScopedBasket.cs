@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.UseCases;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.UseCases;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class ApplicationBasket : IApprovedBaskets
 {

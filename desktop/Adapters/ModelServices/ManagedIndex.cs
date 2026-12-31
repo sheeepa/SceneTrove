@@ -1,7 +1,7 @@
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-namespace Shijing.Adapters.Models;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class ManagedSearch
 {

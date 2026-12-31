@@ -1,11 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Shijing.ApplicationContracts;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed class AccessDialogs(Window owner, StudioShell shell)
 {
@@ -26,7 +26,7 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
             Text(Say($"只批准所选修订，共 {plan.Bytes:N0} 字节，五分钟内可按原计划重试。",
                 $"This approval covers one revision of {plan.Bytes:N0} bytes. The same plan can be retried for five minutes.")),
             Text(location?Say("接收方将知道本机路径，并可能凭自身的系统权限打开文件。","The recipient will know the local path and may be able to open it with its own system permissions."):
-                Say("客户端可取走这份原件。拾景不会在回复中附加系统路径。","The client can retrieve the entire file. Shijing omits its system path."),true),
+                Say("客户端可取走这份原件。拾景不会在回复中附加系统路径。","The client can retrieve the entire file. SceneTrove omits its system path."),true),
             Text(Say("外部客户端可能把收到的资料传到云端。","External clients may send received data to the cloud."),true),confirm);
         return await Dialogs.ShowAsync(owner,title,review,Say("仅批准此项","Approve this item only"),690,515,()=>confirm.IsChecked==true)
             ?plan.Ticket:null;
@@ -40,7 +40,7 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
         if(parent==null)return null;
         var plan=await service.PreviewMoveAsync(references,parent,default,code);
         var review=Stack(Text(Say("当前配对码 ","Current pairing code ")+code),
-            ExchangeDialogs.MoveNotice(plan.Summary),Text(Path.Combine(plan.Archive.Destination,"Shijing.zip")),
+            ExchangeDialogs.MoveNotice(plan.Summary),Text(Path.Combine(plan.Archive.Destination,"SceneTrove.zip")),
             Text(Say("客户端只会收到完成状态。请核实其中的原件、依赖和目标。确认仅在 5 分钟内有效。",
                 "Only status is returned to the client. Verify files, dependencies and destination. Valid for five minutes."),true));
         foreach(var issue in plan.Archive.Problems)review.Children.Add(Text(ExchangeDialogs.Problem(issue)));
@@ -252,7 +252,7 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
                 if(picked.Count==0){access.Revoke(peer.PairCode);return;}
                 using var file=picked.Single();
                 await using var stream=await file.OpenReadAsync();
-                if(!stream.CanSeek || stream.Length is <=0 or >8388608)throw new Shijing.Kernel.ReadFailure("invalid_input");
+                if(!stream.CanSeek || stream.Length is <=0 or >8388608)throw new SceneTrove.Kernel.ReadFailure("invalid_input");
                 reference=new byte[(int)stream.Length];
                 await stream.ReadExactlyAsync(reference);
             }

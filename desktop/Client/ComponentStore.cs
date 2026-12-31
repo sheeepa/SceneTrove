@@ -1,7 +1,7 @@
 using System.Text;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Client;
+namespace SceneTrove.Client;
 
 // This installer owns files only under the selected library. It never edits the catalog
 // or launches a model. Core independently admits the selected folders on next startup.

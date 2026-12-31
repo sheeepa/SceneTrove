@@ -1,17 +1,17 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Search.Domain;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Adapters.Models;
-using static Shijing.StudioHost.LibraryExchange;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Search.Domain;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Adapters.Models;
+using static SceneTrove.StudioHost.LibraryExchange;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Secondary handles live for one operation only. Approval does not open a second application session.
 internal sealed partial class LibraryExchangeSearch(ManagedSession session)

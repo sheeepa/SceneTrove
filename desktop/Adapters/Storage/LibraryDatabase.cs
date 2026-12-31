@@ -1,8 +1,8 @@
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // One UI session, one connection. Transactions never contain directory enumeration, decoding or inference.
 public sealed class LibraryDatabase : ILibraryVersion, IDisposable
@@ -42,7 +42,7 @@ public sealed class LibraryDatabase : ILibraryVersion, IDisposable
         {
             // Existence, not thread ownership, is the lease. Also excludes a second
             // writable copy of the same library opened from a different directory.
-            var name=(OperatingSystem.IsWindows()?@"Global\":"")+"Shijing.Library."+id.ToLowerInvariant();
+            var name=(OperatingSystem.IsWindows()?@"Global\":"")+"SceneTrove.Library."+id.ToLowerInvariant();
             identityLease=new Mutex(false,name,out var firstWriter);
             if (!firstWriter) throw new ReadFailure("busy");
             if (create) File.Open(Filename,FileMode.CreateNew,FileAccess.Write,FileShare.None).Dispose();
@@ -145,7 +145,7 @@ public sealed class LibraryDatabase : ILibraryVersion, IDisposable
     public static void RequireClosed(string id)
     {
         if (!Guid.TryParseExact(id,"N",out _)) throw new ReadFailure("invalid_library");
-        if (Mutex.TryOpenExisting((OperatingSystem.IsWindows()?@"Global\":"")+"Shijing.Library."+id.ToLowerInvariant(),out var other))
+        if (Mutex.TryOpenExisting((OperatingSystem.IsWindows()?@"Global\":"")+"SceneTrove.Library."+id.ToLowerInvariant(),out var other))
         {
             other.Dispose();
             throw new ReadFailure("busy");

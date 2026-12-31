@@ -1,15 +1,15 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Application;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
-using static Shijing.StudioHost.LibraryExchange;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Application;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
+using static SceneTrove.StudioHost.LibraryExchange;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // One pending desktop approval per library. The ticket and the input paths never leave this process.
 internal sealed partial class FileTransfer(ManagedSession session, ICopyJournal journal, LocalSources disk,
@@ -25,7 +25,7 @@ internal sealed partial class FileTransfer(ManagedSession session, ICopyJournal 
     static string Digest<T>(T value) => Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value)));
     static bool Allowed(string key) => ArchiveFiles.Key(key) && Known(key) && Extension(key) is not ("uproject" or "uplugin");
     static string Target(CopyBatch b) => Path.Combine(b.Parent,b.Leaf);
-    static string Staging(CopyBatch b) => Path.Combine(b.Parent,".Shijing-" + b.Operation + ".pending");
+    static string Staging(CopyBatch b) => Path.Combine(b.Parent,".SceneTrove-" + b.Operation + ".pending");
     static bool Occupied(string path) => Path.Exists(path) || new DirectoryInfo(path).LinkTarget != null;
     static bool LeafName(string leaf) => ArchiveFiles.Key(leaf) && !leaf.Contains('/') && !leaf.StartsWith('.') &&
         leaf.Length<=160 && leaf is not ("WorkshopCopies" or "ModelsV1" or "RepairCopies");

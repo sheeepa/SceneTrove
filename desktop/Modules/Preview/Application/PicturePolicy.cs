@@ -1,6 +1,6 @@
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Preview.Domain;
-namespace Shijing.Modules.Preview.Application;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Preview.Domain;
+namespace SceneTrove.Modules.Preview.Application;
 
 public sealed class PicturePolicy : IPreviewPolicy
 {

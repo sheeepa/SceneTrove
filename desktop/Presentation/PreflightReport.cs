@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 public sealed partial class Workspace
 {

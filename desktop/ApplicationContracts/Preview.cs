@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.ApplicationContracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.ApplicationContracts;
 
 public enum PreviewSize { Gallery, Remote }
 public sealed record PreviewResult(byte[] Png, string? Problem = null);

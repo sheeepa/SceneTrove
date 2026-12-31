@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using SharpGLTF.Schema2;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 internal sealed class CatalogFailure(string code):Exception(code);
 internal sealed record Label(string Role,string LabelText)

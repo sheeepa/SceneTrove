@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Relations.Domain;
+namespace SceneTrove.Modules.Relations.Domain;
 
 // Strongly connected components on the bounded visible subgraph only.
 internal static class Cycles

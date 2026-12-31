@@ -1,10 +1,10 @@
 using System.Globalization;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 // During the desktop migration only the original reader interprets folder and collection filters.
 // Pass its exact revision set to the same C# scorer used by the restricted read service.

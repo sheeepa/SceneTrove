@@ -1,4 +1,4 @@
-# 从源码构建拾景 / Build Shijing from source
+# 从源码构建拾景 / Build SceneTrove from source
 
 此目录是 Windows 1.0.0 桌面应用的独立源码发行版。可以在空目录中构建，不需要既有的拾景程序、模型、账号、编辑器插件或 Git 历史。建议先用短的本机路径。构建只产生文件，安装须另行决定。
 
@@ -15,15 +15,15 @@
 在仓库根目录执行。输出目录必须尚不存在。默认构建可以访问 NuGet 官方源，已有完全缓存时可选离线模式。
 
 ```powershell
-python -B build.py --out ..\shijing-build --test
+python -B build.py --out ..\scenetrove-build --test
 ```
 
-第一次构建后打开 `..\shijing-build\Portable\App\Shijing.Avalonia.exe`。完整便携包为 `..\shijing-build\CommunityPortable.zip`。不要把资料库或个人文件放入构建目录。试运行使用新库。
+第一次构建后打开 `..\scenetrove-build\Portable\App\SceneTrove.Avalonia.exe`。完整便携包为 `..\scenetrove-build\CommunityPortable.zip`。不要把资料库或个人文件放入构建目录。试运行使用新库。
 
 如已有锁定的工具链及本机 NuGet 目录，可用以下命令离线构建，并同时生成社区安装器。示例目录需替换为自己的实际目录。WiX 文件夹须含 `wix.4.0.6.nupkg` 和 `wixtoolset.bal.wixext.4.0.6.nupkg`。不需要时省略 `--wix`。
 
 ```powershell
-python -B build.py --out ..\shijing-offline --offline --feed ..\nuget --wix ..\wix --test
+python -B build.py --out ..\scenetrove-offline --offline --feed ..\nuget --wix ..\wix --test
 ```
 
 - `--test` 会用合成输入验证隔离的 C# 读取器、对构建出的业务程序集执行 C# 检查，再启动桌面自检。桌面自检需要可用的 Windows 图形会话，使用临时空资料库。不会安装应用或加载真实工程。
@@ -36,6 +36,6 @@ python -B build.py --out ..\shijing-offline --offline --feed ..\nuget --wix ..\w
 
 Start in an PowerShell 7 x64 on Windows 11. Use the x64 .NET SDK 10.0.405 with its 10.0.16 runtime and Python 3.11+ with the standard library. Run either command above from the extracted repository. Pick a short, new local path for each output. The first command uses locked packages from NuGet. The second needs a local NuGet feed and both original WiX 4.0.6 packages. Omit `--wix` to skip the installer.
 
-The test switch runs isolated reader tests, checks the compiled business assembly and exercises a desktop window with temporary data. A graphical session is required. It does not install anything. Launch `Portable/App/Shijing.Avalonia.exe` or extract `CommunityPortable.zip` in full. The optional installer is `CommunitySetup.exe`.
+The test switch runs isolated reader tests, checks the compiled business assembly and exercises a desktop window with temporary data. A graphical session is required. It does not install anything. Launch `Portable/App/SceneTrove.Avalonia.exe` or extract `CommunityPortable.zip` in full. The optional installer is `CommunitySetup.exe`.
 
-The public build has a generic icon, a separate installation identity and a development profile. Do not compare its hashes with the branded download. Rebuild from the root after editing the isolated reader or its dependencies so the desktop embeds the updated bundle digest. No editor, model, private SDK, existing Shijing binary or Git history is needed. AI components remain optional. Keep the build directory separate from user data.
+The public build has a generic icon, a separate installation identity and a development profile. Do not compare its hashes with the branded download. Rebuild from the root after editing the isolated reader or its dependencies so the desktop embeds the updated bundle digest. No editor, model, private SDK, existing SceneTrove binary or Git history is needed. AI components remain optional. Keep the build directory separate from user data.

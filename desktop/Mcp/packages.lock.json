@@ -36,13 +36,13 @@
         "resolved": "11.0.1",
         "contentHash": "ZoXxzRlqESIeIQTa849ROokip2026g20rvyfA5ogrOmhrxXqn7Sqs8Y2iI2vlVVBxACbKlGmIdxGGeRYlauikA=="
       },
-      "Shijing.ApplicationContracts": {
+      "SceneTrove.ApplicationContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       }
     }

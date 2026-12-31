@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.Json;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Models.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Models.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class LocalModelKit(string home, string libraryId, IComponents components,
     bool managedLibrary = false,string? modelRoot=null,string? cacheRoot=null) : IModelRuntime
@@ -47,7 +47,7 @@ public sealed partial class LocalModelKit(string home, string libraryId, ICompon
     void CheckHome()
     {
         ObjectDisposedException.ThrowIf(disposed, this);
-        const string managed = "Shijing.Managed1";
+        const string managed = "SceneTrove.Managed1";
         const string legacy = "NativeLibrary.id";
         if (!Guid.TryParseExact(libraryId, "N", out var expected) || libraryId != expected.ToString("N") ||
             Path.Exists(Path.Combine(home, managedLibrary ? legacy : managed)) ||
@@ -133,7 +133,7 @@ public sealed partial class LocalModelKit(string home, string libraryId, ICompon
                     {
                         var id = Path.GetFileName(dir);
                         if (id.Length != 64 || !id.All(Uri.IsHexDigit)) continue;
-                        var custom = CustomWeights.Read(Path.Combine(dir, "model.sjmodel"));
+                        var custom = CustomWeights.Read(Path.Combine(dir, "model.stmodel"));
                         if (custom.Id() != id) throw new ReadFailure("invalid_model");
                         profiles.Add(ModelPackages.Profile(custom));
                     }
@@ -225,7 +225,7 @@ public sealed partial class LocalModelKit(string home, string libraryId, ICompon
                         "google/embeddinggemma-2",ModelPackages.WeightLicense,0);
                 break;
             case "registered":
-            case ".sjpack":
+            case ".stpack":
                 var (spec, size) = reuse ? (Registered(file), 0L) : ModelPackages.Identify(file);
                 if(managedLibrary && spec.Role!="Search")throw new ReadFailure("incompatible_model");
                 details = spec.Role switch
@@ -235,7 +235,7 @@ public sealed partial class LocalModelKit(string home, string libraryId, ICompon
                     _ => throw new ReadFailure("invalid_model")
                 };
                 break;
-            case ".sjmodel":
+            case ".stmodel":
                 custom = CustomWeights.Read(file);
                 using (var weights = ModelFiles.Open(custom.FileName(file, custom.ReuseInstalled ? Location("Search") : "")))
                 {

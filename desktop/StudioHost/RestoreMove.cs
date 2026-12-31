@@ -1,13 +1,13 @@
 using System.Text;
 using System.Text.Json;
-using Shijing.Adapters.Formats;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.StudioHost.MigrationBundle;
+using SceneTrove.Adapters.Formats;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.StudioHost.MigrationBundle;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // The launcher owns this one-shot plan. It never imports the old grants, open jobs,
 // execution leases, vector pointer, executable settings or a trusted external path.

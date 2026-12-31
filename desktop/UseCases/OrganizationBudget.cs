@@ -1,8 +1,8 @@
 using System.Buffers;
 using System.Text.Json;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 // Count encoded bytes without allocating a complete rejected document. The storage
 // adapter must enforce the same limit before parsing untrusted persisted bytes.

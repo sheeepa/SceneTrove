@@ -3,13 +3,13 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Avalonia.Platform.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static partial class ProjectDialogs
 {
@@ -23,8 +23,8 @@ internal static partial class ProjectDialogs
         if(active.Length==0)
         {
             await ShowAsync(owner,Say("没有兼容的在线工程","No compatible project connected"),Stack(Text(Say(
-                "在专用工程中用 Shijing.Connect 或 Blender 的「连接拾景」选择同一个独立目录。请核对程序版本和本次连接码。",
-                "Use Shijing.Connect in the dedicated UE project or Connect to Shijing in Blender. Select the same private folder and check the version and code."))));
+                "在专用工程中用 SceneTrove.Connect 或 Blender 的「连接拾景」选择同一个独立目录。请核对程序版本和本次连接码。",
+                "Use SceneTrove.Connect in the dedicated UE project or Connect to SceneTrove in Blender. Select the same private folder and check the version and code."))));
             return null;
         }
         static string Label(HostSession host)=>$"{(host.Host=="ue"?"UE":"Blender")} {host.Version}    {host.Name}    ·    {host.Session[..8]}";
@@ -108,7 +108,7 @@ internal static partial class ProjectDialogs
                     var state=await exchange.ConfirmAsync(plan.Ticket,default);
                     if(state.State!="awaiting_host" || state.Simulated || !handle.IsAttachedToVisualTree())
                         throw new ReadFailure("host_disconnected");
-                    string manifest=Path.Combine(plan.Target,"ShijingArchive.json");
+                    string manifest=Path.Combine(plan.Target,"SceneTroveArchive.json");
                     using var item=await owner.StorageProvider.TryGetFileFromPathAsync(manifest)??throw new ReadFailure("archive_changed");
                     using var data=new DataTransfer();
                     data.Add(DataTransferItem.CreateFile(item));
@@ -122,10 +122,10 @@ internal static partial class ProjectDialogs
             };
             panel.Children.Add(handle);
         }
-        panel.Children.Add(Text(host.Host=="ue"?Say("也可用 Shijing.Receive 选择此目录内的 ShijingArchive.json。",
-            "Alternatively select ShijingArchive.json in this folder using Shijing.Receive."):
-            Say("在 Blender 的「文件 → 导入 → 拾景」选择此目录内的 ShijingArchive.json。",
-                "In Blender choose File → Import → Shijing and select this folder's ShijingArchive.json."),true));
+        panel.Children.Add(Text(host.Host=="ue"?Say("也可用 SceneTrove.Receive 选择此目录内的 SceneTroveArchive.json。",
+            "Alternatively select SceneTroveArchive.json in this folder using SceneTrove.Receive."):
+            Say("在 Blender 的「文件 → 导入 → 拾景」选择此目录内的 SceneTroveArchive.json。",
+                "In Blender choose File → Import → SceneTrove and select this folder's SceneTroveArchive.json."),true));
         await ShowAsync(owner,Say("等待宿主确认","Awaiting host confirmation"),panel,width:690,height:426);
     }
 }

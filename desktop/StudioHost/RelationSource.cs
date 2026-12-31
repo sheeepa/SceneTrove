@@ -1,11 +1,11 @@
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Relations.Application;
-using Shijing.Modules.Relations.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Relations.Application;
+using SceneTrove.Modules.Relations.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class RelationSource(LibraryScope scope, CatalogStore catalog, DocumentStore documents,
     SelectionStore selections, LocalSources files, string home) : IRelationSource
@@ -16,7 +16,7 @@ internal sealed class RelationSource(LibraryScope scope, CatalogStore catalog, D
     {
         Inventory current;
         try { current = scope.Current(ct); }
-        catch (Shijing.Contracts.CoreError e) when (e.Code is "ScopeChanged" or "NotVisible")
+        catch (SceneTrove.Contracts.CoreError e) when (e.Code is "ScopeChanged" or "NotVisible")
         { throw new ReadFailure("offline"); }
         if (current.Stamp != stamp) throw new ReadFailure("stale_snapshot");
         return current;

@@ -4,7 +4,7 @@ using System.Text;
 using StbImageSharp;
 using TinyEXR;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 internal sealed record PixelLayout(int Width,int Height,int Depth,bool Alpha,string Space,string Layout);
 internal sealed record SourcePixels(PixelLayout Layout,byte[] Bytes)

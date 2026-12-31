@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.StudioHost.ArchivePreflight;
-using static Shijing.StudioHost.MigrationBundle;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.StudioHost.ArchivePreflight;
+using static SceneTrove.StudioHost.MigrationBundle;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Creating a migration snapshot needs a separate explicit approval. It is never an
 // option inferred from a file-export ticket or a grant on a subset of the library.
@@ -139,7 +139,7 @@ internal sealed class MigrationWriter(ManagedSession session)
             using var parent=new ArchiveFiles.Folder(plan.Parent);
             if(parent.Identity.Value!=plan.ParentId || Path.Exists(plan.Target))throw new ReadFailure("conflict");
             Recheck(plan,ct);
-            string staging=Path.Combine(plan.Parent,".Shijing-"+plan.Ticket+".pending");
+            string staging=Path.Combine(plan.Parent,".SceneTrove-"+plan.Ticket+".pending");
             Outside(staging);
             if(Path.Exists(staging))throw new ReadFailure("reconcile_required");
             var doc=plan.Document;

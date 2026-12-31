@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record TargetDescription(string Id,string Session,string Host,string Version,string Label,string Destination,
     string Preset,bool Simulated,bool Compatible,string[] Mounts,string[] Plugins);

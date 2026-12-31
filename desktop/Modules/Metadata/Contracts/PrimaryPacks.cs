@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Metadata.Contracts;
+namespace SceneTrove.Modules.Metadata.Contracts;
 
 // Source pack IDs remain local visibility boundaries. Product membership may span several.
 public sealed record ProductProfile(string Id,string SourcePack,string Name,string[] Tags,string? Description,string? Author,

@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Validation.Contracts;
+namespace SceneTrove.Modules.Validation.Contracts;
 public sealed record PresetRule(string Field, uint Min, uint Max, bool Required);
 public sealed record PresetChallenge(string Token, long Scope, long Catalog, long Generation);
 public sealed record PresetValues(PresetChallenge Context, PresetRule[] Rules, Dictionary<string,uint?> Values);

@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using static Shijing.Adapters.Formats.FormatInputs;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using static SceneTrove.Adapters.Formats.FormatInputs;
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 public sealed class MaterialReader(string executable,string digest)
 {
@@ -139,7 +139,7 @@ public sealed class MaterialReader(string executable,string digest)
         if(size>FileLimit)throw new ReadFailure("budget");
         using var buffer=new MemoryStream((int)size);
         using var writer=new BinaryWriter(buffer);
-        writer.Write("SJV1"u8);
+        writer.Write("STV1"u8);
         writer.Write(faces);writer.Write(scene.Materials.Count);writer.Write(images.Length);
         foreach (var part in scene.Parts)
         {

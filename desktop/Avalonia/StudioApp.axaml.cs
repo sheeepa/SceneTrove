@@ -3,19 +3,19 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
-using Shijing.ApplicationContracts;
-using Shijing.Client;
-using Shijing.StudioHost;
-using Shijing.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Client;
+using SceneTrove.StudioHost;
+using SceneTrove.Adapters.Platform;
 using System.Reflection;
-using Shijing.Contracts;
-using Shijing.Host;
-using Shijing.Kernel;
-using Shijing.Presentation;
-using Shijing.Presentation.Shell;
+using SceneTrove.Contracts;
+using SceneTrove.Host;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Shell;
 using SkiaSharp;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class StudioApp : Application
 {
@@ -44,7 +44,7 @@ public sealed partial class StudioApp : Application
             {
                 desktop.MainWindow=new Avalonia.Controls.Window
                 {
-                    Title="拾景 Shijing",Width=550,Height=215,Content=new Avalonia.Controls.Border
+                    Title="拾景 SceneTrove",Width=550,Height=215,Content=new Avalonia.Controls.Border
                     {
                         Padding=new Thickness(24),Child=Dialogs.Text(
                             "无法打开数据位置。请检查解压目录、便携标记以及当前用户的写入权限，保留原有资料库。\n\n"+
@@ -98,7 +98,7 @@ public sealed partial class StudioApp : Application
         int status = 1;
         try
         {
-            var root = Directory.CreateTempSubdirectory("ShijingStudio-").FullName;
+            var root = Directory.CreateTempSubdirectory("SceneTroveStudio-").FullName;
             // Exercise the actual package marker and isolate all test state, even on a previously used machine.
             var portable=WindowsLayout.PortablePackage(AppContext.BaseDirectory);
             if(WindowsLayout.Stable(Edition) || Edition.StartsWith("1.0.0-rc.",StringComparison.Ordinal))_ = SessionTray.LoadMark();
@@ -144,7 +144,7 @@ public sealed class StudioSession : IAsyncDisposable
     public StudioShell Model { get; }
     StudioSession(ManagedSession session, StudioShell model) => (this.session, Model)=(session, model);
 
-    public static string WorkerPath => Path.Combine(AppContext.BaseDirectory,"Shijing.SceneWorker.exe");
+    public static string WorkerPath => Path.Combine(AppContext.BaseDirectory,"SceneTrove.SceneWorker.exe");
     public static string WorkerDigest => SceneDigest;
 
     public static string SceneDigest => typeof(StudioApp).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()

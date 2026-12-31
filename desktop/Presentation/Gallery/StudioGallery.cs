@@ -1,8 +1,8 @@
-using Shijing.Contracts;
-using Shijing.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.ApplicationContracts;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Shijing.Presentation.Gallery;
+namespace SceneTrove.Presentation.Gallery;
 
 public sealed record CoverTile(PackList List, Pack Pack)
 {

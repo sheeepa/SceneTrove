@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.Modules.Catalog.Contracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Modules.Catalog.Contracts;
 
 public sealed record CatalogPack(PackKey Key, string Name, string SourceLabel, string Revision, int Selectable,long? OfflineCheckedUtc=null);
 public sealed record PackView(string ScopeEpoch, string CatalogRev, CatalogPack[] Items);

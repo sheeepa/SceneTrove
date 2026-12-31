@@ -40,26 +40,26 @@
         "resolved": "3.119.4",
         "contentHash": "XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg=="
       },
-      "Shijing.ApplicationContracts": {
+      "SceneTrove.ApplicationContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Kernel": {
+      "SceneTrove.Kernel": {
         "type": "Project"
       },
-      "Shijing.ModuleContracts": {
+      "SceneTrove.ModuleContracts": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )"
         }
       },
-      "Shijing.Modules": {
+      "SceneTrove.Modules": {
         "type": "Project",
         "dependencies": {
-          "Shijing.Kernel": "[1.0.0, )",
-          "Shijing.ModuleContracts": "[1.0.0, )"
+          "SceneTrove.Kernel": "[1.0.0, )",
+          "SceneTrove.ModuleContracts": "[1.0.0, )"
         }
       }
     }

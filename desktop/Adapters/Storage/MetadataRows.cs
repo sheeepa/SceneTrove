@@ -1,8 +1,8 @@
 using System.Text;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // The singleton contains version, undo and replay data. The rows retain the revision
 // in their primary key. A new file at the same location cannot inherit an old edit.

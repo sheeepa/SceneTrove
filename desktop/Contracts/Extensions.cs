@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public sealed record TestRule(string Field,uint Low,uint High,bool Required);
 public sealed record CheckPackage(string Id,string Publisher,uint Version,int Major,int Minor,
     string[] Capabilities,TestRule[] Rules,string Digest);

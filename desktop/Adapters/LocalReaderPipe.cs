@@ -2,9 +2,9 @@ using System.Diagnostics;
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
-using Shijing.ApplicationContracts;
+using SceneTrove.ApplicationContracts;
 
-namespace Shijing.Adapters;
+namespace SceneTrove.Adapters;
 
 public sealed class LocalReaderPipe : IDisposable
 {
@@ -36,7 +36,7 @@ public sealed class LocalReaderPipe : IDisposable
     {
         if (!GetNamedPipeClientProcessId(pipe.SafePipeHandle, out uint id) || id is 0 or > int.MaxValue) return false;
         using var process = Process.GetProcessById((int)id);
-        var expected = Path.Combine(AppContext.BaseDirectory, "Shijing.Mcp.exe");
+        var expected = Path.Combine(AppContext.BaseDirectory, "SceneTrove.Mcp.exe");
         return string.Equals(process.MainModule?.FileName, expected, StringComparison.OrdinalIgnoreCase) &&
             new FileInfo(expected).LinkTarget == null && !process.HasExited;
     }

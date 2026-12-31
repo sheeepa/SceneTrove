@@ -2,15 +2,15 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed record ArchiveFile(AssetReference Asset, string Name, long Bytes, string Sha256, bool Selected,
     string Rights, string[] Needs);
@@ -24,7 +24,7 @@ internal sealed record ArchiveOperation(string Ticket, string Parent, string Tar
 
 internal static class ArchivePreflight
 {
-    internal const string Manifest = "ShijingArchive.json";
+    internal const string Manifest = "SceneTroveArchive.json";
     internal const string Seal = "SHA256SUMS.txt";
     static readonly JsonSerializerOptions Json = new()
     {

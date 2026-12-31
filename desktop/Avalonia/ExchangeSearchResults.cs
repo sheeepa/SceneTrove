@@ -4,11 +4,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed partial class ExchangeSearchWindow
 {
@@ -275,7 +275,7 @@ internal sealed partial class ExchangeSearchWindow
             if(item.WidthMm is int width)count+=Say($"   宽 {width} mm",$"   W {width} mm");
             if(item.FileFormat!=null)count+="   "+item.FileFormat;
             if(item.MainColor!=null && StudioWindow.ColorFamilies.Contains(item.MainColor))
-                count+="   "+Shijing.Presentation.AttributeLabels.Label(item.MainColor);
+                count+="   "+SceneTrove.Presentation.AttributeLabels.Label(item.MainColor);
             var location = Line(item.Library + "  ·  " + ShortId(item.Asset.LibraryId)+count,12,Muted);
             ToolTip.SetTip(location,location.Text);
             var path = new SelectableTextBlock { Text=item.RelativePath, FontSize=12, Foreground=Muted,

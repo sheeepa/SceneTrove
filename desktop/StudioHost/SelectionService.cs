@@ -1,15 +1,15 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Selection.Contracts;
-using Shijing.Modules.Selection.Domain;
-using static Shijing.StudioHost.LibraryScope;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
+using SceneTrove.Modules.Selection.Domain;
+using static SceneTrove.StudioHost.LibraryScope;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class SelectionService(LibraryScope scope,RootStore roots,SelectionStore store) : ISelection,ISelectionUpdates
 {

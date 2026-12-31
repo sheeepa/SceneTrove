@@ -1,6 +1,6 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 public sealed partial class Workspace
 {
     IPacks Packs=>Local && (ports?.Packs ?? client as IPacks) is IPacks service? service:throw new InvalidOperationException();

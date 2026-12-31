@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record SearchState(
     string Phase, bool Running, string Operation, int Config, int? Active, string? IndexRev, int? Previous, string? Fault,

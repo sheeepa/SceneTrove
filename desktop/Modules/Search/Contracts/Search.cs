@@ -1,6 +1,6 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-namespace Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+namespace SceneTrove.Modules.Search.Contracts;
 
 public sealed record SearchVersion(string? Index, bool Partial, bool Running);
 public sealed record SearchRequest(string Query, string Mode, PackKey[] Packs, string? Kind,

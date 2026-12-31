@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Resources;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 public static class AttributeLabels
 {
-    static readonly ResourceManager Resource=new("Shijing.Presentation.AttributeStrings",typeof(AttributeLabels).Assembly);
+    static readonly ResourceManager Resource=new("SceneTrove.Presentation.AttributeStrings",typeof(AttributeLabels).Assembly);
 
     public static string Label(string key,params object[] values)
     {

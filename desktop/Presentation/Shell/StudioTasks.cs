@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.Presentation.Shell;
+namespace SceneTrove.Presentation.Shell;
 
 public sealed partial class StudioTasks : ObservableObject
 {

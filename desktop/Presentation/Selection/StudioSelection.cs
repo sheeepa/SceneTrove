@@ -1,7 +1,7 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
 
-namespace Shijing.Presentation.Selection;
+namespace SceneTrove.Presentation.Selection;
 
 public sealed record Comparison(Tile Card, PackageInfo? Package)
 {

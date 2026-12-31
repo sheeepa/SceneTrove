@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record AssetAttributes(string? Format,int? WidthMm,int? DepthMm,string? MainColor,
     string? Hex,string? ColorSource,string? ColorSpace,string? ColorVersion);

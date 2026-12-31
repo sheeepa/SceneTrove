@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>1.0.0</Version>
-    <DefineConstants Condition="'$(ShijingReadSession)' == 'true'">$(DefineConstants);SHIJING_READ_SESSION</DefineConstants>
+    <DefineConstants Condition="'$(SceneTroveReadSession)' == 'true'">$(DefineConstants);SCENETROVE_READ_SESSION</DefineConstants>
     <TargetFramework>net10.0</TargetFramework>
-    <EnableDefaultCompileItems Condition="'$(ShijingManagedDesktop)' == 'true'">false</EnableDefaultCompileItems>
-    <DefineConstants Condition="'$(ShijingManagedDesktop)' == 'true'">$(DefineConstants);SHIJING_MANAGED_DESKTOP</DefineConstants>
-    <RootNamespace>Shijing.Client</RootNamespace>
-    <AssemblyName>Shijing.Client</AssemblyName>
+    <EnableDefaultCompileItems Condition="'$(SceneTroveManagedDesktop)' == 'true'">false</EnableDefaultCompileItems>
+    <DefineConstants Condition="'$(SceneTroveManagedDesktop)' == 'true'">$(DefineConstants);SCENETROVE_MANAGED_DESKTOP</DefineConstants>
+    <RootNamespace>SceneTrove.Client</RootNamespace>
+    <AssemblyName>SceneTrove.Client</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -14,9 +14,9 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Contracts/Contracts.csproj" />
-    <EmbeddedResource Include="../../release/PublicComponents.json" LogicalName="Shijing.PublicComponents.json" />
+    <EmbeddedResource Include="../../release/PublicComponents.json" LogicalName="SceneTrove.PublicComponents.json" />
   </ItemGroup>
-  <ItemGroup Condition="'$(ShijingManagedDesktop)' == 'true'">
+  <ItemGroup Condition="'$(SceneTroveManagedDesktop)' == 'true'">
     <Compile Include="ComponentPackage.cs;ComponentStore.cs;English.cs;LanguageSettings.cs;LocalPaths.cs;PackFiles.cs;PreviousPack.cs" />
   </ItemGroup>
 </Project>

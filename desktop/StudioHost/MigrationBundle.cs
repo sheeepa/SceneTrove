@@ -2,12 +2,12 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using static Shijing.StudioHost.ArchivePreflight;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using static SceneTrove.StudioHost.ArchivePreflight;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed record MoveSource(string SourceId,bool Online,int Registered,int Included,string[] OmittedKeys);
 internal sealed record SnapshotPart(string Name,long Bytes,string Sha256);
@@ -20,7 +20,7 @@ internal sealed record MoveDocument(int Version,string CatalogRevision,long Sequ
 
 internal static class MigrationBundle
 {
-    internal const string FileName="Shijing.zip",Scope="migration.json",Checksums="SHA256SUMS.txt";
+    internal const string FileName="SceneTrove.zip",Scope="migration.json",Checksums="SHA256SUMS.txt";
     internal const string Catalog="studio.sqlite",Receipt="receipt.json",Attachment="MigrationSummary.json";
     internal const long Limit=256L<<20;
     internal const int MaxMembers=2043;

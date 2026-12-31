@@ -3,7 +3,7 @@ using Prowl.Clay;
 using Prowl.Clay.Importer;
 using Prowl.Vector;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 internal sealed record MeshEvidence(string Reader,bool GeneratedNormals,int Instances,int[] FlatColors,
     string[] Materials,float[] Bounds);

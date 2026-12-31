@@ -1,7 +1,7 @@
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed record BasketState(long Version,AssetReference[] Items);
 public sealed record BasketOperation(string Library,string Principal,string Label,string Range,string Request,
@@ -40,12 +40,12 @@ public sealed class BasketStore : IDisposable
                         label TEXT NOT NULL,request TEXT NOT NULL,digest TEXT NOT NULL,body TEXT NOT NULL);
                     CREATE INDEX owner ON applied(lib,principal);
                     CREATE TABLE adopted(lib TEXT PRIMARY KEY);
-                    PRAGMA application_id=1397375537;
+                    PRAGMA application_id=1398030897;
                     PRAGMA user_version=1;
                     """);
                 return true;
             });
-            if (setup.Number("PRAGMA application_id")!=1397375537 || setup.Number("PRAGMA user_version")!=1 ||
+            if (setup.Number("PRAGMA application_id")!=1398030897 || setup.Number("PRAGMA user_version")!=1 ||
                 setup.Text("PRAGMA quick_check(1)")!="ok" ||
                 setup.Number("SELECT count(*) FROM sqlite_schema WHERE type IN ('view','trigger')")!=0)
                 throw new ReadFailure("invalid_record");

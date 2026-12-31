@@ -1,8 +1,8 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed class IndexSchedule(IJobJournal journal, ILibraryVersion library, IModelCenter models,
     Func<bool> ready) : IBackgroundJobs, IAsyncDisposable

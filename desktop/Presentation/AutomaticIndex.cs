@@ -1,6 +1,6 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 // One coordinator per library session. The managed index publishes approved generations.
 // A later scan can supersede an in-flight build. Repeated polls never resubmit a failed command.

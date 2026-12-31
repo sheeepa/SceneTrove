@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
-using Shijing.Modules.Relations.Domain;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
+using SceneTrove.Modules.Relations.Domain;
 
-namespace Shijing.Modules.Relations.Application;
+namespace SceneTrove.Modules.Relations.Application;
 
 // Derive edges only from the permitted catalog snapshot. A missing record is not proof that an
 // external file is absent when an exclusion, parser limitation or mount conflict can explain it.

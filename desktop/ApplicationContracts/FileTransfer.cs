@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record TransferItem(string Key, long Bytes, string Sha256, bool Selected, bool Duplicate,
     bool SameName, AssetReference? NeedsRights = null);

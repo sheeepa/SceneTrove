@@ -1,5 +1,5 @@
-using Shijing.Contracts;
-namespace Shijing.Presentation;
+using SceneTrove.Contracts;
+namespace SceneTrove.Presentation;
 
 public enum WorkAction { None, Pause, Continue, Retry, PauseIndex, ResumeIndex, ReviewIndex, Manage }
 

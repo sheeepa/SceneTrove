@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
-using Shijing.Modules.Relations.Domain;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
+using SceneTrove.Modules.Relations.Domain;
 
-namespace Shijing.Modules.Relations.Application;
+namespace SceneTrove.Modules.Relations.Application;
 
 public sealed class RelationEngine : IRelationEngine
 {

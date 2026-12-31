@@ -1,12 +1,12 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class TrialStorage : IDisposable
 {
@@ -15,7 +15,7 @@ internal sealed class TrialStorage : IDisposable
     public ITrialLedger Ledger {get;}
     public TrialStorage(string account,string library)
     {
-        var parent=FileIdentity.Plain(Path.Combine(account,"Shijing","Studio"),true);
+        var parent=FileIdentity.Plain(Path.Combine(account,"SceneTrove","Studio"),true);
         if(new LocalSources().Overlaps(parent,library))throw new ReadFailure("overlap");
         Directory.CreateDirectory(parent);
         folder=new ArchiveFiles.Folder(parent);
@@ -54,7 +54,7 @@ internal sealed class TrialStorage : IDisposable
     {
         // Creation grants exclusive presence until the handle closes, across app windows and processes.
         var id=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)));
-        var lease=new Mutex(false,@"Global\Shijing.Trial."+id,out var acquired);
+        var lease=new Mutex(false,@"Global\SceneTrove.Trial."+id,out var acquired);
         if(acquired)return lease;
         lease.Dispose();
         throw new ReadFailure("target_busy");

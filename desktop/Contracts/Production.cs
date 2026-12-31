@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public sealed record WorkflowPolicy(int Host,string Label,string Engine,string Units,string Axis,string Root,string Naming,
     string Variant,bool Number,string[] Allowed,string Master,string[] Params,uint MaxMm,uint MaxTriangles,uint MaxSlots,
     uint MaxEdge,string Normal,string Layout,string Exception,string[] Steps);

@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Validation.Contracts;
-using Shijing.Modules.Validation.Domain;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Validation.Contracts;
+using SceneTrove.Modules.Validation.Domain;
 
-namespace Shijing.Modules.Validation.Application;
+namespace SceneTrove.Modules.Validation.Application;
 
 public sealed class NumericPolicy : INumericPolicy
 {

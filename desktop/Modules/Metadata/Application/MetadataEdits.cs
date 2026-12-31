@@ -1,8 +1,8 @@
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
-using static Shijing.Modules.Metadata.Domain.MetadataValues;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
+using static SceneTrove.Modules.Metadata.Domain.MetadataValues;
 
-namespace Shijing.Modules.Metadata.Application;
+namespace SceneTrove.Modules.Metadata.Application;
 
 internal static class MetadataEdits
 {

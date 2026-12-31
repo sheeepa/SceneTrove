@@ -5,9 +5,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-namespace Shijing.Studio;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.Studio;
 
 public sealed partial class TextureWindow : Window
 {

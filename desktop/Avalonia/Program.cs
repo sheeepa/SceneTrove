@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static class Program
 {

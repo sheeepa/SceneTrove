@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Models.Contracts;
-using Shijing.Modules.Search.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Models.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class SqliteVectorStore
 {

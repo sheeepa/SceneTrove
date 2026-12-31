@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Library.Contracts;
+namespace SceneTrove.Modules.Library.Contracts;
 
 // Stored in the existing per-library operations journal. No executable payload, paths to inputs or reusable grant.
 public sealed record CopyEntry(string Key, long Bytes, string Sha256, string? Identity = null,

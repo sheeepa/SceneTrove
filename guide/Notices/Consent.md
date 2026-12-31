@@ -1,5 +1,9 @@
 # 本机智能搜索 / Local semantic search
 
+本版识别经核验的 .stpack 组件和 .stmodel 权重说明。仅改扩展名不能通过内容核验。
+
+Use verified .stpack components and .stmodel descriptors. File names alone cannot establish trust.
+
 ## 启用之前
 
 - 初次使用可以直接跳过。名称、已确认标签、筛选、普通查看与取回原件不依赖模型。不要为此修改系统 Python。
@@ -17,7 +21,7 @@
 
 ## Before enabling
 
-Skip this step to use local name and attribute search, checks and file export. No system Python change is required. Neither desktop package includes model weights, a Python environment or GPU components. Shijing never downloads them automatically. This version needs the complete approved offline search component. A weights folder or a general-purpose Python installation alone cannot enable it.
+Skip this step to use local name and attribute search, checks and file export. No system Python change is required. Neither desktop package includes model weights, a Python environment or GPU components. SceneTrove never downloads them automatically. This version needs the complete approved offline search component. A weights folder or a general-purpose Python installation alone cannot enable it.
 
 The [model card for this exact revision](https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md) identifies [Apache-2.0](https://gemma.ai/resources/apache-2/) for EmbeddingGemma 2. Keep the applicable notices. Other Gemma versions and the separate Python environment and dependencies may have different terms. Use the original distribution channel. Do not share access tokens or private configuration. The verified environment uses CPython 3.13, PyTorch 2.9.1 for CPU and Transformers 5.21.1. The revision, weight checksum and eight expected filenames above apply to both languages.
 

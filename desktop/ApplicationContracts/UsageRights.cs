@@ -1,5 +1,5 @@
-using Shijing.Kernel;
-namespace Shijing.ApplicationContracts;
+using SceneTrove.Kernel;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record UsageRights(AssetReference Asset,string Source,string Author,string License,string Evidence,
     string Usage,string Processing,string Redistribution);

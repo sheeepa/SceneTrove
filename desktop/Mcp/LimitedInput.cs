@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Shijing.Mcp;
+namespace SceneTrove.Mcp;
 
 // Check message boundaries before the SDK allocates strings. Ambiguous JSON-RPC envelopes
 // end the connection; a repeated "params" must not replace an explicit empty pack scope.

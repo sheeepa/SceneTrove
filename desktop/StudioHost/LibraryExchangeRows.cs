@@ -1,19 +1,19 @@
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Adapters.Models;
-using Shijing.Adapters.Storage;
-using Shijing.Modules.Preview.Domain;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Search.Domain;
-using Shijing.UseCases;
+using SceneTrove.Adapters.Models;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Modules.Preview.Domain;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Search.Domain;
+using SceneTrove.UseCases;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class LibraryExchangeSearch
 {

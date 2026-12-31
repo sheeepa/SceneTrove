@@ -1,13 +1,13 @@
 using Avalonia.Controls;
-using Shijing.StudioHost;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.StudioHost;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static class MigrationDialogs
 {
-    internal static StackPanel MoveDetails(Shijing.ApplicationContracts.MoveReview plan)=>Stack(
+    internal static StackPanel MoveDetails(SceneTrove.ApplicationContracts.MoveReview plan)=>Stack(
         Text(Say($"原件及依赖 {plan.Included:N0} 份，展开约 {plan.ExpandedBytes/1048576d:N1} MiB",
             $"{plan.Included:N0} files including dependencies, {plan.ExpandedBytes/1048576d:N1} MiB extracted")),
         Text(Say($"需重新授权 {plan.Summary.Sources} 个来源，未打包 {plan.Summary.Omitted:N0} 份登记文件。",
@@ -46,7 +46,7 @@ internal static class MigrationDialogs
         if(!await ShowAsync(owner,Say("迁移与恢复","Migrate and restore"),Stack(select,text),Say("选择来源","Choose source"),590,295)) return null;
         if(select.SelectedIndex==2)
         {
-            if(account==null)throw new Shijing.Kernel.ReadFailure("not_available");
+            if(account==null)throw new SceneTrove.Kernel.ReadFailure("not_available");
             string? file=await FileAsync(owner,Say("打开可信的资料库迁移包","Choose a trusted library archive"),"*.zip");
             if(file==null)return null;
             var parent=await FolderAsync(owner,Say("选择独立恢复位置","Choose a separate recovery location"));

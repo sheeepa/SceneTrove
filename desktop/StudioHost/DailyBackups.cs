@@ -1,10 +1,10 @@
 using System.Globalization;
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class LibraryBackup
 {

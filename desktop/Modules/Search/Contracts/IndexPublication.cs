@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Search.Contracts;
+namespace SceneTrove.Modules.Search.Contracts;
 
 public sealed record SealedIndex(VectorGeneration Generation,string Seal);
 public sealed record IndexPointer(string Epoch,SealedIndex? Active,SealedIndex? Previous)

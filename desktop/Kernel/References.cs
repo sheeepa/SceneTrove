@@ -1,4 +1,4 @@
-namespace Shijing.Kernel;
+namespace SceneTrove.Kernel;
 
 public readonly record struct AssetReference(string LibraryId, string AssetId, string Revision);
 public readonly record struct PackKey(string SourceId, string PackId, string Generation);

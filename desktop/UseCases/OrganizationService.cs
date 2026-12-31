@@ -1,12 +1,12 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Selection.Contracts;
-using static Shijing.UseCases.OrganizationMapping;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
+using static SceneTrove.UseCases.OrganizationMapping;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed class OrganizationService : IOrganization
 {

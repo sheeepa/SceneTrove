@@ -6,6 +6,6 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Shijing.Modules" HintPath="$(ProgramDirectory)/Shijing.Modules.dll" />
+    <Reference Include="SceneTrove.Modules" HintPath="$(ProgramDirectory)/SceneTrove.Modules.dll" />
   </ItemGroup>
 </Project>

@@ -1,8 +1,8 @@
-using Shijing.ApplicationContracts;
-using Shijing.Modules.Validation.Application;
-using Shijing.UseCases;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Modules.Validation.Application;
+using SceneTrove.UseCases;
 
-namespace Shijing.Host;
+namespace SceneTrove.Host;
 
 public static class NumericChecks
 {

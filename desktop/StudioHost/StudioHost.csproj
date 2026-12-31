@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <DefineConstants Condition="'$(ShijingManagedDesktop)' == 'true'">$(DefineConstants);SHIJING_MANAGED_DESKTOP</DefineConstants>
-    <RootNamespace>Shijing.StudioHost</RootNamespace>
-    <AssemblyName>Shijing.StudioHost</AssemblyName>
+    <DefineConstants Condition="'$(SceneTroveManagedDesktop)' == 'true'">$(DefineConstants);SCENETROVE_MANAGED_DESKTOP</DefineConstants>
+    <RootNamespace>SceneTrove.StudioHost</RootNamespace>
+    <AssemblyName>SceneTrove.StudioHost</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

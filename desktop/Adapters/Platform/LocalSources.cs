@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 public sealed class LocalSources : ISourceFiles, IInputFactory
 {
@@ -12,7 +12,7 @@ public sealed class LocalSources : ISourceFiles, IInputFactory
     {
         var path = FileIdentity.Plain(directory);
         for (var d=new DirectoryInfo(path); d!=null; d=d.Parent)
-            if (d.Name.StartsWith(".Shijing-",StringComparison.OrdinalIgnoreCase) &&
+            if (d.Name.StartsWith('.') &&
                 d.Name.EndsWith(".pending",StringComparison.OrdinalIgnoreCase)) throw new ReadFailure("unsafe_path");
         if (new DirectoryInfo(path).Parent == null) throw new ReadFailure("unsafe_path");
         return path;
@@ -67,10 +67,12 @@ public sealed class LocalSources : ISourceFiles, IInputFactory
                 if (entry is DirectoryInfo)
                 {
                     // Never scan derived libraries, engine caches or an in-progress managed publication.
-                    if (entry.Name.StartsWith(".Shijing-",StringComparison.OrdinalIgnoreCase) &&
+                    if (entry.Name.StartsWith('.') &&
                         entry.Name.EndsWith(".pending",StringComparison.OrdinalIgnoreCase) || entry.Name is ".git" or "DerivedDataCache" or "Intermediate" or "Saved" or "Binaries" or
                         "WorkshopCopies" or "RepairCopies" or "ModelsV1" || File.Exists(Path.Combine(entry.FullName,"NativeLibrary.id")) ||
-                        File.Exists(Path.Combine(entry.FullName,"Shijing.Managed1"))) continue;
+                        File.Exists(Path.Combine(entry.FullName,ManagedHomes.Marker)) ||
+                        entry.Name.Equals("LibraryData",StringComparison.OrdinalIgnoreCase) &&
+                        File.Exists(Path.Combine(entry.FullName,"Catalog","studio.sqlite"))) continue;
                     pending.Push(entry.FullName);
                     continue;
                 }

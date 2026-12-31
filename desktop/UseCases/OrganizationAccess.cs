@@ -1,9 +1,9 @@
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Selection.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 internal sealed record OrganizationContext(CatalogStamp Stamp, Dictionary<string, PackKey> Packs)
 {

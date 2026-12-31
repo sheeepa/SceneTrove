@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using Shijing.Modules.Library.Contracts;
+using SceneTrove.Modules.Library.Contracts;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 public sealed class RootChanges : IDisposable
 {

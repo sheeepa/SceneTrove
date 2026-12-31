@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.Modules.Selection.Contracts;
-using static Shijing.UseCases.OrganizationMapping;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.Modules.Selection.Contracts;
+using static SceneTrove.UseCases.OrganizationMapping;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 internal sealed class OrganizationCollections(OrganizationAccess access, ICollectionRules rules, IConditionPolicy policy)
 {

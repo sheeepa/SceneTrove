@@ -1,10 +1,10 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Preview.Application;
-using Shijing.Modules.Preview.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Preview.Application;
+using SceneTrove.Modules.Preview.Contracts;
 using SkiaSharp;
-namespace Shijing.Adapters.Textures;
+namespace SceneTrove.Adapters.Textures;
 
 public sealed class TextureAccess(Func<AssetReference,int,CancellationToken,Task<byte[]>> read,
     Func<AssetReference,CancellationToken,Task>? recheck = null,ISourcePixels? pixels=null) : ITextureAccess

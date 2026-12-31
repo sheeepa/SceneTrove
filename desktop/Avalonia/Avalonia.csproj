@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Shijing.Studio</RootNamespace>
-    <AssemblyName>Shijing.Avalonia</AssemblyName>
+    <RootNamespace>SceneTrove.Studio</RootNamespace>
+    <AssemblyName>SceneTrove.Avalonia</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -12,8 +12,8 @@
     <ApplicationIcon Condition="'$(TrialIcon)' != ''">$(TrialIcon)</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Condition="'$(TrialIcon)' != ''" Include="$(TrialIcon)" LogicalName="Shijing.Tray.ico" />
-    <AssemblyMetadata Include="DistributionChannel" Value="stable" Condition="'$(ShijingReleaseChannel)' == 'stable' And '$(Configuration)' == 'Release' And '$(ShijingManagedDesktop)' == 'true'" />
+    <EmbeddedResource Condition="'$(TrialIcon)' != ''" Include="$(TrialIcon)" LogicalName="SceneTrove.Tray.ico" />
+    <AssemblyMetadata Include="DistributionChannel" Value="stable" Condition="'$(SceneTroveReleaseChannel)' == 'stable' And '$(Configuration)' == 'Release' And '$(SceneTroveManagedDesktop)' == 'true'" />
     <ProjectReference Include="../StudioHost/StudioHost.csproj" />
     <ProjectReference Include="../Platform/Platform.csproj" />
     <ProjectReference Include="../ApplicationContracts/ApplicationContracts.csproj" />

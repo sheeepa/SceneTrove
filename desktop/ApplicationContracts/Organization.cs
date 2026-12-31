@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record NumericRule(string Field, uint Low, uint High, bool Required);
 public sealed record NumericReading(string Field, uint? Value, uint Low, uint High, string Status);

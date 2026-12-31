@@ -1,7 +1,7 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
 
-namespace Shijing.Presentation.Shell;
+namespace SceneTrove.Presentation.Shell;
 
 public sealed record PendingWork(string Name,string Status,string OnExit,int Count=1);
 

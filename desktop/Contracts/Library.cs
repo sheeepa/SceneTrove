@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record RootCheck(string Ticket,string Name,string Layout,int Nested,int Ignored,int Descriptors,
     int Loose,string Relation,string Revision,string? RelatedSource=null);

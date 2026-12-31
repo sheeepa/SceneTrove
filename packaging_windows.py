@@ -111,10 +111,10 @@ def package(root,files,edition,folder):
             ET.SubElement(entry,'RemoveFolder',Id='R'+uid,On='uninstall')
     ET.SubElement(components[''],'RemoveFolder',Id='RemoveChannel',Directory='Channel',On='uninstall')
     shortcut=ET.SubElement(package,'Feature',Id='DesktopLink',Title='Desktop shortcut / 桌面快捷方式',Level='1')
-    ET.SubElement(shortcut,'Level',Value='0',Condition='SHIJINGDESKTOP <> "1"')
+    ET.SubElement(shortcut,'Level',Value='0',Condition='SCENETROVEDESKTOP <> "1"')
     for group,key,where in ((feature,'Menu',start),(shortcut,'Desktop',desktop)):
         entry=component(where,'Link'+key,group)
-        ET.SubElement(entry,'Shortcut',Id=key+'Entry',Name=title,Target='[InstallRoot]App\\Shijing.Avalonia.exe',
+        ET.SubElement(entry,'Shortcut',Id=key+'Entry',Name=title,Target='[InstallRoot]App\\SceneTrove.Avalonia.exe',
                       WorkingDirectory=paths['App'].get('Id'))
     ET.ElementTree(doc).write(folder/'product.wxs',encoding='utf-8',xml_declaration=True)
     return ids
@@ -141,11 +141,11 @@ def bundle(edition,folder):
                   SuppressOptionsUI='yes',ShowVersion='yes')
     if channel=='community': theme.set('LogoFile','Product.png')
     ET.SubElement(ui,'Payload',SourceFile=str(plain(ROOT/'release/windows/zh-CN.wxl',False)),Name='2052\\thm.wxl')
-    ET.SubElement(wrapper,'Variable',Name='ShijingDesktop',Type='numeric',Value='0',
+    ET.SubElement(wrapper,'Variable',Name='SceneTroveDesktop',Type='numeric',Value='0',
                   **{'bal:Overridable':'yes'})
     chain=ET.SubElement(wrapper,'Chain')
-    msi=ET.SubElement(chain,'MsiPackage',SourceFile='Shijing.msi',Vital='yes')
-    ET.SubElement(msi,'MsiProperty',Name='SHIJINGDESKTOP',Value='[ShijingDesktop]')
+    msi=ET.SubElement(chain,'MsiPackage',SourceFile='SceneTrove.msi',Vital='yes')
+    ET.SubElement(msi,'MsiProperty',Name='SCENETROVEDESKTOP',Value='[SceneTroveDesktop]')
     ET.ElementTree(doc).write(folder/'setup.wxs',encoding='utf-8',xml_declaration=True)
 
 def create_setup(tools,output,image,files,environment):
@@ -157,6 +157,6 @@ def create_setup(tools,output,image,files,environment):
         subprocess.run(['dotnet',wix,*args],check=True,cwd=work,env=env)
     package(image,files,'1.0.0',work)
     bundle('1.0.0',work)
-    run('build','product.wxs','-arch','x64','-o','Shijing.msi')
-    run('build','setup.wxs','-arch','x64','-ext',bal,'-o','ShijingSetup.exe')
-    copy(work/'ShijingSetup.exe',output/'CommunitySetup.exe')
+    run('build','product.wxs','-arch','x64','-o','SceneTrove.msi')
+    run('build','setup.wxs','-arch','x64','-ext',bal,'-o','SceneTroveSetup.exe')
+    copy(work/'SceneTroveSetup.exe',output/'CommunitySetup.exe')

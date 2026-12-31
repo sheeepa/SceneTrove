@@ -1,15 +1,15 @@
 using System.Text;
 using System.Security.Cryptography;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 // An adjacent portable marker selects fixed sibling folders. It never supplies a path or a grant.
 public sealed record WindowsLayout(string Program,string DefaultRoot,string Account,string Models,string Cache,
     string Edition,bool Portable)
 {
     public const string PortableMarker="{\"format\":1,\"mode\":\"portable\"}";
-    public string Settings=>Path.Combine(Account,"ShijingStudio");
+    public string Settings=>Path.Combine(Account,"SceneTroveStudio");
     public ManagedHomes Homes=>new(DefaultRoot,Settings,Program);
 
     public static bool PortablePackage(string directory)
@@ -57,8 +57,8 @@ public sealed record WindowsLayout(string Program,string DefaultRoot,string Acco
             if(stream.Length>256L<<20 || Convert.ToHexStringLower(SHA256.HashData(stream))!=line[..64])
                 throw new ReadFailure("manifest_mismatch");
         }
-        if(!paths.IsSupersetOf(["VERSION","App/Shijing.Avalonia.exe","App/Shijing.Avalonia.dll",
-            "App/Shijing.Mcp.exe","Guide.en.md","Guide.zh.md","Notices/LICENSE"]))throw new ReadFailure("manifest_mismatch");
+        if(!paths.IsSupersetOf(["VERSION","App/SceneTrove.Avalonia.exe","App/SceneTrove.Avalonia.dll",
+            "App/SceneTrove.Mcp.exe","Guide.en.md","Guide.zh.md","Notices/LICENSE"]))throw new ReadFailure("manifest_mismatch");
         return paths.Count;
     },ct);
 
@@ -74,8 +74,8 @@ public sealed record WindowsLayout(string Program,string DefaultRoot,string Acco
         if(edition.Length is 0 or >90 || !char.IsAsciiLetterOrDigit(edition[0]) ||
             !edition.All(c=>char.IsAsciiLetterOrDigit(c) || c is '.' or '-'))throw new ReadFailure("invalid_layout");
         var portable=IsPortable(program,parent) || explicitPortable;
-        var root=portable ? parent : Stable(edition) ? Path.Combine(FileIdentity.Plain(user),"Shijing","Windows")
-            : Path.Combine(FileIdentity.Plain(user),"ShijingCandidates",edition);
+        var root=portable ? parent : Stable(edition) ? Path.Combine(FileIdentity.Plain(user),"SceneTrove","Windows")
+            : Path.Combine(FileIdentity.Plain(user),"SceneTroveCandidates",edition);
         var locations=new WindowsLayout(program,Path.Combine(root,"UserData"),Path.Combine(root,"UserData","Settings"),
             Path.Combine(root,"Models"),Path.Combine(root,"Cache"),edition,portable);
         var targets=new[]{locations.DefaultRoot,locations.Account,locations.Models,locations.Cache};

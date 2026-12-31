@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Domain;
 
 // Same scoped normalization, corroboration, rejection and refinement as semantic-v1.
 // Inputs contain numeric evidence only. Language and asset names do not affect these rules.

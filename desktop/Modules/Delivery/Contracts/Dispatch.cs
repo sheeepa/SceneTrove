@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Delivery.Contracts;
+namespace SceneTrove.Modules.Delivery.Contracts;
 
 // Only the isolated target simulator consumes these records. A trial receipt is not a verified use.
 public sealed record TrialItem(int Id,AssetReference Source,string Mapping,string Fingerprint,string Permission,

@@ -1,9 +1,9 @@
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using static Shijing.StudioHost.LibraryExchange;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using static SceneTrove.StudioHost.LibraryExchange;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Removing a registration delegates to the existing scope owner. No deletion of assets or copies.
 internal sealed class LibraryExchangeLinks(ManagedSession session)

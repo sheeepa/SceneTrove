@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Relations.Contracts;
+namespace SceneTrove.Modules.Relations.Contracts;
 
 public sealed record MatchFact(RelationFact File, string Evidence, bool? SameInputs, string? Link,
     bool Preferred, bool Declined);

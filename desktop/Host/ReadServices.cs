@@ -1,17 +1,17 @@
-using Shijing.Adapters;
-using Shijing.ApplicationContracts;
-using Shijing.Client;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Application;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Preview.Application;
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Search.Contracts;
-using Shijing.UseCases;
+using SceneTrove.Adapters;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Client;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Application;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Preview.Application;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Search.Contracts;
+using SceneTrove.UseCases;
 
-namespace Shijing.Host;
+namespace SceneTrove.Host;
 
 public sealed class ReadServices(ILibraryVersion versions, ICatalogReader catalog, ISearchReader search,
     IThumbnailSource images, IPreviewEncoder encoder, TimeProvider clock)

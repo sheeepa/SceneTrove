@@ -1,12 +1,12 @@
 using Avalonia.Controls;
 using Avalonia.Media;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed class OrganizationDialogs(Window owner,StudioShell model)
 {

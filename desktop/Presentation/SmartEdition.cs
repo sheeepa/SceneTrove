@@ -1,6 +1,6 @@
-using Shijing.Contracts;
+using SceneTrove.Contracts;
 
-namespace Shijing.Presentation;
+namespace SceneTrove.Presentation;
 
 // One per opened library, shared across its windows. Never runs an installer
 // from an asset folder. Only an explicit agreement or repair requests activation.

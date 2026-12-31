@@ -3,9 +3,9 @@ using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Kernel;
-using Shijing.Modules.Models.Contracts;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Models.Contracts;
+namespace SceneTrove.Adapters.Models;
 
 internal static class ModelPackages
 {
@@ -23,7 +23,7 @@ internal static class ModelPackages
     public sealed record Spec(string Role, int Format, string Archive, string Seal, long Bytes, int Files, string[] Requires);
     public static byte[] Embedded(string name)
     {
-        using var resource = typeof(ModelPackages).Assembly.GetManifestResourceStream("Shijing.Models." + name)
+        using var resource = typeof(ModelPackages).Assembly.GetManifestResourceStream("SceneTrove.Models." + name)
             ?? throw new ReadFailure("model_unavailable");
         using var output = new MemoryStream();
         resource.CopyTo(output);
@@ -87,7 +87,7 @@ internal static class ModelPackages
         return (spec, input.Length);
     }
 
-    // Legacy signed .sjpack files have no ZIP comment. Bound the central directory
+    // Legacy signed .stpack files have no ZIP comment. Bound the central directory
     // before ZipArchive can materialize an untrusted, very large entry table.
     static void DirectoryBudget(FileStream file)
     {

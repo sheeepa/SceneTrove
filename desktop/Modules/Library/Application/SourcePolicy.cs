@@ -1,6 +1,6 @@
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
-namespace Shijing.Modules.Library.Application;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
+namespace SceneTrove.Modules.Library.Application;
 
 public sealed class SourcePolicy(ISourceFiles files, string home)
 {

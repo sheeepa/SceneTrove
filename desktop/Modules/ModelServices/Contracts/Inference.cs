@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Models.Contracts;
+namespace SceneTrove.Modules.Models.Contracts;
 
 public sealed record ComponentState(string Role, string State, bool Enabled, long Bytes);
 public sealed record ModelSpace(string Id, string Name, string Revision, string Source, string License,

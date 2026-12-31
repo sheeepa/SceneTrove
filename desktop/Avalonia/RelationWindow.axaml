@@ -1,5 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Shijing.Studio.RelationWindow" Width="1036" Height="704" MinWidth="760" MinHeight="500"
+        x:Class="SceneTrove.Studio.RelationWindow" Width="1036" Height="704" MinWidth="760" MinHeight="500"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
   <Window.Styles>
     <Style Selector="Button.node">

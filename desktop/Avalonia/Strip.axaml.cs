@@ -2,10 +2,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
-using Shijing.Presentation;
-using Shijing.Presentation.Gallery;
+using SceneTrove.Presentation;
+using SceneTrove.Presentation.Gallery;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 public sealed partial class Strip : UserControl
 {

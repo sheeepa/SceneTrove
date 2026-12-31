@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Library.Contracts;
+namespace SceneTrove.Modules.Library.Contracts;
 
 public sealed record LinkedRoot(string Id, string Path, string Identity, string Name, bool Linked, bool Online,
     bool Watch, long Revision, string Phase, long LastCheckedUtc, int Files, int Seen);

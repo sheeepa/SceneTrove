@@ -1,12 +1,12 @@
 using System.Security.Cryptography;
-using Shijing.Adapters.Platform;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.UseCases;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.UseCases;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class MetadataExchange(ManagedSession session,LibraryScope scope,OrganizationService edits) : IMetadataExchange
 {
@@ -187,7 +187,7 @@ internal sealed partial class MetadataExchange(ManagedSession session,LibrarySco
         var path=Path.GetDirectoryName(target)!;
         using var parent=new ArchiveFiles.Folder(path);
         Outside(parent.Name,target);
-        var staging=Path.Combine(parent.Name,".Shijing-"+plan.Review.Ticket+".pending");
+        var staging=Path.Combine(parent.Name,".SceneTrove-"+plan.Review.Ticket+".pending");
         if(parent.Identity.Value!=plan.ParentId || Path.Exists(target) || Path.Exists(staging))throw new ReadFailure("conflict");
         ArchiveFiles.Space(path,plan.Bytes.Length);
         using var output=new OutputOperation(session.ApplicationHome,plan.Review.Ticket,session.LibraryId,

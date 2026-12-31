@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Validation.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Validation.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 public sealed class PresetStore(LibraryDatabase database)
 {

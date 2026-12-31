@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Selection.Contracts;
+namespace SceneTrove.Modules.Selection.Contracts;
 
 // The application decodes Filter as a versioned, typed search condition. Selection
 // owns its saved definition and the original stable scope, never its current membership.

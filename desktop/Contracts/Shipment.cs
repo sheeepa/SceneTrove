@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 
 public sealed record ImportPlan(
     string PlanId,string PlanRev,string Seal,string TargetId,string TargetIdentity,string SceneId,

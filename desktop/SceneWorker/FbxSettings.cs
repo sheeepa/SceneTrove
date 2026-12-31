@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 // Clay supplies geometry and transforms. Its normalized model omits the authored
 // unit declaration. Read only the global settings needed to distinguish missing

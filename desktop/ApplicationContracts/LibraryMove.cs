@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record MoveSummary(string LibraryId,string CatalogRevision,int Sources,int Offline,
     long Omitted,long SnapshotBytes);

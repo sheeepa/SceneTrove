@@ -1,12 +1,12 @@
-using Shijing.Adapters.Formats;
-using Shijing.Adapters.Textures;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Catalog.Domain;
-using Shijing.Modules.Preview.Domain;
+using SceneTrove.Adapters.Formats;
+using SceneTrove.Adapters.Textures;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Catalog.Domain;
+using SceneTrove.Modules.Preview.Domain;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 // Bind the independent geometry pass to the companion allow-list of the first pass.
 // Keep the measured source units and roles. A normalized render cannot establish a physical size.

@@ -1,11 +1,11 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Shijing.Kernel;
-using Shijing.Modules.Relations.Contracts;
-using Shijing.Modules.Relations.Domain;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Relations.Contracts;
+using SceneTrove.Modules.Relations.Domain;
 
-namespace Shijing.Modules.Relations.Application;
+namespace SceneTrove.Modules.Relations.Application;
 
 internal sealed record LinkDecision(string Operation, long Expected, AssetReference Root, AssetReference Peer, string Action);
 

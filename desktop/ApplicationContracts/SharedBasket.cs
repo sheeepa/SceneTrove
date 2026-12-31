@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 // The desktop can combine the active library with closed, explicitly granted sources.
 public sealed record BasketEntry(AssetReference Asset,string Library,string Name,string Kind,int? HeightMm,bool Offline,

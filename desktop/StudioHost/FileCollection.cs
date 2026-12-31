@@ -1,8 +1,8 @@
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class FileTransfer
 {
@@ -29,7 +29,7 @@ internal sealed partial class FileTransfer
                     throw new ReadFailure("unsafe_path");
                 if (entry is DirectoryInfo)
                 {
-                    if (entry.Name.StartsWith(".Shijing-",StringComparison.OrdinalIgnoreCase) &&
+                    if (entry.Name.StartsWith(".SceneTrove-",StringComparison.OrdinalIgnoreCase) &&
                         entry.Name.EndsWith(".pending",StringComparison.OrdinalIgnoreCase)) throw new ReadFailure("unsafe_path");
                     if (entry.Name is ".git" or "Saved" or "Intermediate" or "Binaries" or "DerivedDataCache" or
                         "RepairCopies" or "WorkshopCopies" or "ModelsV1") { skipped++;continue; }

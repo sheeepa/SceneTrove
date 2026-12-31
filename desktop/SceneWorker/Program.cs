@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Text.Json;
 using SharpGLTF.Schema2;
 
-namespace Shijing.SceneWorker;
+namespace SceneTrove.SceneWorker;
 
 // No filesystem, network, database or engine endpoints. The parent supplies the
 // primary bytes and may deny any companion. Process one document, then exit.

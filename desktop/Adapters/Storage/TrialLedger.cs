@@ -1,15 +1,15 @@
 using System.Text;
 using Microsoft.Data.Sqlite;
-using Shijing.Kernel;
-using Shijing.Modules.Delivery.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Delivery.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // The two journals deliberately use distinct commits. Simulating a lost reply must not
 // allow the coordinator to infer success from the send or re-execute an unknown action.
 public sealed class TrialLedger : ITrialLedger,IDisposable
 {
-    public const int Identity=0x534A4431;
+    public const int Identity=0x53544431;
     readonly SqliteConnection db;
     readonly Lock gate=new();
     public TrialLedger(string file,bool fresh)
@@ -34,7 +34,7 @@ public sealed class TrialLedger : ITrialLedger,IDisposable
                     CREATE INDEX history ON sources(library,op);
                     CREATE TABLE replies(op TEXT NOT NULL,item INTEGER NOT NULL,result TEXT NOT NULL,
                         PRIMARY KEY(op,item));
-                    PRAGMA application_id=0x534A4431;
+                    PRAGMA application_id=0x53544431;
                     PRAGMA user_version=1;
                     """);
                 return 0;

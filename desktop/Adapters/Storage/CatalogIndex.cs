@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.Adapters.Storage;
+namespace SceneTrove.Adapters.Storage;
 
 // This optional, derived record is created only by a successful publication.
 // Opening an older library does not migrate it or enable inference.

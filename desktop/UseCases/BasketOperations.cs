@@ -1,10 +1,10 @@
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Metadata.Contracts;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Metadata.Contracts;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 public sealed record BasketRow(AssetReference Asset,string Name,string Kind);
 public sealed record BasketSlice(long Version,BasketRow[] Rows);

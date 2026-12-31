@@ -2,9 +2,9 @@ using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Microsoft.Win32.SafeHandles;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 // Windows-only evidence from the previous desktop. Do not substitute a matching pathname,
 // size, thumbnail or file hash for the original volume, file ID and creation time.
@@ -107,9 +107,10 @@ internal static class LegacyEvidence
     internal static void RetireScratch(string name, string expectedIdentity)
     {
         Windows();
+        const string prefix = "scenetrove-v15-";
         string stem = Path.GetFileNameWithoutExtension(name);
-        if (!stem.StartsWith("shijing-v15-", StringComparison.Ordinal) ||
-            !Guid.TryParseExact(stem[12..], "N", out _) || Path.GetExtension(name) != ".sqlite" ||
+        if (!stem.StartsWith(prefix, StringComparison.Ordinal) ||
+            !Guid.TryParseExact(stem[prefix.Length..], "N", out _) || Path.GetExtension(name) != ".sqlite" ||
             !string.Equals(Path.GetDirectoryName(name), Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath())),
                 StringComparison.OrdinalIgnoreCase)) throw new ReadFailure("unsafe_path");
         using var guard = CreateFileW(name, 0x10000 | 0x80, 0, IntPtr.Zero, 3, 0x00200000, IntPtr.Zero);

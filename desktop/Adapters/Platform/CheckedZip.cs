@@ -2,9 +2,9 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Adapters.Platform;
+namespace SceneTrove.Adapters.Platform;
 
 // Read by validated key only. No archive-supplied path is ever passed to an extraction API.
 internal sealed class CheckedZip : IDisposable
@@ -58,7 +58,7 @@ internal sealed class CheckedZip : IDisposable
                 string key=folder?entry.FullName[..^1]:entry.FullName;
                 int type=(entry.ExternalAttributes>>16)&0xf000;
                 if (!ArchiveFiles.Key(key) || key.Contains('\ufffd') ||
-                    key.Split('/').Any(x=>x.StartsWith(".Shijing-",StringComparison.OrdinalIgnoreCase)) ||
+                    key.Split('/').Any(x=>x.StartsWith(".SceneTrove-",StringComparison.OrdinalIgnoreCase)) ||
                     !seen.Add(key.Normalize()) || entry.IsEncrypted ||
                     (entry.ExternalAttributes & ((int)FileAttributes.ReparsePoint|(int)FileAttributes.Device|
                         (int)FileAttributes.Offline))!=0 || type!=0 && type!=(folder?0x4000:0x8000) ||

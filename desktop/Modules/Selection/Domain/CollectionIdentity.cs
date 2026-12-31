@@ -1,6 +1,6 @@
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 
-namespace Shijing.Modules.Selection.Domain;
+namespace SceneTrove.Modules.Selection.Domain;
 
 internal static class CollectionIdentity
 {

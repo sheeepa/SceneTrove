@@ -1,15 +1,15 @@
-using Shijing.Adapters.Platform;
-using Shijing.Adapters.Storage;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Application;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Application;
-using Shijing.Modules.Library.Contracts;
-using static Shijing.StudioHost.LibraryScope;
-using static Shijing.Modules.Catalog.Domain.CatalogPaths;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Application;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Application;
+using SceneTrove.Modules.Library.Contracts;
+using static SceneTrove.StudioHost.LibraryScope;
+using static SceneTrove.Modules.Catalog.Domain.CatalogPaths;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class SourceService(LibraryScope scope,RootStore roots,CatalogStore catalog,LocalSources fs,
     SourcePolicy policy,RootChanges changes,ScanService scans,LibraryBackup backup) : ILibrary

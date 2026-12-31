@@ -5,10 +5,10 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Shijing.ApplicationContracts;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 // The dialog owns its approved sessions. No library is attached just by opening the dialog.
 internal sealed partial class ExchangeSearchWindow : Window
@@ -84,7 +84,7 @@ internal sealed partial class ExchangeSearchWindow : Window
         AutomationProperties.SetName(fileFormat,Say("文件格式","File format"));
         AutomationProperties.SetName(mainColor,Say("主色","Main color"));
         mainColor.ItemsSource=new[]{Say("不限主色","Any color")}
-            .Concat(StudioWindow.ColorFamilies.Select(id=>Shijing.Presentation.AttributeLabels.Label(id))).ToArray();
+            .Concat(StudioWindow.ColorFamilies.Select(id=>SceneTrove.Presentation.AttributeLabels.Label(id))).ToArray();
         mainColor.SelectedIndex=0;
         height.PlaceholderText = Say("不限高度", "Any height");
         mode.ItemsSource = new[] { Say("名称与目录", "Name & path"), Say("智能", "Smart"), Say("深度", "Deep") };

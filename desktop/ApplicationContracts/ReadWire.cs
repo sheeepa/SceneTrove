@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 public sealed record MemberToken(string AssetId,string Revision);
 public sealed record ReadCall(string Tool, string? Query = null, string? Mode = null,
@@ -18,7 +18,7 @@ public sealed record ReadFrame(long Id, ReadCall? Call = null, ReadReply? Reply 
 
 public static class ReadWire
 {
-    public static string PipeName => "Shijing.Read.1." + Convert.ToHexString(
+    public static string PipeName => "SceneTrove.Read.1." + Convert.ToHexString(
         System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Environment.UserName)))[..24];
 
     static readonly JsonSerializerOptions Json = new()

@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Catalog.Domain;
+namespace SceneTrove.Modules.Catalog.Domain;
 
 public static class CatalogPaths
 {

@@ -3,8 +3,8 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Shijing.Kernel;
-namespace Shijing.Adapters.Models;
+using SceneTrove.Kernel;
+namespace SceneTrove.Adapters.Models;
 
 // Data only. No imports, package scripts, processor code, arbitrary file names or external references.
 // Adapted weights must use the exact tensor shapes and the installed model's tokenizer and processor.
@@ -105,7 +105,7 @@ internal sealed record CustomWeights(int Schema, string Name, string Revision, s
                 CopyChecked(input, output, digest, null, ct);
             }
         }
-        ModelFiles.New(Path.Combine(incoming, "model.sjmodel"), JsonSerializer.SerializeToUtf8Bytes(this, ModelPackages.Json));
+        ModelFiles.New(Path.Combine(incoming, "model.stmodel"), JsonSerializer.SerializeToUtf8Bytes(this, ModelPackages.Json));
         ct.ThrowIfCancellationRequested();
         Directory.Move(incoming, destination);
     }

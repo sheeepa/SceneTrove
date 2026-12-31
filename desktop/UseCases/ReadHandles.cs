@@ -1,7 +1,7 @@
-using Shijing.Kernel;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.UseCases;
+namespace SceneTrove.UseCases;
 
 // IDs and continuation positions live in one approval only. Never encode internal IDs or paths.
 internal sealed class ReadHandles(IEnumerable<PackKey> packs, TimeProvider clock)

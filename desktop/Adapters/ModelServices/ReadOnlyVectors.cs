@@ -1,9 +1,9 @@
 using Microsoft.Data.Sqlite;
 using SQLitePCL;
-using Shijing.Kernel;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.Adapters.Models;
+namespace SceneTrove.Adapters.Models;
 
 public sealed partial class SqliteVectorStore
 {

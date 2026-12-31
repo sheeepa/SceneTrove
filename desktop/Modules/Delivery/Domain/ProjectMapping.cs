@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Delivery.Domain;
+namespace SceneTrove.Modules.Delivery.Domain;
 
 internal static class ProjectMapping
 {

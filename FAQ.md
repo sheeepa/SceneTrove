@@ -4,11 +4,11 @@
 
 ### Windows 提示未知发行者怎么办？
 
-**无签名预览版**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/Shijing` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。
+**正式版（未签名）**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/SceneTrove` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。
 
 ### 换版本后没有看到原来的库？
 
-安装版、便携版和早期候选可能使用不同的默认位置。选「打开资料库」定位原来的 LibraryData。确认可读备份后再升级。请勿复制正在写入的库、删除锁文件或强行改资料库 ID。
+**全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。
 
 ### 没有模型能做什么？为什么搜不到？
 
@@ -28,11 +28,11 @@
 
 ### Windows shows an unknown publisher. What should I do?
 
-**Unsigned preview.** Windows may show an unknown publisher or block the app. Check the version and SHA-256 against Releases in `sheeepa/Shijing`. A hash checks file contents only. It cannot identify the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file.
+**Unsigned release.** Windows may show an unknown publisher or block the app. Check the version and SHA-256 against Releases in `sheeepa/SceneTrove`. A hash checks file contents only. It cannot identify the publisher. Keep Windows protections on. Stop if the source is uncertain or Windows blocks the file.
 
 ### Where is my library after an upgrade?
 
-Installer, portable and prerelease copies can use different defaults. Open the original LibraryData explicitly. Verify a separate backup before upgrading. Avoid copying an active library, removing locks or changing IDs.
+**Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.
 
 ### Do I need AI? Why are results missing?
 
@@ -44,7 +44,7 @@ Check the source drive and dependencies. A static viewer cannot reproduce every 
 
 ### How do I turn off integrations?
 
-Disable the model and release idle workers in Offline models. Check for shared directories before removing anything. Revoke access in the desktop and remove the Shijing command from the client. Disconnect host adapters, preserve projects and receipts, then disable the adapter in its own project.
+Disable the model and release idle workers in Offline models. Check for shared directories before removing anything. Revoke access in the desktop and remove the SceneTrove command from the client. Disconnect host adapters, preserve projects and receipts, then disable the adapter in its own project.
 
 ### Can I send again after an interrupted transfer?
 

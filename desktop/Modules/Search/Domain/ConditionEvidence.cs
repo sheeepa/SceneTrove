@@ -1,4 +1,4 @@
-namespace Shijing.Modules.Search.Domain;
+namespace SceneTrove.Modules.Search.Domain;
 
 internal enum Finding { Match, NeedsReview, Excluded, Alternative }
 
@@ -42,7 +42,7 @@ internal static class ConditionEvidence
     {
         var a=Unit(original);
         var b=Unit(target);
-        if(a.Group!=b.Group)throw new Shijing.Kernel.ReadFailure("incompatible_unit");
+        if(a.Group!=b.Group)throw new SceneTrove.Kernel.ReadFailure("incompatible_unit");
         return checked(quantity*a.Scale/b.Scale);
     }
 

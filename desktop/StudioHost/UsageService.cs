@@ -1,9 +1,9 @@
-using Shijing.Adapters.Storage;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.Adapters.Storage;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed class UsageService(LibraryScope scope,DocumentStore documents,SelectionStore selection)
     : IAssetRights,IOrganizationExtras

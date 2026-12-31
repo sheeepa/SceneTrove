@@ -1,4 +1,4 @@
-namespace Shijing.Contracts;
+namespace SceneTrove.Contracts;
 public sealed record LibraryStamp(string CatalogRev,string ScopeEpoch,string Revision);
 public sealed record SourceCredits(string Creator,string Site,string Received,string License,string Proof,string Reviewer,string Uses,string Reviewed="");
 public sealed record RightsSheet(string AssetId,string Revision,string PackId,int Members,LibraryStamp Stamp,

@@ -4,14 +4,14 @@ using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using Shijing.Adapters.Platform;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
 using System.Text.Json;
-using static Shijing.Studio.Language;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal sealed class DesktopExchange(StudioWindow window,StudioShell model,LibraryDialogs library)
 {

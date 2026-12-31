@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Text.Json;
-using Shijing.Modules.Validation.Contracts;
-using Shijing.Modules.Validation.Application;
+using SceneTrove.Modules.Validation.Contracts;
+using SceneTrove.Modules.Validation.Application;
 
 using var input=Console.OpenStandardInput();
 using var output=Console.OpenStandardOutput();

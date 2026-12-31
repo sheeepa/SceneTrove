@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.Modules.Search.Application;
+namespace SceneTrove.Modules.Search.Application;
 
 public sealed partial class VectorSearch
 {

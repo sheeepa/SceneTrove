@@ -1,12 +1,12 @@
 using System.Text.Json;
-using Shijing.ApplicationContracts;
-using Shijing.Adapters.Platform;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Metadata.Application;
-using Shijing.Modules.Metadata.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Adapters.Platform;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Metadata.Application;
+using SceneTrove.Modules.Metadata.Contracts;
 
-namespace Shijing.StudioHost;
+namespace SceneTrove.StudioHost;
 
 internal sealed partial class MetadataExchange
 {

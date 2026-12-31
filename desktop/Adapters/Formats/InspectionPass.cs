@@ -1,11 +1,11 @@
 using System.Numerics;
-using Shijing.Kernel;
+using SceneTrove.Kernel;
 using System.Runtime.InteropServices;
 using Silk.NET.OpenGLES;
 
 [assembly:DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory|DllImportSearchPath.System32)]
 
-namespace Shijing.Adapters.Formats;
+namespace SceneTrove.Adapters.Formats;
 
 // The same orthographic projection is used for inspection and saved library artwork.
 public static class InspectionPass

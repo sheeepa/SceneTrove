@@ -1,4 +1,4 @@
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 // The desktop owns approval. This interface has no remote counterpart.
 public sealed record AccessPack(string Id, string Name, string Source);

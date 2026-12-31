@@ -1,11 +1,11 @@
 using Avalonia.Controls;
-using Shijing.ApplicationContracts;
-using Shijing.Kernel;
-using Shijing.Presentation.Shell;
-using static Shijing.Studio.Dialogs;
-using static Shijing.Studio.Language;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Kernel;
+using SceneTrove.Presentation.Shell;
+using static SceneTrove.Studio.Dialogs;
+using static SceneTrove.Studio.Language;
 
-namespace Shijing.Studio;
+namespace SceneTrove.Studio;
 
 internal static class ExchangeDialogs
 {
@@ -89,7 +89,7 @@ internal static class ExchangeDialogs
                 Say($"选中及依赖 {plan.Files.Length} 份，含备份预计占用 {plan.Bytes/1048576d:N1} MiB",
                     $"Files and dependencies ({plan.Files.Length})   ·   Estimated space including backup {plan.Bytes/1048576d:N1} MiB"):
                 Say($"{plan.Files.Length} 份文件，{plan.Bytes:N0} 字节", $"{plan.Files.Length} files, {plan.Bytes:N0} bytes")),
-                Text(bundle?Path.Combine(plan.Destination,"Shijing.zip"):plan.Destination, true),
+                Text(bundle?Path.Combine(plan.Destination,"SceneTrove.zip"):plan.Destination, true),
                 Text(restore ? Say("只恢复文件。不会自动链接、执行或赋予许可。", "Only files are restored. No automatic linking, execution or rights.") :
                     Say("仅作本地归档。请自行保管清单，不代表获准再分发。", "Local archive only. Keep the manifest private and verify redistribution rights."), true));
             if(transfer!=null)
@@ -117,7 +117,7 @@ internal static class ExchangeDialogs
             if (plan.Ticket == null) return;
             var output=move==null?await service.PublishAsync(plan.Ticket,default):await move.CreateMoveAsync(plan.Ticket,default);
             await ShowAsync(owner, Say("文件已核对", "Files verified"),
-                Stack(Text(bundle?Path.Combine(output.Directory,"Shijing.zip"):output.Directory), Text($"SHA-256   {output.ManifestSha256}", true)), width: 620, height: 280);
+                Stack(Text(bundle?Path.Combine(output.Directory,"SceneTrove.zip"):output.Directory), Text($"SHA-256   {output.ManifestSha256}", true)), width: 620, height: 280);
             return;
         }
     }

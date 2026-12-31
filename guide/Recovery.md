@@ -1,5 +1,9 @@
 # 恢复与回退 · Recovery
 
+**全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。
+
+**Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.
+
 ## 先保护现有内容
 
 1. 停止新提交，保存未完成操作号、回执和源文件。退出前暂停索引，完成或核实对外写入，再关闭客户端连接和程序。不要用新操作号重试未知的交付。
@@ -33,7 +37,7 @@ Stop new work and preserve operation IDs, files, projects and receipts. Resolve 
 
 1. 先关闭发送方，保留原始归档、操作号、宿主工程、插件目录和回执副本。检查当前会话有没有未完成的保存。避免同时运行两个写入者。
 2. UE 的 intent.json 只说明准备执行。saved.json 对应已保存结果，重开验证后才生成 reopened.json。仅有意图或包不齐时保留现场，核对实际映射和依赖。不要通过删除日志、改名或重新发送来猜测结果。
-3. Blender 需把 .blend 和相邻的 .blend.shijing 文件夹一同保留。重新打开后核实对象、引用与打包图片。已修改、复用或后续引用的对象要保留。
+3. Blender 需把 .blend 和相邻的 .blend.scenetrove 文件夹一同保留。重新打开后核实对象、引用与打包图片。已修改、复用或后续引用的对象要保留。
 4. 若需整体恢复，关闭宿主，在新位置打开导入前独立副本。资料库中恢复历史记录不会修改宿主。除非已核实工程和全部引用，切勿手动清除原生包。
 
 Close the sender and keep the archive, operation IDs, project and receipts together. Check for pending saves. An intent alone does not establish a completed UE import. Keep incomplete operations for inspection. Retain the Blender file with its adjacent receipt folder. Preserve changed, reused and referenced resources. Restore the pre-import project backup to a separate location. Library recovery leaves the host untouched.

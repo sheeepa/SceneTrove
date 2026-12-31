@@ -1,12 +1,12 @@
-using Shijing.ApplicationContracts;
-using Shijing.Contracts;
-using Shijing.Kernel;
-using Shijing.Modules.Catalog.Contracts;
-using Shijing.Modules.Library.Contracts;
-using Shijing.Modules.Preview.Contracts;
-using Shijing.Modules.Search.Contracts;
+using SceneTrove.ApplicationContracts;
+using SceneTrove.Contracts;
+using SceneTrove.Kernel;
+using SceneTrove.Modules.Catalog.Contracts;
+using SceneTrove.Modules.Library.Contracts;
+using SceneTrove.Modules.Preview.Contracts;
+using SceneTrove.Modules.Search.Contracts;
 
-namespace Shijing.Adapters;
+namespace SceneTrove.Adapters;
 
 // The old desktop consumes the full view. Only the narrow ports below leave the bridge.
 public sealed class NativeReads(IBrowse browse, IPacks packs, IImages images, ISmart? smart, ILibrary library)

@@ -1,5 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Shijing.Studio.ViewerWindow" Width="1110" Height="730" MinWidth="720" MinHeight="480"
+        x:Class="SceneTrove.Studio.ViewerWindow" Width="1110" Height="730" MinWidth="720" MinHeight="480"
         Background="{StaticResource CanvasBrush}" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         KeyDown="Shortcut">
   <Grid RowDefinitions="Auto,*,Auto">

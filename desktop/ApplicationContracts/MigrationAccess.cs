@@ -1,4 +1,4 @@
-namespace Shijing.ApplicationContracts;
+namespace SceneTrove.ApplicationContracts;
 
 /// <summary>Old roots are listed for a local desktop decision. No root is selected by default.</summary>
 public sealed record MigrationRoot(string Id, string Label, string Path, string State, int Assets, bool CanLink);
