@@ -18,7 +18,6 @@ internal static class MetadataRows
             CREATE TABLE metadata_rows(asset TEXT NOT NULL,rev TEXT NOT NULL,body TEXT NOT NULL,
                 edited INTEGER NOT NULL CHECK(edited>0),
                 PRIMARY KEY(asset,rev)) WITHOUT ROWID;
-            PRAGMA user_version=2;
             """);
     }
 

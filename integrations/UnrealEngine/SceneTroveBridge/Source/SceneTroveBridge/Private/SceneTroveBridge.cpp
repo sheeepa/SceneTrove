@@ -1,4 +1,5 @@
 #include "CoreMinimal.h"
+#include "Containers/Ticker.h"
 #include "DesktopPlatformModule.h"
 #include "IDesktopPlatform.h"
 #include "HAL/IConsoleManager.h"
@@ -406,6 +407,182 @@ static bool ReadArchive(const FString& Path,FPlan& Task)
 
 namespace SceneTroveExchange
 {
+namespace Navigation
+{
+static FTSTicker::FDelegateHandle TickHandle;
+static int64 SentUntil=0;
+static constexpr int32 Reverse=FNavigationChannel::Slot;
+
+static bool Bound()
+{
+    return !Receiver.Key.IsEmpty() && Receiver.Navigation.View && IsInGameThread() &&
+        GIsEditor && !IsRunningCommandlet() && !FApp::IsUnattended() &&
+        PlainFile(Project()) && Receiver.Target==TargetKey() && FileHash(Project())==Receiver.Revision &&
+        PlainFile(Receiver.Directory/TEXT("session.json")) &&
+        FileHash(Receiver.Directory/TEXT("session.json"))==Receiver.Descriptor;
+}
+
+static bool SafeKey(const FString& Key)
+{
+    if(Key.IsEmpty() || Key.Len()>2048 || Key.Contains(TEXT("\\")) || Key.Contains(TEXT(":")) ||
+        Key.Contains(TEXT("..")) || Key.Contains(TEXT("//")) || Key.StartsWith(TEXT("/")) ||
+        !(Key.EndsWith(TEXT(".uasset")) || Key.EndsWith(TEXT(".umap"))))return false;
+    for(TCHAR C:Key)if(C<32)return false;
+    return Key.StartsWith(TEXT("Content/")) ||
+        (Key.StartsWith(TEXT("Plugins/")) && Key.Contains(TEXT("/Content/")));
+}
+
+// Same volume, file index, creation time, size and last-write stamp as FileIdentity on Windows.
+static FString FileStamp(const FString& File)
+{
+    if(!PlainFile(File))return {};
+    HANDLE Handle=CreateFileW(*WinPath(File),FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,
+        nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+    if(Handle==INVALID_HANDLE_VALUE)return {};
+    BY_HANDLE_FILE_INFORMATION Data{};
+    const bool Good=GetFileInformationByHandle(Handle,&Data) && Data.nNumberOfLinks==1 &&
+        !(Data.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY));
+    CloseHandle(Handle);
+    if(!Good)return {};
+    return FString::Printf(TEXT("%08X-%08X%08X-%08X%08X-%08X%08X-%08X%08X"),
+        static_cast<uint32>(Data.dwVolumeSerialNumber),static_cast<uint32>(Data.nFileIndexHigh),
+        static_cast<uint32>(Data.nFileIndexLow),static_cast<uint32>(Data.ftCreationTime.dwHighDateTime),
+        static_cast<uint32>(Data.ftCreationTime.dwLowDateTime),static_cast<uint32>(Data.ftLastWriteTime.dwHighDateTime),
+        static_cast<uint32>(Data.ftLastWriteTime.dwLowDateTime),static_cast<uint32>(Data.nFileSizeHigh),
+        static_cast<uint32>(Data.nFileSizeLow));
+}
+
+static bool Resolve(const FString& Key,const FString& Stamp,FAssetData& Out)
+{
+    if(!SafeKey(Key) || Stamp.IsEmpty())return false;
+    const FString File=FPaths::GetPath(Project())/Key;
+    FString Mount,Actual;
+    if(!FPackageName::TryConvertFilenameToLongPackageName(File,Mount) ||
+       !FPackageName::IsValidLongPackageName(Mount) || !FPackageName::DoesPackageExist(Mount,&Actual,false) ||
+       !FPaths::IsSamePath(File,Actual) || FileStamp(File)!=Stamp)return false;
+    auto& Registry=FModuleManager::LoadModuleChecked<FAssetRegistryModule>("AssetRegistry").Get();
+    TArray<FAssetData> Entries;
+    Registry.GetAssetsByPackageName(FName(*Mount),Entries,true);
+    Entries.RemoveAll([](const FAssetData& A){return !A.IsValid() || A.IsRedirector() || !A.IsTopLevelAsset();});
+    if(Entries.Num()!=1)return false;
+    Out=Entries[0];
+    return true;
+}
+
+static bool Select(const FString& Text)
+{
+    TSharedPtr<FJsonObject> Message;
+    auto Reader=TJsonReaderFactory<>::Create(Text);
+    if(!FJsonSerializer::Deserialize(Reader,Message) || !Message || !Bound())return false;
+    FString Session,Target,Verb,Id;
+    int64 Until=0;
+    const int64 Now=FDateTime::UtcNow().ToUnixTimestamp();
+    const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
+    if(Message->Values.Num()!=6 || !Message->TryGetStringField(TEXT("Session"),Session) || Session!=Receiver.Key ||
+       !Message->TryGetStringField(TEXT("Project"),Target) || Target!=Receiver.Target ||
+       !Message->TryGetStringField(TEXT("Action"),Verb) || Verb!=TEXT("select") ||
+       !Message->TryGetStringField(TEXT("Id"),Id) || !Identifier(Id) ||
+       !Message->TryGetNumberField(TEXT("Expires"),Until) || Until<=Now || Until>Now+10 ||
+       !Message->TryGetArrayField(TEXT("Items"),Rows) || !Rows || Rows->IsEmpty() || Rows->Num()>24)return false;
+    TArray<FAssetData> Picked;
+    TSet<FName> Seen;
+    for(const auto& Value:*Rows)
+    {
+        const TSharedPtr<FJsonObject>* Item=nullptr;
+        FString Key,Stamp;
+        FAssetData Data;
+        if(!Value || !Value->TryGetObject(Item) || !Item || !Item->IsValid() || (*Item)->Values.Num()!=2 ||
+           !(*Item)->TryGetStringField(TEXT("Key"),Key) || !(*Item)->TryGetStringField(TEXT("Stamp"),Stamp) ||
+           !Resolve(Key,Stamp,Data) || Seen.Contains(Data.PackageName))return false;
+        Seen.Add(Data.PackageName);
+        Picked.Add(Data);
+    }
+    if(FDateTime::UtcNow().ToUnixTimestamp()>=Until)return false;
+    FModuleManager::LoadModuleChecked<FContentBrowserModule>("ContentBrowser").Get().SyncBrowserToAssets(Picked);
+    return true;
+}
+
+static bool Tick(float)
+{
+    auto& Channel=Receiver.Navigation;
+    if(!Channel.TryLock())return true;
+    if(Channel.State(0)==1)
+    {
+        const int32 Size=Channel.Length(0);
+        bool Ok=false;
+        if(Size>0 && Size<=FNavigationChannel::Slot-8)
+        {
+            const FUTF8ToTCHAR Converted(reinterpret_cast<const ANSICHAR*>(Channel.View+8),Size);
+            Ok=Select(FString(Converted.Length(),Converted.Get()));
+        }
+        Channel.State(0)=Ok?2:3;
+    }
+    const int32 State=Channel.State(Reverse);
+    const bool Failed=State==3 || (State==1 && FDateTime::UtcNow().ToUnixTimestamp()>=SentUntil);
+    if(Failed || State==2)Channel.State(Reverse)=0;
+    Channel.Unlock();
+    if(Failed)FMessageDialog::Open(EAppMsgType::Ok,FText::FromString(TEXT("拾景未定位。请检查连接、资料库授权与扫描状态。 / Check the SceneTrove connection, scope and scan.")));
+    return true;
+}
+
+static void Send(FAssetData Data,bool Pack)
+{
+    FString File;
+    const FString Root=FPaths::GetPath(Project())+TEXT("/");
+    if(!Bound() || !FPackageName::DoesPackageExist(Data.PackageName.ToString(),&File,false))return;
+    File=FPaths::ConvertRelativePathToFull(File);
+    FPaths::NormalizeFilename(File);
+    FPaths::CollapseRelativeDirectories(File);
+    if(!File.StartsWith(Root))return;
+    const FString Key=File.Mid(Root.Len());
+    const FString Stamp=FileStamp(File);
+    FAssetData Current;
+    if(!Resolve(Key,Stamp,Current) || Current.GetSoftObjectPath()!=Data.GetSoftObjectPath())return;
+    auto Item=MakeShared<FJsonObject>();
+    Item->SetStringField(TEXT("Key"),Key);
+    Item->SetStringField(TEXT("Stamp"),Stamp);
+    auto Message=MakeShared<FJsonObject>();
+    const int64 Until=FDateTime::UtcNow().ToUnixTimestamp()+9;
+    Message->SetStringField(TEXT("Session"),Receiver.Key);
+    Message->SetStringField(TEXT("Project"),Receiver.Target);
+    Message->SetStringField(TEXT("Action"),Pack?TEXT("pack"):TEXT("asset"));
+    Message->SetStringField(TEXT("Id"),FGuid::NewGuid().ToString(EGuidFormats::Digits).ToLower());
+    Message->SetNumberField(TEXT("Expires"),static_cast<double>(Until));
+    Message->SetArrayField(TEXT("Items"),{MakeShared<FJsonValueObject>(Item)});
+    FString Payload;
+    auto Writer=TJsonWriterFactory<>::Create(&Payload);
+    if(!FJsonSerializer::Serialize(Message,Writer))return;
+    FTCHARToUTF8 Encoded(*Payload);
+    auto& Channel=Receiver.Navigation;
+    if(Encoded.Length()>Reverse-8 || !Channel.TryLock())return;
+    const bool Ready=Channel.State(Reverse)==0;
+    if(Ready)
+    {
+        FMemory::Memcpy(Channel.View+Reverse+8,Encoded.Get(),Encoded.Length());
+        Channel.Length(Reverse)=Encoded.Length();
+        SentUntil=Until;
+        Channel.State(Reverse)=1;
+    }
+    Channel.Unlock();
+    if(!Ready)FMessageDialog::Open(EAppMsgType::Ok,FText::FromString(TEXT("请等待上一次定位完成。 / Navigation is busy.")));
+}
+
+static TSharedRef<::FExtender> Menu(const TArray<FAssetData>& Assets)
+{
+    auto Result=MakeShared<::FExtender>();
+    if(Receiver.Key.IsEmpty() || Assets.Num()!=1 || Assets[0].IsRedirector())return Result;
+    Result->AddMenuExtension(TEXT("CommonAssetActions"),EExtensionHook::After,nullptr,
+        FMenuExtensionDelegate::CreateLambda([Data=Assets[0]](FMenuBuilder& Builder)
+        {
+            Builder.AddMenuEntry(FText::FromString(TEXT("在拾景中定位 / Show in SceneTrove")),FText::GetEmpty(),
+                FSlateIcon(),FUIAction(FExecuteAction::CreateStatic(&Send,Data,false)));
+            Builder.AddMenuEntry(FText::FromString(TEXT("在拾景查看所属资产包 / Show pack in SceneTrove")),FText::GetEmpty(),
+                FSlateIcon(),FUIAction(FExecuteAction::CreateStatic(&Send,Data,true)));
+        }));
+    return Result;
+}
+}
+
 static bool HandleArchive(const FString& Path)
 {
     if(Native::IsNative(Path))return Native::Confirm(Path);
@@ -474,10 +651,14 @@ static bool DropRequest(const FExtender::FPayload& Payload)
     return true;
 }
 
-static FDelegateHandle DropHandle,ContextHandle;
+static FDelegateHandle DropHandle,ContextHandle,NavigationHandle;
 static void RegisterLanding()
 {
     auto& BrowserModule=FModuleManager::LoadModuleChecked<FContentBrowserModule>("ContentBrowser");
+    Navigation::TickHandle=FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&Navigation::Tick),0.15f);
+    auto Locate=FContentBrowserMenuExtender_SelectedAssets::CreateStatic(&Navigation::Menu);
+    NavigationHandle=Locate.GetHandle();
+    BrowserModule.GetAllAssetViewContextMenuExtenders().Add(MoveTemp(Locate));
     auto Collect=FContentBrowserMenuExtender_SelectedAssets::CreateStatic(&Native::ReturnMenu);
     ContextHandle=Collect.GetHandle();
     BrowserModule.GetAllAssetViewContextMenuExtenders().Add(MoveTemp(Collect));
@@ -488,12 +669,13 @@ static void RegisterLanding()
 
 static void RemoveLanding()
 {
+    FTSTicker::GetCoreTicker().RemoveTicker(Navigation::TickHandle);
     Receiver.Disconnect();
     if(ContextHandle.IsValid())
     {
         if(auto* Module=FModuleManager::GetModulePtr<FContentBrowserModule>("ContentBrowser"))
             Module->GetAllAssetViewContextMenuExtenders().RemoveAll([](const FContentBrowserMenuExtender_SelectedAssets& Entry){
-                return Entry.GetHandle()==ContextHandle;
+                return Entry.GetHandle()==ContextHandle || Entry.GetHandle()==NavigationHandle;
             });
         ContextHandle.Reset();
     }

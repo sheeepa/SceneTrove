@@ -27,8 +27,8 @@ public sealed class StudioSelection(Workspace desk)
         var items = new List<Comparison>();
         foreach (var id in ids)
         {
-            var tile = await desk.ResolveAsync(id) ?? throw Changed();
-            var info = await desk.InspectPackageAsync(tile.Asset);
+            var (item,info)=await desk.ComparisonAsync(id,null,default);
+            var tile=desk.Card(item);
             if (desk.Page?.ListId != list || desk.Page?.ScopeEpoch != scope || !desk.Online || desk.PendingRefresh)
                 throw Changed();
             items.Add(new(tile, info));

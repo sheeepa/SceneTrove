@@ -112,7 +112,7 @@ internal sealed class DesktopExchange(StudioWindow window,StudioShell model,Libr
         if(!await launch(location,choose))model.Inform(Say("未打开文件。","The file was not opened."));
     }
 
-    static string Technical(Asset item,PackageInfo? info)=>JsonSerializer.Serialize(new {
+    internal static string Technical(Asset item,PackageInfo? info)=>JsonSerializer.Serialize(new {
         name=item.Name,format=item.Attributes?.Format,kind=item.Kind,form=item.Form,revision=item.Rev,
         width_mm=item.Attributes?.WidthMm,height_mm=item.HeightMm,depth_mm=item.Attributes?.DepthMm,
         width_px=info?.Representation?.Width,height_px=info?.Representation?.Height,alpha=info?.Representation?.Alpha,

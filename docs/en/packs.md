@@ -1,5 +1,7 @@
 # Source packs and product packs
 
+Pack detection uses local folder structure and file evidence in authorized sources. It runs without AI. Review the grouping after a scan and correct ambiguous layouts manually.
+
 Source packs group files for browsing and access. Product packs group members under shared product information. Changing product membership leaves the folders and source permissions intact.
 
 ## Review automatic grouping

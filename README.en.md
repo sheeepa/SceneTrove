@@ -3,9 +3,12 @@
 <p align="center"><strong>Next-Generation Open-Source Digital Asset Management</strong></p>
 
 <p align="center">
-  <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrovePortable.zip"><strong>Download portable ZIP</strong></a> · <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveSetup.exe">Windows installer</a> · <a href="PRODUCT.en.md#start">Quick start</a> · <a href="README.md">简体中文</a><br>
-  <sub>Windows 11 x64 · 1.0.0 (unsigned) · Free to use, no account required</sub>
+  <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrovePortable.zip"><strong>Download portable ZIP</strong></a> · <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveSetup.exe">Windows installer</a> · <a href="PRODUCT.en.md#start">Quick start</a> · <a href="README.md">简体中文</a><br>
+  <sub>Windows 11 x64 · 1.1.0-beta.1 (unsigned) · Free to use, no account required</sub>
 </p>
+
+**1.1.0-beta.1 · Unsigned prerelease**  Search a connected UE project, press Alt+B to select saved assets and navigate back to an asset or pack. This beta adds local pack detection rules, granular MCP grants and project-scoped search. Use a fresh directory and test library. Keep the stable build and independent backups. [UE navigation](docs/en/unreal.md) · [MCP tools](docs/en/tools.md)
+
 
 ![SceneTrove desktop interface with the asset library, search controls and asset details](media/gallery-en.png)
 
@@ -103,13 +106,13 @@ The desktop application, local inference adapter and editor plug-ins share one r
 - **Independent builds** Build instructions, dependency inventories, third-party notices and release verification tools are included.
 - **Licensing** The Blender add-on uses [GPL-3.0-or-later](integrations/Blender/scenetrove_bridge/COPYING). [Separate terms](TERMS.md) apply to branding, third-party components and optional models.
 
-[Source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrove-1.0.0-Source.zip) · [Build guide](BUILD.md) · [UE plug-in source](integrations/UnrealEngine/SceneTroveBridge/README.md) · [Blender add-on source](integrations/Blender/scenetrove_bridge/README.md) · [Contribute](CONTRIBUTING.md)
+[Source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrove-1.1.0-beta.1-Source.zip) · [Build guide](BUILD.md) · [UE plug-in source](integrations/UnrealEngine/SceneTroveBridge/README.md) · [Blender add-on source](integrations/Blender/scenetrove_bridge/README.md) · [Contribute](CONTRIBUTING.md)
 
-[UE 5.9 source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBridge-UE5.9-Source.zip) · [Blender ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBlender.zip)
+[UE 5.9 source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBridge-UE5.9-Source.zip) · [Blender ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBlender.zip)
 
 ---
 
 <p align="center">
-  <a href="https://github.com/sheeepa/SceneTrove/releases/tag/v1.0.0"><strong>Download SceneTrove and checksums</strong></a> · <a href="PRODUCT.en.md">Product guide</a> · <a href="https://github.com/sheeepa/SceneTrove/issues/new/choose">Report an issue</a><br>
+  <a href="https://github.com/sheeepa/SceneTrove/releases/tag/v1.1.0-beta.1"><strong>Download SceneTrove and checksums</strong></a> · <a href="PRODUCT.en.md">Product guide</a> · <a href="https://github.com/sheeepa/SceneTrove/issues/new/choose">Report an issue</a><br>
   <sub>When switching versions, back up first and <a href="guide/Changes.md">install fresh</a>. Windows may warn about an unknown publisher.</sub>
 </p>

@@ -34,6 +34,7 @@ internal static class ToolCatalog
                 query = new { type = "string", maxLength = 512,
                     description = "中英文查询，最多 512 个 UTF-8 字节。 Up to 512 UTF-8 bytes. Empty for names or alternatives." },
                 mode = new { type = "string", @enum = new[] { "name", "fast", "deep" }, @default = "name" },
+                project_id=new {type="string",pattern="^[0-9a-f]{32}$",description="From studio_ue ue_projects. Intersect current grants with that live editor only."},
                 pack_ids = new { type = "array", items = Id, minItems = 1, maxItems = 128, uniqueItems = true,
                     description = "省略表示本次获准范围。 Omit for all authorized packs. Never pass paths." },
                 kind = new { type = "string", @enum = Kinds },
@@ -127,41 +128,92 @@ internal static class ToolCatalog
             display_name=new {type="string",minLength=1,maxLength=160}},
         "action","asset_id","revision","request_id");
 
+    static readonly Tool Workspace=Define("workspace_request",
+        "申请桌面操作。 Routine actions can run automatically only after separate approval: "+
+        string.Join(",",WorkspaceAction.All.Where(a=>a.Routine).Select(a=>a.Key))+". "+
+        "Other actions require the owner on desktop. Use a fresh request_id, poll action=status with only request_id. See library_status.workspace_automatic. "+
+        "Use display_name for rename, model_enable/disable (role), retention (0..90), preset_remove (id). "+
+        "Asset actions: "+string.Join(",",WorkspaceAction.All.Where(a=>a.Target==WorkspaceTarget.Asset).Select(a=>a.Key))+". "+
+        "Library actions take no handles: "+string.Join(",",WorkspaceAction.All.Where(a=>a.Target==WorkspaceTarget.Library).Select(a=>a.Key))+". "+
+        "Use one list_packs handle for pack/source operations (source actions affect the whole containing source), "+
+        "two ordered pack_ids for merge, display_name for rename. Use asset_id + revision for split, favorite, "+
+        "unfavorite and pin_cover. Link opens a human folder picker. A request is not approval. Reconnect if scope changes.",
+        new {action=new {type="string",@enum=new[]{"request","status"}},request_id=Id,
+            change=new {type="string",@enum=WorkspaceAction.All.Select(x=>x.Key).ToArray()},
+            pack_ids=new {type="array",items=Id,minItems=1,maxItems=2,uniqueItems=true},
+            asset_id=Id,revision=Id,display_name=new {type="string",maxLength=80}},"action","request_id");
+
+    // Discovery and validation use the same registry. The host still checks every operation at execution.
+    sealed record Registration(Tool Tool,Func<JsonElement,bool>? Available=null);
+    static bool Flag(JsonElement data,string key)=>data.TryGetProperty(key,out var v) && v.ValueKind==JsonValueKind.True;
+    static bool TextField(JsonElement data,string key)=>data.TryGetProperty(key,out var v) && v.ValueKind==JsonValueKind.String;
+    static bool Plan(JsonElement data,string key)=>TextField(data,key) && IsHandle(data.GetProperty(key).GetString()!);
+    static Registration Grant(Tool tool,string? key=null)=>new(tool,data=>Flag(data,key??tool.Name));
+    static IEnumerable<Registration> StudioTools()
+    {
+        foreach(var group in StudioAction.All.GroupBy(a=>a.Tool))
+        {
+            string usage=string.Join("; ",group.Select(x=>x.Key+(x.Write?"*":"")+
+                (x.Max>0?$" [{x.Min}-{x.Max}]":"")+(x.Options.Length==0?"":" ("+x.Options+")")));
+            var fields=group.SelectMany(a=>a.Options.Split(' ',StringSplitOptions.RemoveEmptyEntries))
+                .Distinct().ToDictionary(name=>name,name=>StudioFields.Types[name]=="array"
+                    ?(object)new {type="array",items=new {type=name switch {"notes"=>"string","choices"=>"boolean",_=>"object"}}}
+                    :new {type=StudioFields.Types[name]});
+            var tool=Define(group.Key,
+                (group.Key=="studio_ue"?"UE navigation only. ue_projects lists live authorized project_id tokens. Use options.id with listed revisions to select in UE (ue_locate) or reveal an asset/pack in SceneTrove (ue_show/ue_pack). No imports. ":"")+
+                "授权业务操作。 Use listed members only. [min-max] member count, (options keys), * requires a fresh request_id. "+
+                "Repeat identical writes with the same id. Use offset for pages of 24. "+usage,
+                new {action=new {type="string",@enum=group.Select(a=>a.Key).ToArray()},request_id=Id,
+                    members=new {type="array",minItems=1,maxItems=24,uniqueItems=true,
+                        items=new {type="object",properties=Asset,required=new[]{"asset_id","revision"},additionalProperties=false}},
+                    options=new {type="object",properties=fields,additionalProperties=false,description=
+                        "Use snake_case. patch: add_tags, remove_tags, title, description, category, rating, color, note, aliases, fields. "+
+                        "filter: op (tag, name_contains, height_at_most, all, any...), value, number, unit, field, children. "+
+                        "camera: orbit, tilt, scale, pan_x, pan_y, mode (material, clay, wireframe, face_normals, uv), light, slot. "+
+                        "texture: channel, sphere, tiles, space, flip_green, exposure. u,v in [0,1]. enabled/captions are booleans. "+
+                        "scan_pace 0..2, cache_limit 32/80/128, language zh/en. index_control pause/resume/rebuild/cancel. "+
+                        "preset_state enable/disable/default/unset. Use ids from matching list. "+
+                        "rules: list of {field,low,high,required}. choices and notes are boolean/string lists aligned with members."}},"action");
+            yield return Grant(tool);
+        }
+    }
+    static readonly Registration[] Registry=
+    [
+        ..Tools.Select(tool=>new Registration(tool)),
+        Grant(ModelJobs),Grant(Products),Grant(Basket),Grant(Links),
+        new(Original,d=>Plan(d,"file_plan")),
+        new(Handoff,d=>Plan(d,"project_plan") && TextField(d,"host_action")),
+        new(Trial,d=>Plan(d,"project_plan") && !TextField(d,"host_action") && Flag(d,"project_trial")),
+        new(Delivery,d=>Plan(d,"project_plan") && !TextField(d,"host_action") && !Flag(d,"project_trial")),
+        new(Sheet,d=>Plan(d,"metadata_plan")),new(Move,d=>Plan(d,"migration_plan")),
+        Grant(Backup),Grant(Organize,"organize"),Grant(Export),Grant(Workspace),..StudioTools()
+    ];
+    static readonly Dictionary<string,Tool> ByName=Registry.ToDictionary(x=>x.Tool.Name,x=>x.Tool,StringComparer.Ordinal);
+
+    static ToolCatalog()
+    {
+        var expected=BuiltinModules.Legacy.Keys.Append("workspace_request").Concat(StudioAction.All.Select(a=>a.Tool));
+        if(!ByName.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(expected))
+            throw new InvalidOperationException("Unregistered MCP tool");
+    }
+
     public static async ValueTask<ListToolsResult> DiscoverAsync(DesktopConnection desktop,CancellationToken ct)
     {
-        var selected=new List<Tool>(Tools);
-        if (desktop.Connected)
+        JsonElement? status=null;
+        if(desktop.Connected)
         {
             var (reply,_)=await desktop.CallAsync(new("library_status"),ct);
-            if (reply is {Error:null,Data:{ValueKind:JsonValueKind.Object} data})
-            {
-                if(data.TryGetProperty("model_jobs",out var jobs) && jobs.ValueKind==JsonValueKind.True)selected.Add(ModelJobs);
-                if(data.TryGetProperty("organize_pack",out var products) && products.ValueKind==JsonValueKind.True)selected.Add(Products);
-                if (data.TryGetProperty("selection_basket",out var basket) && basket.ValueKind==JsonValueKind.True) selected.Add(Basket);
-                if (data.TryGetProperty("link_assets",out var rel) && rel.ValueKind==JsonValueKind.True) selected.Add(Links);
-                if(data.TryGetProperty("file_plan",out var file) && file.ValueKind==JsonValueKind.String &&
-                    file.GetString() is {} fileId && IsHandle(fileId))selected.Add(Original);
-                if(data.TryGetProperty("project_plan",out var project) && project.ValueKind==JsonValueKind.String &&
-                    project.GetString() is {} projectId && IsHandle(projectId))
-                    selected.Add(data.TryGetProperty("host_action",out var handoff) && handoff.ValueKind==JsonValueKind.String
-                        ?Handoff:data.TryGetProperty("project_trial",out var trial) && trial.ValueKind==JsonValueKind.True?Trial:Delivery);
-                if(data.TryGetProperty("metadata_plan",out var sheet) && sheet.ValueKind==JsonValueKind.String &&
-                    sheet.GetString() is {} sheetKey && IsHandle(sheetKey))selected.Add(Sheet);
-                if(data.TryGetProperty("migration_plan",out var move) && move.ValueKind==JsonValueKind.String &&
-                    move.GetString() is {} ticket && IsHandle(ticket))selected.Add(Move);
-                if (data.TryGetProperty("backup_library",out var backup) && backup.ValueKind==JsonValueKind.True) selected.Add(Backup);
-                if (data.TryGetProperty("organize",out var edit) && edit.ValueKind==JsonValueKind.True) selected.Add(Organize);
-                if (data.TryGetProperty("check_export",out var check) && check.ValueKind==JsonValueKind.True) selected.Add(Export);
-            }
+            if(reply is {Error:null,Data:{ValueKind:JsonValueKind.Object} data})status=data;
         }
-        return new ListToolsResult {Tools=selected};
+        return new ListToolsResult {Tools=Registry.Where(x=>x.Available==null ||
+            status is {} data && x.Available(data)).Select(x=>x.Tool).ToList()};
     }
 
     private static Tool Define(string name, string description, object properties, params string[] required) => new()
     {
         Name = name, Description = description,
         InputSchema = JsonSerializer.SerializeToElement(new { type = "object", properties, required, additionalProperties = false }),
-        Annotations = new() { ReadOnlyHint = name is not ("model_jobs" or "host_exchange" or "simulate_delivery" or "exchange_metadata" or "organize_pack" or "organize_asset" or "create_migration_zip" or "backup_library" or "link_assets" or "selection_basket"), DestructiveHint = name is "selection_basket" or "organize_pack" or "exchange_metadata", OpenWorldHint = false, IdempotentHint = true }
+        Annotations = new() { ReadOnlyHint = name is not ("studio_edit" or "studio_manage" or "workspace_request" or "model_jobs" or "host_exchange" or "simulate_delivery" or "exchange_metadata" or "organize_pack" or "organize_asset" or "create_migration_zip" or "backup_library" or "link_assets" or "selection_basket"), DestructiveHint = name is "studio_edit" or "studio_manage" or "workspace_request" or "selection_basket" or "organize_pack" or "exchange_metadata", OpenWorldHint = name=="workspace_request", IdempotentHint = true }
     };
 
     public static ReadCall Parse(RequestContext<CallToolRequestParams> context)
@@ -178,7 +230,7 @@ internal static class ToolCatalog
                 throw new BadArgument();
         }
         catch (ArgumentException) { throw new BadArgument(); }
-        if (request is null || Tools.Append(Organize).Append(Original).Append(ModelJobs).Append(Handoff).Append(Delivery).Append(Trial).Append(Sheet).Append(Products).Append(Export).Append(Backup).Append(Move).Append(Links).Append(Basket).FirstOrDefault(t => t.Name == request.Name) is not { } tool)
+        if (request is null || !ByName.TryGetValue(request.Name,out var tool))
             throw new McpProtocolException("Unknown tool", McpErrorCode.InvalidParams);
         var properties = tool.InputSchema.GetProperty("properties");
         var args = request.Arguments?.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal) ?? [];
@@ -230,7 +282,7 @@ internal static class ToolCatalog
         if (cursor != null && !IsHandle(cursor)) throw new BadArgument("stale_snapshot");
         MemberToken[]? members=null;
         CommonFields? product=null;
-        if(tool.Name=="organize_pack")
+        if(tool.Name=="organize_pack" || tool.Name.StartsWith("studio_",StringComparison.Ordinal))
         {
             var json=new JsonSerializerOptions {PropertyNamingPolicy=JsonNamingPolicy.SnakeCaseLower,
                 MaxDepth=6,AllowDuplicateProperties=false,RespectNullableAnnotations=true,
@@ -250,11 +302,20 @@ internal static class ToolCatalog
             }
             catch(JsonException){throw new BadArgument();}
         }
+        if(tool.Name.StartsWith("studio_",StringComparison.Ordinal))
+        {
+            var requestId=Text("request_id");
+            if(requestId!=null && !IsHandle(requestId))throw new BadArgument();
+            var call=new ReadCall(tool.Name,Action:Text("action"),RequestId:requestId,Members:members,
+                Options:args.TryGetValue("options",out var options)?options.Clone():null);
+            if(JsonSerializer.SerializeToUtf8Bytes(call).Length>14800)throw new BadArgument();
+            return call;
+        }
         return new(tool.Name, query, mode, packs, kind, Positive("max_height_mm", int.MaxValue), without,
             cursor, Positive("limit", 24), asset, revision,
             Text("action"), Text("request_id"), Text("tag"), Text("plan_id")??Text("view_id"), Text("undo_of"),Text("display_name")??Text("title"),
             Text("peer_id"),Text("peer_revision"),Text("relation"),Text("change"),
-            Positive("max_width_mm",int.MaxValue),Text("main_color"),Text("file_format"),members,product,Positive("part",122880));
+            Positive("max_width_mm",int.MaxValue),Text("main_color"),Text("file_format"),members,product,Positive("part",122880),ProjectId:Text("project_id"));
     }
 
     private static bool IsHandle(string s) => s.Length == 32 && s.All(char.IsAsciiHexDigitLower);

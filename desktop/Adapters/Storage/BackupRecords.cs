@@ -96,31 +96,12 @@ public sealed class BackupRecords(LibraryDatabase db)
         SecondLibrary.ReadOnly(file,id,[],ct,tx=>
         {
             if (tx.Text("PRAGMA integrity_check(1)")!="ok" || tx.Scalar("PRAGMA foreign_key_check")!=null ||
-                tx.Number("SELECT count(*) FROM sqlite_schema WHERE type IN ('trigger','view')")!=0 ||
-                tx.Number("""
-                    SELECT count(*) FROM sqlite_schema WHERE type='table' AND upper(sql) LIKE 'CREATE TABLE %' AND name IN
-                    ('profile','roots','events','consumers','operations','packs','files','versions','facts','previews',
-                     'rules','scans','scan_files','metadata','collections','relations','selections','annotations',
-                     'provenance','index_work','presets','checks')
-                    """)!=22) throw new ReadFailure("invalid_backup");
-
-            if(tx.Number("PRAGMA user_version")>=2 && tx.Number("""
-                SELECT count(*) FROM sqlite_schema WHERE name='metadata_rows' AND type='table'
-                AND upper(sql) LIKE 'CREATE TABLE %'
-                """)!=1)throw new ReadFailure("invalid_backup");
+                tx.Number("SELECT count(*) FROM sqlite_schema WHERE type IN ('trigger','view')")!=0)
+                throw new ReadFailure("invalid_backup");
+            Schema.VerifyTables(tx,"invalid_backup");
             _=MetadataRows.Read(tx,ct);
-            if(tx.Number("PRAGMA user_version")>=3)
-            {
-                if(tx.Number("SELECT count(*) FROM sqlite_schema WHERE name='products' AND type='table' AND upper(sql) LIKE 'CREATE TABLE %'")!=1)
-                    throw new ReadFailure("invalid_backup");
-                _=DocumentStore.Products(tx);
-            }
-            if(tx.Number("PRAGMA user_version")==4)
-            {
-                if(tx.Number("SELECT count(*) FROM sqlite_schema WHERE name='vocabulary' AND type='table' AND upper(sql) LIKE 'CREATE TABLE %'")!=1)
-                    throw new ReadFailure("invalid_backup");
-                _=DocumentStore.Vocabulary(tx);
-            }
+            if(tx.Number("PRAGMA user_version")>=3)_=DocumentStore.Products(tx);
+            if(tx.Number("PRAGMA user_version")>=4)_=DocumentStore.Vocabulary(tx);
             // Include all versions and both sides of every user cover decision. Their bytes live in the same snapshot.
             var keys=tx.All("""
                 WITH evidence(hash) AS (

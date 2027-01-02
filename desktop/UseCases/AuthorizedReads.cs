@@ -12,7 +12,7 @@ namespace SceneTrove.UseCases;
 public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope scope, ICatalogReader catalog,
     ISearchReader search, IPreviewQuery preview, TimeProvider clock,ApprovedOrganization.Connection? operations=null,
     Func<CatalogStamp,CancellationToken,Task>? backup=null,IReferenceReview? references=null,ApprovedMove? move=null,ApprovedSheet? sheet=null,AppBuildInfo? build=null,
-    ApprovedProject? project=null,Func<AssetReference,CatalogStamp,HostEvidence[]>? hostHistory=null,bool deepReview=false,IndexSchedule? tasks=null,byte[]? referenceImage=null,ApprovedComparison? comparison=null)
+    ApprovedProject? project=null,Func<AssetReference,CatalogStamp,HostEvidence[]>? hostHistory=null,bool deepReview=false,IndexSchedule? tasks=null,byte[]? referenceImage=null,ApprovedComparison? comparison=null,WorkspaceRequests? workspace=null,StudioAccess? studio=null)
 {
     readonly ReadHandles handles = new(scope.Allowed, clock);
     public string? OriginalAccess=>project?.Original?.Action;
@@ -40,10 +40,11 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
         return name;
     }
 
-    public sealed record Prepared(ReadReply Reply, CatalogStamp Stamp, SearchVersion Index, bool IsPreview,bool Comparison=false,bool Original=false);
+    public sealed record Prepared(ReadReply Reply, CatalogStamp Stamp, SearchVersion Index, bool IsPreview,bool Comparison=false,bool Original=false,string? ProjectId=null);
 
     public async Task CheckBeforeSendAsync(Prepared prepared, CancellationToken ct)
     {
+        if(prepared.ProjectId is {} id)(studio?.CheckProject??throw new ReadFailure("not_available"))(id);
         if(prepared.Original)(project?.Original??throw new ReadFailure("not_available")).Recheck();
         if(prepared.Comparison)await (comparison??throw new ReadFailure("not_available")).Recheck(ct);
         if (prepared.Index != await search.IndexAsync(ct)) throw new ReadFailure("stale_snapshot");
@@ -53,11 +54,20 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
     public async Task<Prepared> ExecuteAsync(ReadCall request, CancellationToken ct)
     {
         if (!scope.Restricted) throw new ReadFailure("not_available");
-        bool needsPreview = request.Tool == "get_preview" ||
+        bool needsPreview = request.Tool is "get_preview" or "studio_view" ||
             request is { Tool:"search_assets", Action:"alternatives" };
         var stamp = await snapshot.StartAsync(ct, needsPreview);
         var allowed = await snapshot.PacksAsync(stamp, ct);
         var index = await search.IndexAsync(ct);
+        EditorScope? editor=null;
+        if(request.ProjectId is {} projectId)
+        {
+            if(request.Tool!="search_assets" || request.Action=="across" ||
+                !Granted(StudioGrant.Navigate) || studio?.Project==null || studio.CheckProject==null)
+                throw new ReadFailure("not_available");
+            editor=await studio.Project(projectId,allowed.Select(p=>p.Key).ToArray(),ct);
+            if(editor.Stamp!=stamp || editor.Members.Length==0)throw new ReadFailure("not_available");
+        }
         if(request is {Tool:"search_assets",Action:"across"})
         {
             var result=await AcrossAsync(request,stamp,allowed,ct);
@@ -72,7 +82,10 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
         {
             "library_status" => Data(new
             {
-                ready = true, application=build, modes = index.Index == null ? new[] { "name" } : deepReview ? ["name", "fast", "deep"] : ["name", "fast"],
+                ready = true, workspace_request=workspace!=null, application=build,
+                workspace_automatic=workspace?.Automatic==true,
+                studio_ue=Granted(StudioGrant.Navigate),studio_query=Granted(StudioGrant.Read),studio_edit=Granted(StudioGrant.Edit),
+                studio_view=Granted(StudioGrant.Render),studio_manage=Granted(StudioGrant.Manage), modes = index.Index == null ? new[] { "name" } : deepReview ? ["name", "fast", "deep"] : ["name", "fast"],
                 deep_review=deepReview,model_jobs=tasks!=null,reference_search=referenceImage!=null,compare_libraries=comparison!=null,
                 index_state = index.Index == null ? (index.Running ? "building" : "unavailable")
                     : index.Partial ? "partial" : "available",
@@ -81,6 +94,11 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
                 project_plan=project?.Original==null?project?.Ticket:null,project_trial=project?.Trial,host_action=project?.HostAction,metadata_plan=sheet?.Ticket,metadata_import=sheet?.Import,migration_plan=move?.PlanId,backup_library=backup!=null, link_assets=operations?.Links!=null, selection_basket=operations?.Basket!=null,
                 save_collection=operations?.Basket?.SaveCollection==true,organize_pack=operations?.Products!=null
             }),
+            "studio_ue" or "studio_query" or "studio_edit" or "studio_view" or "studio_manage" =>
+                await StudioAsync(request,stamp,allowed,ct),
+            "workspace_request" when workspace!=null =>
+                await workspace.SubmitAsync(request,stamp,allowed,snapshot,handles,ct),
+            "workspace_request" => throw new ReadFailure("not_available"),
             "link_assets" when operations?.Links is {} links =>
                 await links.ExecuteAsync(request,handles.Lookup(request.AssetId,request.Revision),
                     handles.Lookup(request.PeerId,request.PeerRevision),stamp,ct),
@@ -94,7 +112,7 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
             "exchange_metadata" => await ExchangeAsync(request,stamp,ct),
             "create_migration_zip" => await MigrateAsync(request,stamp,ct),
             "list_packs" => Packs(allowed, stamp, index, filter, cursor?.Offset ?? 0, limit),
-            "search_assets" => await FindAsync(request, stamp, index, allowed, filter, cursor, limit, ct),
+            "search_assets" => await FindAsync(request, stamp, index, allowed, filter, cursor, limit, ct,editor),
             "get_asset" => await DetailAsync(request, stamp, ct),
             "get_preview" => await ImageAsync(request, stamp, index, ct),
             "organize_asset" or "check_export" when operations!=null =>
@@ -102,7 +120,7 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
             _ => throw new ReadFailure("invalid_input")
         };
         ct.ThrowIfCancellationRequested();
-        if(request.Tool is "exchange_metadata" or "model_jobs")
+        if(request.Tool is "exchange_metadata" or "model_jobs" or "studio_edit" or "studio_manage")
         {
             stamp=await snapshot.StartAsync(ct);
             index=await search.IndexAsync(ct);
@@ -114,7 +132,7 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
             await snapshot.ResolveAsync(handles.Lookup(request.AssetId,request.Revision),stamp,ct);
             if(request.Tool=="link_assets") await snapshot.ResolveAsync(handles.Lookup(request.PeerId,request.PeerRevision),stamp,ct);
         }
-        return new(response, stamp, index, needsPreview, Original:request.Tool=="read_approved_file");
+        return new(response, stamp, index, needsPreview, Original:request.Tool=="read_approved_file",ProjectId:request.ProjectId);
     }
 
     async Task<ReadReply> DeliveryAsync(ReadCall request,CatalogStamp stamp,CancellationToken ct)
@@ -175,7 +193,9 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
         var packs = allowed.Skip(offset).Take(limit).Select(p => new
         {
             pack_id = handles.Pack(p.Key), name = Label(p.Name),
-            revision = p.Key.Generation, selectable = p.Selectable, offline_checked_utc_ms=p.OfflineCheckedUtc
+            boundary = p.Boundary is "manual" or "ue_sections" or "ue_project" or "model_variants" or
+                    "content" or "model" or "folder" ? p.Boundary : null,
+                revision = p.Key.Generation, selectable = p.Selectable, offline_checked_utc_ms=p.OfflineCheckedUtc
         }).ToArray();
         return Data(new { packs, next_cursor = handles.Next(filter, stamp, index, null, offset + packs.Length, allowed.Length) });
     }
@@ -292,10 +312,19 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
     }
 
     async Task<ReadReply> FindAsync(ReadCall request, CatalogStamp stamp, SearchVersion index,
-        CatalogPack[] available, string filter, ReadHandles.Cursor? cursor, int limit, CancellationToken ct)
+        CatalogPack[] available, string filter, ReadHandles.Cursor? cursor, int limit, CancellationToken ct,EditorScope? editor)
     {
         if(request.Mode=="deep" && !deepReview)throw new ReadFailure("not_available");
         var criteria = Restrict(request, available, handles.Pack);
+        HashSet<AssetReference>? projectMembers=null;
+        if(editor!=null)
+        {
+            var selected=criteria.Packs.ToHashSet();
+            projectMembers=editor.Members.Where(x=>(x.Entry || request.Mode is null or "name") && selected.Contains(x.Pack)).Select(x=>x.Asset).ToHashSet();
+            criteria=criteria with {ProjectItems=projectMembers.Select(x=>x.AssetId).ToArray()};
+            if(request.Action=="alternatives" && !projectMembers.Contains(handles.Lookup(request.AssetId,request.Revision)))
+                throw new ReadFailure("not_available");
+        }
         if (request.Action=="picture")
             criteria=criteria with {ReferenceImage=referenceImage??throw new ReadFailure("not_available")};
         if (request.Action=="alternatives")
@@ -333,6 +362,8 @@ public sealed partial class AuthorizedReads(ReadSnapshot snapshot, IReadScope sc
         foreach (var item in page.Items.Take(limit))
         {
             ct.ThrowIfCancellationRequested();
+            if(projectMembers!=null && !projectMembers.Contains(new(stamp.LibraryId,item.AssetId,item.Revision)))
+                throw new ReadFailure("stale_snapshot");
             var owner = await catalog.ContainingAsync(item.AssetId, ct);
             var pack = criteria.Packs.SingleOrDefault(p => p.PackId == owner && p.SourceId == item.SourceId);
             if (pack == default || item.HeightMm > criteria.MaxHeightMm ||

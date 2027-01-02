@@ -1,5 +1,7 @@
 [拾景首页](README.md) · [功能索引](CAPABILITIES.md) · [English](PRODUCT.en.md)
 
+**1.1.0-beta.1 · 未签名预发行版**　拾景可以按已连接 UE 工程搜索，按 Alt+B 选中已有资产，也可以从内容浏览器返回资产或资产包。新增本地规则识别资产包、分项授权的 MCP 操作和工程搜索范围。建议解压到新目录并新建测试库，保留正式版和独立备份。
+
 # 拾景产品手册
 
 [开始使用](#start) · [能力全览](#features) · [使用示例](#why) · [AI 协作](#agent) · [工程与插件](#bridge) · [架构与源码](#architecture)
@@ -10,11 +12,11 @@
 
 ## 拿一个小文件夹，试一次选材
 
-1. [下载便携版](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrovePortable.zip)，[核对 SHA-256](guide/Acceptance.md)，完整解压到新目录，运行 `App\SceneTrove.Avalonia.exe`。
+1. [下载便携版](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrovePortable.zip)，[核对 SHA-256](guide/Acceptance.md)，完整解压到新目录，运行 `App\SceneTrove.Avalonia.exe`。
 2. 选空目录建库，点击「链接目录」，选择已备份的一小份素材。
 3. 按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 查找，双击检查，按 <kbd>Ctrl</kbd> + <kbd>B</kbd> 加入选材篮。核对依赖后导出到新目录。
 
-> **正式版（未签名）。** Windows 可能提示未知发布者。摘要只能核对内容，不能证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。尚未在干净系统实测安装、升级、修复和卸载。
+> **预发行版（未签名）。** Windows 可能提示未知发布者。摘要只能核对内容，不能证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。尚未在干净系统实测安装、升级、修复和卸载。
 
 [快速开始](QUICKSTART.md) · [中文指南](guide/Guide.zh.md) · [常见问题](FAQ.md) · [备份与恢复](guide/Recovery.md) · [版本记录](guide/Changes.md) · [隐私](guide/Privacy.md)
 
@@ -119,8 +121,8 @@
 
 ![工程往返示意。预查选材、交付至 UE 或 Blender、重开核实，然后主动选择资产回库](media/guide/bridge-zh.svg)
 
-- **Unreal Engine 5.9.0**　[插件源码 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBridge-UE5.9-Source.zip) · [构建指南](guide/UE.md)　需对应的引擎和 C++ 工具链。已验证单材质槽静态 FBX、PNG 和特定原生依赖组。
-- **Blender 5.2.3 LTS**　[插件 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBlender.zip) · [配置指南](guide/Blender.md)　以自包含的单网格静态 GLB 或 PNG 开始，已验证范围以后台数据操作为主。
+- **Unreal Engine 5.9.0**　[插件源码 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBridge-UE5.9-Source.zip) · [构建指南](guide/UE.md)　需对应的引擎和 C++ 工具链。已验证单材质槽静态 FBX、PNG 和特定原生依赖组。
+- **Blender 5.2.3 LTS**　[插件 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBlender.zip) · [配置指南](guide/Blender.md)　以自包含的单网格静态 GLB 或 PNG 开始，已验证范围以后台数据操作为主。
 
 <a name="architecture"></a>
 
@@ -146,12 +148,12 @@
 | AI 能访问什么 | [MCP 服务](desktop/Mcp/ToolCatalog.cs) · [本地检索](desktop/Modules/Search/Application/VectorSearch.cs) · [可选 Python 编码器](tools/native_encoder.py) |
 | 工程如何接收资产 | [UE 项目插件](integrations/UnrealEngine/SceneTroveBridge/README.md) · [Blender 插件](integrations/Blender/scenetrove_bridge/__init__.py) |
 
-[下载完整源码](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrove-1.0.0-Source.zip) · [从源码构建](BUILD.md) · [依赖清单](DEPENDENCIES.md) · [校验工具](verify_release.py) · [使用与转发条款](TERMS.md)
+[下载完整源码](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrove-1.1.0-beta.1-Source.zip) · [从源码构建](BUILD.md) · [依赖清单](DEPENDENCIES.md) · [校验工具](verify_release.py) · [使用与转发条款](TERMS.md)
 
 </details>
 
 ### 参与拾景
 
-**1.0.0 已发布正式版。** 试着从自己熟悉的素材包里找一件资产，检查并导出。哪一步替你省了时间？哪一步还得回到资源管理器？欢迎分享体验，请先隐去私人路径和未授权内容。
+**1.1.0-beta.1 已发布预发行版。** 试着从自己熟悉的素材包里找一件资产，检查并导出。哪一步替你省了时间？哪一步还得回到资源管理器？欢迎分享体验，请先隐去私人路径和未授权内容。
 
 [反馈搜索结果](https://github.com/sheeepa/SceneTrove/issues/new?template=02-search.md) · [报告问题或提建议](https://github.com/sheeepa/SceneTrove/issues/new/choose) · [参与贡献](CONTRIBUTING.md) · [安全联系](SECURITY.md)

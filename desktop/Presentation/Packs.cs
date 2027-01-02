@@ -1,9 +1,43 @@
 using SceneTrove.Contracts;
+using SceneTrove.Kernel;
 
 namespace SceneTrove.Presentation;
 public sealed partial class Workspace
 {
     IPacks Packs=>Local && (ports?.Packs ?? client as IPacks) is IPacks service? service:throw new InvalidOperationException();
+    public async Task<bool> HasFullScopeAsync(PackKey[] allowed,CancellationToken ct)
+    {
+        var current=await CurrentPacksAsync(ct).ConfigureAwait(false);
+        var keys=allowed.ToHashSet();
+        return keys.Count==current.Items.Length && current.Items.All(p=>!p.Hidden && !p.Paused &&
+            keys.Contains(new(p.SourceId,p.PackId,p.Generation)));
+    }
+
+    public async Task<(Asset Item,PackageInfo? Facts)> ComparisonAsync(string id,string? revision,CancellationToken ct)
+    {
+        var item=(await AssetDetailAsync(id,ct)).Item;
+        if(item.AssetId!=id || revision!=null && item.Rev!=revision)throw Mismatch();
+        var facts=await InspectPackageAsync(item);
+        ct.ThrowIfCancellationRequested();
+        return (item,facts);
+    }
+
+    public async Task<Asset> PackMemberAsync(string id,string revision,CancellationToken ct)
+    {
+        var item=(await AssetDetailAsync(id,ct)).Item;
+        if(item.AssetId!=id || item.Rev!=revision)throw Mismatch();
+        return item;
+    }
+
+    public async Task<(Asset[] Items,int Total)> ReadFilesAsync(PackScope[] allowed,string name,int offset,CancellationToken ct)
+    {
+        if(allowed.Length is 0 or >128 || offset<0)throw new CoreError("InvalidInput","Invalid scope");
+        var search=new Search(name,[],Packs:allowed,InputPacks:allowed.Select(p=>p.PackId).ToArray(),MatchRelativePath:false);
+        var first=await OpenPageAsync(search,ct);
+        if(first.Total<=offset)return ([],first.Total);
+        var page=offset<60?first:await NextPageAsync(first.ListId,offset/60*60,ct);
+        return (page.Items.Skip(offset-page.Offset).Take(24).ToArray(),first.Total);
+    }
     public async Task<PackPanel> ReadPackSettingsAsync(string source)
     {
         long session=sessionEpoch;

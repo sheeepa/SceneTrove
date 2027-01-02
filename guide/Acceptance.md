@@ -1,12 +1,16 @@
 # 安装与使用自查 / Installation and use checklist
 
+**1.1.0-beta.1 · 未签名预发行版**　拾景可以按已连接 UE 工程搜索，按 Alt+B 选中已有资产，也可以从内容浏览器返回资产或资产包。新增本地规则识别资产包、分项授权的 MCP 操作和工程搜索范围。建议解压到新目录并新建测试库，保留正式版和独立备份。
+
+**1.1.0-beta.1 · Unsigned prerelease**  Search a connected UE project, press Alt+B to select saved assets and navigate back to an asset or pack. This beta adds local pack detection rules, granular MCP grants and project-scoped search. Use a fresh directory and test library. Keep the stable build and independent backups.
+
 **全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。
 
 **Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.
 
 ## 核验来源与完整性
 
-从同一发行版本取得 `ReleaseManifest.json` 和 `SHA256SUMS.txt`。确认架构为 Windows x64，版本号与 `VERSION` 一致。来自未知来源的包即使附带相同摘要也不能证明发行者。**正式版（未签名）**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/SceneTrove` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。
+从同一发行版本取得 `ReleaseManifest.json` 和 `SHA256SUMS.txt`。确认架构为 Windows x64，版本号与 `VERSION` 一致。来自未知来源的包即使附带相同摘要也不能证明发行者。**预发行版（未签名）**。Windows 可能显示未知发布者或阻止运行。请从 `sheeepa/SceneTrove` 的 Releases 页面核对版本与 SHA-256。校验值只能比对文件内容，无法证明发布者身份。保持系统防护开启，来源存疑或系统阻止时请停止。
 
 安装、升级、修复及卸载未在干净 Windows 系统实测。建议先用便携版和独立测试库，保留原件与资料库备份。
 

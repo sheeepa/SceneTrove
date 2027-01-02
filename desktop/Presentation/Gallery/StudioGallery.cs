@@ -152,6 +152,37 @@ public sealed partial class StudioGallery(Workspace desk) : ObservableObject
         Changed?.Invoke();
     }
 
+    public async Task EditorAsync(EditorProject? editor)
+    {
+        ++serial;
+        desk.ClearSelection();
+        desk.CloseDetail();
+        CurrentCollection=null;
+        Location=editor==null?"all":"ue";
+        PathLabel=editor?.Name;
+        AtPacks=false;
+        Arrange(space);
+        if(Mode==2)Mode=1;
+        await desk.SearchAsync(new("",[],EditorSession:editor?.Id),project:editor!=null);
+        if(Filtered || !string.IsNullOrWhiteSpace(Query))await FindAsync();
+        Changed?.Invoke();
+    }
+
+    public async Task FocusAsync(string title,string[] ids,bool files,CancellationToken ct)
+    {
+        ++serial;
+        Defaults();
+        desk.ClearSelection();
+        desk.CloseDetail();
+        CurrentCollection=null;
+        Location="ue-focus";
+        PathLabel=title;
+        AtPacks=false;
+        Arrange(space);
+        await desk.SearchAsync(new("",[],Ids:ids),project:files,cancel:ct);
+        Changed?.Invoke();
+    }
+
     public async Task FindAsync(CancellationToken ct = default)
     {
         if (AtPacks)
@@ -211,7 +242,7 @@ public sealed partial class StudioGallery(Workspace desk) : ObservableObject
         ColorFamily=filter.MainColor;
         NoParts = filter.ExcludeParts;
         Kind = Math.Max(0, Array.IndexOf(Workspace.Kinds(false), filter.Kind));
-        Location = filter.Collection ?? (desk.ProjectView ? "files" : "all");
+        Location = filter.EditorSession!=null?"ue":filter.Collection ?? (desk.ProjectView ? "files" : "all");
         PathLabel = filter.Folder ?? filter.Pack?.Name;
         Changed?.Invoke();
     }

@@ -1,5 +1,7 @@
 [Home](README.en.md) · [Feature index](CAPABILITIES.en.md) · [简体中文](PRODUCT.md)
 
+**1.1.0-beta.1 · Unsigned prerelease**  Search a connected UE project, press Alt+B to select saved assets and navigate back to an asset or pack. This beta adds local pack detection rules, granular MCP grants and project-scoped search. Use a fresh directory and test library. Keep the stable build and independent backups.
+
 # SceneTrove product guide
 
 [Get started](#start) · [Capabilities](#features) · [Examples](#why) · [AI access](#agent) · [Editors and plug-ins](#bridge) · [Architecture and source](#architecture)
@@ -10,7 +12,7 @@
 
 ## Try it with one small folder
 
-1. [Download the portable ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrovePortable.zip), [check its SHA-256](guide/Acceptance.md), extract the entire archive into a new folder and run `App\SceneTrove.Avalonia.exe`.
+1. [Download the portable ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrovePortable.zip), [check its SHA-256](guide/Acceptance.md), extract the entire archive into a new folder and run `App\SceneTrove.Avalonia.exe`.
 2. Create a library in an empty folder. Link a small folder of assets you’ve backed up.
 3. Press <kbd>Ctrl</kbd> + <kbd>F</kbd> to search. Double-click to inspect. Press <kbd>Ctrl</kbd> + <kbd>B</kbd> to add a pick to the basket. Check dependencies and export to a fresh folder.
 
@@ -117,8 +119,8 @@ Plain file export needs no plug-in. For an editor round trip, check dependencies
 
 ![Workflow diagram. Check a selection, deliver to Unreal or Blender, reopen and verify, then return selected assets.](media/guide/bridge-en.svg)
 
-- **Unreal Engine 5.9.0**　[Plug-in source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBridge-UE5.9-Source.zip) · [Build guide](guide/UE.md). Requires the matching engine and C++ toolchain. Tested with single-slot static FBX, PNG and a specific group of native asset dependencies.
-- **Blender 5.2.3 LTS**　[Add-on ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBlender.zip) · [Setup guide](guide/Blender.md). Start with a self-contained static single-mesh GLB or PNG. Testing focused on background data operations.
+- **Unreal Engine 5.9.0**　[Plug-in source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBridge-UE5.9-Source.zip) · [Build guide](guide/UE.md). Requires the matching engine and C++ toolchain. Tested with single-slot static FBX, PNG and a specific group of native asset dependencies.
+- **Blender 5.2.3 LTS**　[Add-on ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBlender.zip) · [Setup guide](guide/Blender.md). Start with a self-contained static single-mesh GLB or PNG. Testing focused on background data operations.
 
 <a name="architecture"></a>
 
@@ -144,12 +146,12 @@ SceneTrove is free to use without a subscription or vendor account. The desktop,
 | What can an assistant access? | [MCP server](desktop/Mcp/ToolCatalog.cs) · [Local search](desktop/Modules/Search/Application/VectorSearch.cs) · [Optional Python encoder](tools/native_encoder.py) |
 | How do editors receive assets? | [UE project plug-in](integrations/UnrealEngine/SceneTroveBridge/README.md) · [Blender add-on](integrations/Blender/scenetrove_bridge/__init__.py) |
 
-[Complete source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrove-1.0.0-Source.zip) · [Build instructions](BUILD.md) · [Dependencies](DEPENDENCIES.md) · [Verification script](verify_release.py) · [Redistribution terms](TERMS.md)
+[Complete source ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrove-1.1.0-beta.1-Source.zip) · [Build instructions](BUILD.md) · [Dependencies](DEPENDENCIES.md) · [Verification script](verify_release.py) · [Redistribution terms](TERMS.md)
 
 </details>
 
 ### Help shape SceneTrove
 
-**1.0.0 is in release.** Find, inspect and export an asset from a pack you know well. Where did SceneTrove save time? Where did you still reach for File Explorer? Share your experience with private paths and proprietary content removed.
+**1.1.0-beta.1 is in release.** Find, inspect and export an asset from a pack you know well. Where did SceneTrove save time? Where did you still reach for File Explorer? Share your experience with private paths and proprietary content removed.
 
 [Report a search mismatch](https://github.com/sheeepa/SceneTrove/issues/new?template=02-search.md) · [Report a bug or suggest a feature](https://github.com/sheeepa/SceneTrove/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)

@@ -18,5 +18,3 @@ Catalog visibility, interactive viewing, semantic search and host import are sep
 ## Host exchange
 
 Separate integrations target [UE 5.9.0 CL 61469031](unreal.md) and [Blender 5.2.3 LTS](blender.md). Previous isolated runs used single-slot static FBX plus PNG, standalone UE packages, static single-mesh GLB and PNG. Each route has different limits. Other versions are unverified.
-
-**Integration preview**  Module, command, archive and receipt identifiers changed. Host observations refer to earlier builds. This revision has source and desktop protocol checks only. Use the matching plug-in in a separate test project.

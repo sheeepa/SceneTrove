@@ -11,7 +11,7 @@ public sealed record ReadCall(string Tool, string? Query = null, string? Mode = 
     string? Action = null, string? RequestId = null, string? Tag = null, string? PlanId = null, string? UndoOf = null,string? DisplayName=null,
     string? PeerId=null,string? PeerRevision=null,string? Relation=null,string? Change=null,
     int? MaxWidthMm=null,string? MainColor=null,string? FileFormat=null,
-    MemberToken[]? Members=null,CommonFields? Product=null,int? Part=null);
+    MemberToken[]? Members=null,CommonFields? Product=null,int? Part=null,JsonElement? Options=null,string? ProjectId=null);
 public sealed record ReadReply(string? Error = null, JsonElement? Data = null, byte[]? Png = null, byte[]? Original = null);
 public sealed record ReadFrame(long Id, ReadCall? Call = null, ReadReply? Reply = null,
     bool Cancel = false, int Version = 1);

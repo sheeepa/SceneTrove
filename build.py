@@ -12,7 +12,7 @@ import sys
 import zlib
 
 ROOT = Path(__file__).resolve().parent
-EDITION = '1.0.0-dev'
+EDITION = '1.1.0-beta.1-community'
 FX = '10.0.16'
 
 
@@ -96,13 +96,13 @@ def main():
         stage = output/role
         project = ROOT/'desktop'/role
         common = ['--artifacts-path', output/('scene' if role=='SceneWorker' else 'build'),
-                  '-m:1','-p:Version=1.0.0','-p:SceneTroveManagedDesktop=true']
+                  '-m:1','-p:Version=1.1.0-beta.1','-p:SceneTroveManagedDesktop=true']
         run('dotnet','restore',project,*common,'--source',feed,'--locked-mode',*(['-p:NuGetAudit=false'] if opts.offline else []))
         for f in common[1].rglob('*.nuget.g.targets'):
             require('Avalonia.BuildServices.targets' not in f.read_text('utf-8-sig'),'Unexpected build service')
         flags = ['-p:AppHostRelativeDotNet=runtime','-p:AppHostDotNetSearch=AppRelative',
                  '-p:IncludeSourceRevisionInInformationalVersion=false','-p:InformationalVersion='+EDITION,
-                 '-p:FileVersion=1.0.0.0','-p:Company=Community','-p:Product=Community asset library',
+                 '-p:FileVersion=1.1.0.1','-p:Company=Community','-p:Product=Community asset library',
                  '-p:DebugType=None','-p:DebugSymbols=false']
         if role == 'Avalonia':
             flags += ['-p:SceneWorkerDigest='+scene,'-p:TrialIcon='+str(mark)]

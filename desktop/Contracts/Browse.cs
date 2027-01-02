@@ -23,7 +23,7 @@ public sealed record EventBatch(string InstanceId, string ThroughSeq, bool Reset
 public sealed record Search(string Name, string[] SourceIds, string? Kind = null, int? MaxHeightMm = null,
     bool ExcludeParts = false,bool Description = false,string? Folder = null,string[]? Ids = null, string? Collection = null,bool ObjectsOnly=false,bool HeightExclusive=false,
     string Mode="raw",string Without="",string[]? ExcludeIds=null,string? Reference=null,PackScope? Pack=null, PackScope[]? Packs=null,bool MatchRelativePath=true,
-    int? MaxWidthMm=null,string? MainColor=null,string? FileFormat=null,string[]? InputPacks=null,bool IncludeColors=false);
+    int? MaxWidthMm=null,string? MainColor=null,string? FileFormat=null,string[]? InputPacks=null,bool IncludeColors=false,string? EditorSession=null);
 public sealed record DirectoryNode(string SourceId,string Name,string? Folder,int Count,bool Children);
 public sealed record DirectoryPage(string ScopeEpoch,string CatalogRev,DirectoryNode[] Nodes);
 public sealed record ItemPosition(string ListId,int? Position);

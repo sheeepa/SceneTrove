@@ -38,7 +38,7 @@ public sealed class NativeReads(IBrowse browse, IPacks packs, IImages images, IS
         var list = await PacksAsync(ct);
         return new(list.ScopeEpoch, list.CatalogRev, list.Items.Where(p => !p.Hidden)
             .Select(p => new CatalogPack(new(p.SourceId, p.PackId, p.Generation), p.Name,
-                p.Path, p.Revision, p.Selectable,p.OfflineCheckedUtc)).ToArray());
+                p.Path, p.Revision, p.Selectable,p.OfflineCheckedUtc,p.Layout)).ToArray());
     }
 
     public async Task<string> ContainingAsync(string id, CancellationToken ct)
@@ -127,10 +127,10 @@ public sealed class NativeReads(IBrowse browse, IPacks packs, IImages images, IS
     async Task<ResultPage> ISearchReader.OpenAsync(SearchRequest request, CancellationToken ct)
     {
         var filter = new Search(request.Query, request.Packs.Select(p => p.SourceId).Distinct().ToArray(),
-            request.Kind, request.MaxHeightMm, Description: request.Mode == "fast", ObjectsOnly: true,
+            request.Kind, request.MaxHeightMm, Description: request.Mode == "fast", ObjectsOnly: request.ProjectItems==null,
             Mode: request.Mode == "fast" ? "fast" : "raw", Without: request.Without ?? "",
             Packs: request.Packs.Select(p => new PackScope(p.PackId, p.Generation, "")).ToArray(),
-            MatchRelativePath:false,MaxWidthMm:request.MaxWidthMm,MainColor:request.MainColor,FileFormat:request.FileFormat,
+            Ids:request.ProjectItems,MatchRelativePath:false,MaxWidthMm:request.MaxWidthMm,MainColor:request.MainColor,FileFormat:request.FileFormat,
             InputPacks:request.InputPacks??request.Packs.Select(p=>p.PackId).ToArray(),IncludeColors:request.IncludeColors);
         return Map(await OpenAsync(filter, ct));
     }

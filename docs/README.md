@@ -1,6 +1,6 @@
 # 拾景 SceneTrove · 产品文档 / Product documentation
 
-Windows 11 x64 · 1.0.0
+Windows 11 x64 · 1.1.0-beta.1
 
 [简体中文](zh/index.md) · [English](en/index.md)
 

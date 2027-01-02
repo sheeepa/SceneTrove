@@ -36,7 +36,7 @@ internal static class MigrationDialogs
         _=>Say("需核对迁移回执。","Review the migration receipt.")+" "+code
     }));
 
-    public static async Task<string?> RunAsync(Window owner,string? account)
+    public static async Task<string?> RunAsync(Window owner,string? account,Func<Task>? verify=null,Action? completed=null)
     {
         var select=new ComboBox {ItemsSource=new[]{Say("迁移已关闭的 beta.15 资料库或备份","Import a closed beta.15 library or backup"),
             Say("从本版备份恢复到新目录","Restore this edition’s backup to a new directory"),
@@ -55,7 +55,9 @@ internal static class MigrationDialogs
             var zipPlan=await restore.PreviewAsync(file,parent,default);
             if(!await ShowAsync(owner,Say("核对迁移包","Review migration archive"),MoveDetails(zipPlan),
                 Say("恢复到新目录","Restore to a new folder"),680,495))return null;
+            if(verify!=null)await verify();
             var recovered=await restore.RestoreAsync(zipPlan,default);
+            completed?.Invoke();
             bool selectRecovered=await AskAsync(owner,Say("恢复完成","Restored"),
                 Say("资料库和原件副本已分别核验。点“选用此库”后仍需点击打开并重新授权来源。",
                     "The library and file copies were verified separately. Select the library, then open it and review source permissions.")+
@@ -70,6 +72,7 @@ internal static class MigrationDialogs
             if(parent==null || !await AskAsync(owner,Say("恢复备份","Restore backup"),
                 source+"\n→ "+parent+"\n\n"+Say("只恢复库内记录与缩略图。所有素材来源都需重新授权。",
                     "Restore library records and thumbnails only. Approve all sources again after recovery."),Say("恢复","Restore")))return null;
+            if(verify!=null)await verify();
             return (await ManagedSession.RestoreAsync(source,parent,default)).Folder;
         }
         var migration=new MigrateLibrary(StudioSession.WorkerPath,StudioSession.WorkerDigest,new PngEncoder(),StudioSession.ContactSheet);
@@ -86,6 +89,7 @@ internal static class MigrationDialogs
         if(!await AskAsync(owner,Say("确认迁移","Confirm migration"),destination+"\n"+
             Say($"在此创建新库，将重新核对 {approved.Length} 个来源。请保持窗口开启。",$"Create a new library and verify {approved.Length} sources. Keep this window open."),
             Say("开始","Start")))return null;
+        if(verify!=null)await verify();
         var result=await migration.ImportAsync(plan.Ticket,destination,approved,default);
         await ShowAsync(owner,Say("迁移结果","Migration result"),Stack(Text(
             Say($"已链接 {result.Linked} 个来源，转入 {result.Favorites} 件收藏、{result.Scenes} 份方案。",

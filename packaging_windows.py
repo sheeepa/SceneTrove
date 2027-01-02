@@ -56,7 +56,7 @@ def code(key):
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'urn:community:assetlibrary:'+key)).upper()
 
 def label(edition):
-    return 'community',edition,'Community asset library '+edition+' (x64)'
+    return 'community-beta','1.1.1','Community asset library '+edition+' (x64)'
 
 def registry_key(channel,edition):
     return 'Software\\CommunityAssetLibrary\\'+edition
@@ -155,8 +155,8 @@ def create_setup(tools,output,image,files,environment):
     env=dict(environment,DOTNET_ROLL_FORWARD='Major',WIX_TEMP=str(work))
     def run(*args):
         subprocess.run(['dotnet',wix,*args],check=True,cwd=work,env=env)
-    package(image,files,'1.0.0',work)
-    bundle('1.0.0',work)
+    package(image,files,'1.1.0-beta.1-community',work)
+    bundle('1.1.0-beta.1-community',work)
     run('build','product.wxs','-arch','x64','-o','SceneTrove.msi')
     run('build','setup.wxs','-arch','x64','-ext',bal,'-o','SceneTroveSetup.exe')
     copy(work/'SceneTroveSetup.exe',output/'CommunitySetup.exe')

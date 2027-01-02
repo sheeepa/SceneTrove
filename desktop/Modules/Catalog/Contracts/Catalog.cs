@@ -1,7 +1,7 @@
 using SceneTrove.Kernel;
 namespace SceneTrove.Modules.Catalog.Contracts;
 
-public sealed record CatalogPack(PackKey Key, string Name, string SourceLabel, string Revision, int Selectable,long? OfflineCheckedUtc=null);
+public sealed record CatalogPack(PackKey Key, string Name, string SourceLabel, string Revision, int Selectable,long? OfflineCheckedUtc=null,string? Boundary=null);
 public sealed record PackView(string ScopeEpoch, string CatalogRev, CatalogPack[] Items);
 public sealed record CatalogItem(string AssetId, string SourceId, string Revision, string Name,
     string Kind, string Form, int? HeightMm, int? Components, string[]? MatchReasons=null,long? OfflineCheckedUtc=null,

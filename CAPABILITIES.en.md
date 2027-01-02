@@ -1,10 +1,12 @@
 [Home](README.en.md) · [Product guide](PRODUCT.en.md) · [Quick start](PRODUCT.en.md#start) · [Compatibility](guide/Compatibility.md) · [简体中文](CAPABILITIES.md)
 
+**1.1.0-beta.1 · Unsigned prerelease**  Search a connected UE project, press Alt+B to select saved assets and navigate back to an asset or pack. This beta adds local pack detection rules, granular MCP grants and project-scoped search. Use a fresh directory and test library. Keep the stable build and independent backups.
+
 <a name="contents"></a>
 
 # SceneTrove feature guide
 
-Windows 1.0.0 Release. Choose an area to find the operation, command and requirements. Feature names link to the public implementation.
+Windows 1.1.0-beta.1 Release. Choose an area to find the operation, command and requirements. Feature names link to the public implementation.
 
 [Library](#library) · [Asset packs](#packs) · [Metadata](#records) · [Filters](#filters) · [Smart search](#search) · [Cross-library selection](#selection) · [Textures](#images) · [3D inspection](#models) · [Dependencies](#relations) · [Validation](#checks) · [File delivery](#files) · [Project delivery](#projects) · [Editor plug-ins](#plugins) · [Local models](#local-ai) · [AI assistants](#mcp) · [Recovery](#recovery) · [Desktop](#desktop)
 

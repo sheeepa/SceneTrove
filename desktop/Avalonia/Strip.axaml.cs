@@ -25,8 +25,13 @@ public sealed partial class Strip : UserControl
 
     void SelectTile(object? sender, PointerPressedEventArgs args)
     {
-        if (sender is not Control { DataContext: Tile tile } || Owner is not {} owner ||
-            !args.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (sender is not Control { DataContext: Tile tile } control || Owner is not {} owner)return;
+        if(args.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        {
+            owner.EditorTileMenu(control,tile);
+            return;
+        }
+        if(!args.GetCurrentPoint(this).Properties.IsLeftButtonPressed)return;
         owner.TilePressed(tile, args.KeyModifiers);
     }
 

@@ -15,13 +15,57 @@ static FString TargetKey()
     return ContentHash(Bytes);
 }
 
+// One bounded mailbox per direction, local to this logon and this random editor session.
+// No project writes, archive paths, object loading or command execution in this channel.
+struct FNavigationChannel
+{
+    static constexpr int32 Slot=65536;
+    HANDLE Guard=nullptr,Section=nullptr;
+    uint8* View=nullptr;
+
+    void Close()
+    {
+        if(View)UnmapViewOfFile(View);
+        if(Section)CloseHandle(Section);
+        if(Guard)CloseHandle(Guard);
+        View=nullptr;
+        Section=Guard=nullptr;
+    }
+
+    bool Open(const FString& Session)
+    {
+        const FString Name=TEXT("Local\\SceneTrove.Nav.1.")+Session;
+        Guard=CreateMutexW(nullptr,0,*(Name+TEXT(".Guard")));
+        if(!Guard || GetLastError()==ERROR_ALREADY_EXISTS){Close();return false;}
+        Section=CreateFileMappingW(INVALID_HANDLE_VALUE,nullptr,PAGE_READWRITE,0,Slot*2,*Name);
+        if(!Section || GetLastError()==ERROR_ALREADY_EXISTS){Close();return false;}
+        View=static_cast<uint8*>(MapViewOfFile(Section,FILE_MAP_READ|FILE_MAP_WRITE,0,0,Slot*2));
+        if(!View){Close();return false;}
+        FMemory::Memzero(View,Slot*2);
+        return true;
+    }
+
+    bool TryLock() const
+    {
+        if(!View)return false;
+        const DWORD Result=WaitForSingleObject(Guard,0);
+        if(Result==WAIT_ABANDONED){FMemory::Memzero(View,Slot*2);ReleaseMutex(Guard);}
+        return Result==WAIT_OBJECT_0;
+    }
+    int32& State(int32 Offset) const {return *reinterpret_cast<int32*>(View+Offset);}
+    int32& Length(int32 Offset) const {return *reinterpret_cast<int32*>(View+Offset+4);}
+    void Unlock() const {ReleaseMutex(Guard);}
+};
+
 struct FSessionLink
 {
     FString Key,Directory,Descriptor,Target,Revision;
     HANDLE Lease=INVALID_HANDLE_VALUE;
+    FNavigationChannel Navigation;
 
     void Disconnect()
     {
+        Navigation.Close();
         if(Lease!=INVALID_HANDLE_VALUE)CloseHandle(Lease);
         Lease=INVALID_HANDLE_VALUE;
         Key.Reset();
@@ -63,7 +107,7 @@ struct FSessionLink
         const FString PublicFile=Root/TEXT("session.json");
         if(Data.Length()!=33 || !WriteFile(Lease,Data.Get(),33,&Count,nullptr) || Count!=33 ||
             !FlushFileBuffers(Lease) || !LockFileEx(Lease,LOCKFILE_EXCLUSIVE_LOCK|LOCKFILE_FAIL_IMMEDIATELY,0,1,0,&Byte) ||
-            !SaveNew(PublicFile,Info) || !PlainFile(PublicFile) || !Digest(Descriptor=FileHash(PublicFile)))
+            !Navigation.Open(Session) || !SaveNew(PublicFile,Info) || !PlainFile(PublicFile) || !Digest(Descriptor=FileHash(PublicFile)))
         {
             Disconnect();
             return false;
@@ -115,7 +159,7 @@ static void ConnectEditor()
     if(!Desktop || !Desktop->OpenDirectoryDialog(nullptr,TEXT("拾景 · 选择独立交换目录 / Choose the private exchange folder"),
             TEXT(""),Parent))return;
     Parent=FPaths::ConvertRelativePathToFull(Parent);
-    const FString Details=FString::Printf(TEXT("%s\n%s\n公布本次接收会话？导入仍需确认。\nAdvertise this session? Confirm imports separately."),
+    const FString Details=FString::Printf(TEXT("%s\n%s\n允许本次会话双向定位并接收交付？仅共享项目内相对位置和文件标识，导入仍需确认。\nEnable bidirectional navigation and receive transfers? Imports require separate approval."),
         *Project(),*Parent);
     if(FMessageDialog::Open(EAppMsgType::YesNo,FText::FromString(Details))!=EAppReturnType::Yes)return;
     if(Receiver.Connect(Parent))

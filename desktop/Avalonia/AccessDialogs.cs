@@ -7,7 +7,7 @@ using static SceneTrove.Studio.Language;
 
 namespace SceneTrove.Studio;
 
-internal sealed class AccessDialogs(Window owner, StudioShell shell)
+internal sealed partial class AccessDialogs(Window owner, StudioShell shell)
 {
     async Task<string?> ConfirmOriginalAsync(string code,bool location)
     {
@@ -73,6 +73,9 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
             (p.SaveCollection ? Say(" · 保存集合"," · Save collections") : "") +
             (p.Basket ? Say(" · 选材篮"," · Basket") : "") +
             (p.Relationships ? Say(" · 关联"," · Relationships") : "") +
+            (p.Studio!=StudioGrant.None?" · "+p.Studio:"") +
+            (p.Automatic?Say(" · 常规自动执行"," · Automatic routine actions"):"") +
+            (p.WorkspaceRequests?Say(" · 桌面复核请求"," · Desktop review requests"):"") +
             (p.Products?Say(" · 主包整理"," · Product packs"):"") +
             (p.Comparison?Say(" · 两库查询"," · Compare libraries"):"") +
             (p.PictureQuery?Say(" · 指定参考图"," · Reference image"):"") +
@@ -98,12 +101,40 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
             IsEnabled=shell.Exchange is IComparisonAccess};
         var picture=new CheckBox {Content=Text(Say("本次连接可用我选定的图片检索，不向客户端提供原图",
             "Allow searches with one image I select. Do not send its bytes to the client.")),IsEnabled=shell.Models!=null};
+        var requests=new CheckBox {Name="PermissionWorkspace",Content=Text(Say(
+            "允许请求来源、分包、收藏和封面操作。文件与剪贴板、许可、预设、模型、库管理、修复和工程操作须我逐次确认。",
+            "Allow requests for sources, scans, pack rules, favorites and covers. Review files, clipboard, rights, presets, models, library, repairs and project actions individually."))};
         var jobs=new CheckBox {Content=Text(Say("全库索引状态、暂停、取消、重试、重建和释放空闲推理，需要选择全部分组",
             "Index status, pause, cancel, retry, rebuild and release idle workers. All packs required.")),
             IsEnabled=shell.Jobs!=null};
         var deep=new CheckBox {Content=Text(Say("委托此连接主动请求深搜，仅限所选包，断开即失效",
             "Allow this connection to explicitly request deep review in the selected packs until disconnected."))};
         var images = new CheckBox { Content = Say("允许逐张取得缩略图","Allow individual thumbnails") };
+        CheckBox Option(string id,string zh,string en)=>new(){Name="Permission"+id,Content=Text(Say(zh,en))};
+        var auto=Option("Auto","允许自动扫描、监视、分包拆合、更名、收藏与封面。解除链接等高风险操作仍逐次确认。",
+            "Run scans, watch, split, merge, rename, favorites and covers automatically. Unlinking still needs approval.");
+        var read=Option("Read","读取获准物件的资料、备注、使用权、收藏、集合、方案和检查结果",
+            "Read metadata, notes, rights, favorites, collections, plans and checks for approved items.");
+        var modify=Option("Modify","自动批量编辑资料、建议、收藏、备注、选材方案、集合与封面，每批最多 24 件",
+            "Automatically edit metadata, suggestions, favorites, notes, plans, collections and covers. Up to 24 items.");
+        var render=Option("Render","允许三维视角、贴图通道和像素采样，仅限获准预览",
+            "Allow 3D views, texture channels and pixel samples within preview access.");
+        var admin=Option("Manage","全库管理：读取健康、关系、历史、词表，自动管理任务、分析、索引、检查预设、语言和缓存。需全选包。",
+            "Entire library: health, relationships, history and vocabulary. Manage jobs, analysis, index, presets, language and cache. All packs required.");
+        void Requires(CheckBox child,CheckBox parent)
+        {
+            child.IsEnabled=false;
+            parent.IsCheckedChanged+=(_,_)=>{
+                child.IsEnabled=parent.IsChecked==true;
+                if(!child.IsEnabled)child.IsChecked=false;
+            };
+        }
+        Requires(auto,requests);
+        Requires(render,images);
+        Requires(modify,read);
+        var navigate=Option("Navigate","允许在已连接 UE 工程中按获准资产包搜索、双向定位，不授予导入和工程写入权限",
+            "Allow scoped UE project searches and navigation in both directions. No imports or project writes.");
+        var advanced=new[]{read,modify,render,admin,auto,navigate};
         var options = status.Packs.Select(p => (p.Id, Box:new CheckBox { Content = p.Name+"   ·   "+p.Source })).ToArray();
         var info = Text(Say("最多选择 128 个包。取消将拒绝此次申请。", "Choose up to 128 packs. Cancel rejects this request."),true);
         var edit=new CheckBox {Content=Say("允许单件加标签、改展示名和撤销","Allow tag and title edits with undo")};
@@ -172,8 +203,8 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
                 applying=true;
                 try
                 {
-                    foreach(var extra in exclusive)extra.IsChecked=false;
-                    comparison.IsChecked=picture.IsChecked=jobs.IsChecked=deep.IsChecked=backup.IsChecked=false;
+                    foreach(var extra in exclusive.Concat(advanced))extra.IsChecked=false;
+                    requests.IsChecked=comparison.IsChecked=picture.IsChecked=jobs.IsChecked=deep.IsChecked=backup.IsChecked=false;
                     foreach(var permission in permissions)
                     {
                         bool allow=permission==images || (permission==check ? choice is 3 or 4 : choice is 2 or 4);
@@ -182,7 +213,7 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
                 }
                 finally {applying=false;}
             };
-            foreach(var extra in exclusive.Append(comparison).Append(picture).Append(jobs).Append(deep).Append(backup))
+            foreach(var extra in exclusive.Concat(advanced).Append(requests).Append(comparison).Append(picture).Append(jobs).Append(deep).Append(backup))
                 extra.IsCheckedChanged+=(_,_)=>{if(!applying)preset.SelectedIndex=0;};
             scope.Children.Insert(2,preset);
             scope.Children.Insert(3,Text(Say("选择预设后逐项复核。深搜、模型任务、备份和指定文件操作需另外勾选。",
@@ -197,6 +228,8 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
             scope.Children.Add(collections);
             scope.Children.Add(links);
             scope.Children.Add(products);
+            scope.Children.Add(requests);
+            foreach(var box in advanced)scope.Children.Add(box);
             scope.Children.Add(backup);
             scope.Children.Add(move);
             scope.Children.Add(sheets);
@@ -220,7 +253,7 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
         string[] Chosen() => options.Where(p => p.Box.IsChecked == true).Select(p => p.Id).ToArray();
         if (await Dialogs.ShowAsync(owner,shell.L.Access,scope,Say("按所选范围授权","Approve selection"),650,620,
             () => confirm.IsChecked == true && Chosen().Length is > 0 and <= 128 &&
-                (comparison.IsChecked!=true && jobs.IsChecked!=true && backup.IsChecked!=true && move.IsChecked!=true && vocabulary.IsChecked!=true && quality.IsChecked!=true || Chosen().Length==options.Length) &&
+                (admin.IsChecked!=true && comparison.IsChecked!=true && jobs.IsChecked!=true && backup.IsChecked!=true && move.IsChecked!=true && vocabulary.IsChecked!=true && quality.IsChecked!=true || Chosen().Length==options.Length) &&
                 (previous.SelectedIndex<=0 || reuse.IsChecked==true && (edit.IsChecked==true || links.IsChecked==true || basket.IsChecked==true || products.IsChecked==true))))
         {
             ApprovedComparison? extra=null;
@@ -282,10 +315,15 @@ internal sealed class AccessDialogs(Window owner, StudioShell shell)
                     await SheetDialogs.OpenAsync(owner,shell,peer.PairCode);
                 if(sheet==null){access.Revoke(peer.PairCode);return;}
             }
+            var grants=(read.IsChecked==true?StudioGrant.Read:0) | (modify.IsChecked==true?StudioGrant.Edit:0) |
+                (render.IsChecked==true?StudioGrant.Render:0) | (admin.IsChecked==true?StudioGrant.Manage:0) | (navigate.IsChecked==true?StudioGrant.Navigate:0);
+            bool automatic=auto.IsChecked==true && requests.IsChecked==true;
             if(access is IClientApproval managed)
                 await managed.GrantOperationsAsync(peer.PairCode,status.Snapshot,Chosen(),
                     new(images.IsChecked==true,edit.IsChecked==true,check.IsChecked==true,
-                        previous.SelectedIndex>0?null:client.Text,previous.SelectedIndex>0?owners[previous.SelectedIndex-1].Id:null,backup.IsChecked==true,links.IsChecked==true,basket.IsChecked==true,collections.IsChecked==true,ticket,products.IsChecked==true,sheet,project,deep.IsChecked==true,jobs.IsChecked==true,reference,extra),default);
+                        previous.SelectedIndex>0?null:client.Text,previous.SelectedIndex>0?owners[previous.SelectedIndex-1].Id:null,backup.IsChecked==true,links.IsChecked==true,basket.IsChecked==true,collections.IsChecked==true,ticket,products.IsChecked==true,sheet,project,deep.IsChecked==true,jobs.IsChecked==true,reference,extra,
+                        requests.IsChecked==true ? MakeReview(Chosen(),automatic) : null,
+                        grants==0?null:new StudioBusiness(owner,shell).Bind(grants),automatic),default);
             else await access.GrantAsync(peer.PairCode,status.Snapshot,Chosen(),images.IsChecked == true,default);
         }
         else access.Revoke(peer.PairCode);

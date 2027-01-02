@@ -39,6 +39,7 @@ public sealed partial class Tile(Asset asset) : ObservableObject
 
 public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,LibraryActivity? shared=null, IWorkspaceReads? reads=null, WorkspacePorts? ports=null) : ObservableObject, IDisposable
 {
+    public SceneTrove.ApplicationContracts.IEditorNavigation? Editors {get;set;}
     public SmartEdition? Intelligence {get;}=edition;
     readonly Connection connection = new(client);
     Task<Page> OpenPageAsync(Search search, CancellationToken ct) =>
@@ -58,8 +59,13 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         return current.Attributes;
     }
 
-    Task<Page> NextPageAsync(string id, int start, CancellationToken ct) =>
-        reads?.PageAsync(id, start, ct) ?? client.PageAsync(id, start, ct);
+    async Task<Page> NextPageAsync(string id, int start, CancellationToken ct)
+    {
+        var session=Filter.EditorSession;
+        var result=await (reads?.PageAsync(id,start,ct)??client.PageAsync(id,start,ct));
+        if(session!=null)Editors!.Check(session);
+        return result;
+    }
     Task<Detail> AssetDetailAsync(string id, CancellationToken ct) =>
         reads?.DetailAsync(id, ct) ?? client.DetailAsync(id, ct);
     Task<PackList> CurrentPacksAsync(CancellationToken ct) =>
@@ -213,7 +219,15 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
         try
         {
             using var request=CancellationTokenSource.CreateLinkedTokenSource(query.Token,cancel);
+            if(search.EditorSession is {} editor)
+            {
+                var live=Editors??throw new SceneTrove.Kernel.ReadFailure("host_disconnected");
+                var membership=await live.ScopeAsync(editor,null,request.Token);
+                if(current!=epoch || !Online)return;
+                search=Filter=search with {Ids=membership.Members.Select(x=>x.Asset.AssetId).ToArray()};
+            }
             var first = await OpenPageAsync(search,request.Token);
+            if(search.EditorSession is {} bound)Editors!.Check(bound);
             if(current==epoch && picture is {} active && !await active.Input.ConfirmAsync(request.Token))
                 throw Expired();
             cancel.ThrowIfCancellationRequested();
@@ -224,6 +238,11 @@ public sealed partial class Workspace(IBrowse client,SmartEdition? edition=null,
             }
         }
         catch (Exception) when (current != epoch) { }
+        catch (SceneTrove.Kernel.ReadFailure) when(search.EditorSession!=null)
+        {
+            QueryProblem=Status=IsEnglish?"UE connection changed. Select the project again.":"UE 工程连接已变化，请重新选择。";
+            throw;
+        }
         catch (OperationCanceledException) when (cancel.IsCancellationRequested && current==epoch && Online)
         {
             Status=IsEnglish?"Search cancelled.":"查找已取消。";

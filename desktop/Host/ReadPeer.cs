@@ -42,7 +42,7 @@ internal sealed class ReadPeer : IDisposable
                 grant?.Options.Previews==true,expiry,grant?.Options.Organize==true,grant?.Options.CheckExport==true,
                 grant?.Options.Client,grant?.Options.Backup==true,grant?.Options.Relationships==true,grant?.Options.Basket==true,grant?.Options.SaveCollection==true,
                 grant?.Options.MoveTicket!=null,grant?.Options.Products==true,grant?.Options.SheetTicket!=null,grant?.Options.ProjectTicket!=null && grant.Queries.OriginalAccess==null,
-                grant?.Options.DeepReview==true,grant?.Options.ModelJobs==true,grant?.Options.ReferenceImage!=null,grant?.Options.Comparison!=null,grant?.Queries.OriginalAccess);
+                grant?.Options.DeepReview==true,grant?.Options.ModelJobs==true,grant?.Options.ReferenceImage!=null,grant?.Options.Comparison!=null,grant?.Queries.OriginalAccess,grant?.Options.Review!=null,grant?.Options.Studio?.Grants??StudioGrant.None,grant?.Options.Automatic==true);
         }
     }
 

@@ -12,7 +12,7 @@ internal sealed partial class MetadataExchange
     public AppBuildInfo Build=>new(session.Layout?.Edition??"development",
         session.Layout is not {} layout?"development":layout.Portable?"portable":
             Path.GetFileName(layout.Program).Equals("App",StringComparison.OrdinalIgnoreCase)?"installed-layout":"local",
-        RuntimeInformation.ProcessArchitecture.ToString(),RuntimeInformation.FrameworkDescription,4,false);
+        RuntimeInformation.ProcessArchitecture.ToString(),RuntimeInformation.FrameworkDescription,Adapters.Storage.LibraryDatabase.CurrentFormat,false);
 
     public Task<DiagnosticsPreview> PreviewDiagnosticsAsync(string parent,CancellationToken ct,string? client=null)=>
         Task.Run(async()=>

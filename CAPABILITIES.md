@@ -1,10 +1,12 @@
 [拾景首页](README.md) · [产品手册](PRODUCT.md) · [快速开始](PRODUCT.md#start) · [兼容范围](guide/Compatibility.md) · [English](CAPABILITIES.en.md)
 
+**1.1.0-beta.1 · 未签名预发行版**　拾景可以按已连接 UE 工程搜索，按 Alt+B 选中已有资产，也可以从内容浏览器返回资产或资产包。新增本地规则识别资产包、分项授权的 MCP 操作和工程搜索范围。建议解压到新目录并新建测试库，保留正式版和独立备份。
+
 <a name="contents"></a>
 
 # 拾景功能手册
 
-Windows 1.0.0 正式版。选择领域查看操作、入口与条件。功能名称链接到对应的公开实现。
+Windows 1.1.0-beta.1 预发行版。选择领域查看操作、入口与条件。功能名称链接到对应的公开实现。
 
 [建库与浏览](#library) · [资产包](#packs) · [档案整理](#records) · [精确筛选](#filters) · [智能检索](#search) · [跨库选材](#selection) · [图像与贴图](#images) · [三维检查](#models) · [关系与修订](#relations) · [质量检查](#checks) · [文件交付](#files) · [工程交付](#projects) · [宿主插件](#plugins) · [本机模型](#local-ai) · [AI 协作](#mcp) · [备份与迁移](#recovery) · [日常运行](#desktop)
 

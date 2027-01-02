@@ -255,6 +255,7 @@
             <TextBlock DockPanel.Dock="Left" Text="{Binding SelectionText}" Foreground="{StaticResource Amber}" VerticalAlignment="Center" Margin="0,0,12,0"/>
             <WrapPanel HorizontalAlignment="Right">
               <Button Classes="flat" Content="{Binding L.Deselect}" Tag="deselect" Click="ActionClick" Margin="2"/>
+              <Button Name="LocateInUe" Classes="flat" Content="→ UE" IsVisible="False" Tag="ueLocate" Click="ActionClick" Margin="2"/>
               <Button Classes="flat" Content="{Binding FavoriteAction}" Tag="favorite" Click="ActionClick" Margin="2"/>
               <Button Content="{Binding L.Organize}" Tag="organize" Click="ActionClick" Margin="2"/>
               <Button Content="{Binding L.Export}" Tag="exportFiles" Click="ActionClick" Margin="2"/>
@@ -318,7 +319,9 @@
         </DockPanel>
       </Border>
     </Grid>
-    <Grid Grid.Row="2" Background="#252527" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+    <Grid Grid.Row="2" Background="#252527" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12">
+        <Button Grid.Column="3" Name="EditorSelector" Content="UE" Click="EditorMenu" Classes="flat" MinHeight="23"
+                MaxWidth="210" Padding="9,1" Margin="0,0,10,0" Foreground="{StaticResource Amber}"/>
       <TextBlock Text="{Binding Footer}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Classes="minor" Margin="18,0,8,0"/>
       <Button Grid.Column="1" IsVisible="{Binding Desk.CanUndo}" Classes="flat" Content="{Binding L.Undo}" Click="ActionClick" Tag="undo" MinHeight="22" Padding="4,2"/>
       <TextBlock Grid.Column="2" Classes="minor" Text="{Binding Desk.Results}" IsVisible="{Binding !Gallery.AtPacks}" VerticalAlignment="Center" Margin="0,0,18,0"/>

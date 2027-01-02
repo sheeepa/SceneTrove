@@ -41,26 +41,43 @@ public sealed class PackPlanner(Func<string,string?>? expectedReader=null)
     }
 
     public static Dictionary<string,SourceFile[]> Group(IEnumerable<SourceFile> inputs, PackOverride[] rules)
+        => Group(inputs,rules,out _);
+
+    static Dictionary<string,SourceFile[]> Group(IEnumerable<SourceFile> inputs, PackOverride[] rules,
+        out Dictionary<string,string> reasons)
     {
         var files=inputs.Where(f=>!rules.Any(r=>r.Action=="exclude" && Within(r.Folder,f.Key))).ToArray();
         var containers=files.Where(f=>Extension(f.Key) is "uplugin" or "uproject").Select(f=>Folder(f.Key))
             .ToHashSet(StringComparer.Ordinal);
         var models=files.Where(f=>Model(Extension(f.Key))).Select(f=>Folder(f.Key)).ToHashSet(StringComparer.Ordinal);
+        var evidence=new PackEvidence(files,containers);
+        var labels=new Dictionary<string,string>(StringComparer.Ordinal);
+        reasons=labels;
         var manual=rules.Where(r=>r.Action is "split" or "root").Select(r=>r.Folder).ToHashSet();
         var merged=rules.Where(r=>r.Action=="merge").ToDictionary(r=>r.Folder,r=>r.Value);
+        var pinned=rules.Where(r=>r.Action is "hide" or "pause" or "rename" or "type" or "merge")
+            .Select(r=>r.Folder).Concat(merged.Values).ToHashSet(StringComparer.Ordinal);
         bool single=rules.Any(r=>r.Action=="single");
 
         string Assign(string key)
         {
             if (single) return "";
             var folders=Ancestors(key).ToArray();
-            var selected=folders.FirstOrDefault(manual.Contains) ?? folders.FirstOrDefault(containers.Contains);
-            if (selected==null)
-            {
-                var content=folders.FirstOrDefault(p=>Leaf(p).Equals("Content",StringComparison.OrdinalIgnoreCase));
-                selected=content!=null ? Folder(content) : folders.FirstOrDefault(models.Contains) ??
-                    (key.Contains('/') ? key[..key.IndexOf('/')] : "");
-            }
+            var container=folders.FirstOrDefault(containers.Contains);
+            var content=folders.FirstOrDefault(p=>Leaf(p).Equals("Content",StringComparison.OrdinalIgnoreCase));
+            var model=folders.FirstOrDefault(models.Contains);
+            var baseline=container ?? (content!=null ? Folder(content) : model ??
+                (key.Contains('/') ? key[..key.IndexOf('/')] : ""));
+            var inferred=evidence.Select(folders,container,content);
+            // Preserve explicit decisions on either side when sibling evidence changes.
+            var chosen=folders.FirstOrDefault(manual.Contains);
+            var fixedRoot=folders.FirstOrDefault(pinned.Contains);
+            var selected=chosen ?? (fixedRoot!=null && (Within(baseline,fixedRoot) ||
+                inferred!=null && Within(inferred,fixedRoot)) ? fixedRoot : inferred ?? baseline);
+            if(inferred==selected)labels[selected]=evidence.Reason(selected);
+            else if(container==selected)labels[selected]="ue_project";
+            else if(content!=null && Folder(content)==selected)labels[selected]="content";
+            else if(model==selected)labels.TryAdd(selected,"model");
             HashSet<string> visited=[];
             while (merged.TryGetValue(selected,out var target))
             {
@@ -77,7 +94,7 @@ public sealed class PackPlanner(Func<string,string?>? expectedReader=null)
     {
         var old = prior.GroupBy(a=>a.File.Identity).ToDictionary(g=>g.Key,g=>g.First());
         var liveIds = live.Select(a=>a.Id).ToHashSet();
-        var groups = Group(files,rules);
+        var groups = Group(files,rules,out var reasons);
         List<StoredAsset> items=[];
         List<ManagedPack> packs=[];
         List<string> changed=[];
@@ -109,6 +126,7 @@ public sealed class PackPlanner(Func<string,string?>? expectedReader=null)
                         contents.TryGetValue(dep.Key,out var target) ?
                         dep.Available && string.Equals(dep.Sha256,target.Sha256,StringComparison.OrdinalIgnoreCase) : !dep.Available);
                 }
+                if(before!=null && liveIds.Contains(before.Id) && before.PackId!=id)scopeChanged=true;
                 string key=before?.Id ?? Guid.NewGuid().ToString("N");
                 if (!used.Add(key)) throw new ReadFailure("identity_conflict");
                 if (paused && (!same || before?.PackId!=id)) { used.Remove(key); continue; }
@@ -140,7 +158,8 @@ public sealed class PackPlanner(Func<string,string?>? expectedReader=null)
             var generation=(existing?.Generation??0)+(altered?1:0);
             var pinned=existing?.Pinned is {} pin && members.Any(a=>a.Id==pin && prior.Any(b=>b.Id==a.Id && b.Revision==a.Revision)) ? pin : null;
             packs.Add(new(id,root.Id,title,path,identity,generation,hidden,paused,
-                applied.Length>0?"manual":group.Any(f=>Extension(f.Key)=="uasset")?"content":"folder",
+                applied.Length>0 || rules.Any(r=>r.Action=="single" || r.Action=="merge" && r.Value==path)
+                    ?"manual":reasons.GetValueOrDefault(path,"folder"),
                 applied.LastOrDefault(r=>r.Action=="type")?.Value ?? "unknown",pinned));
             items.AddRange(members);
         }

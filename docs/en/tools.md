@@ -1,6 +1,6 @@
 # MCP tool reference
 
-The server defines 18 tools. Initial discovery lists five read tools. Grants still control their results. Other tools appear according to current permissions and plans. Refresh `tools/list` after changes. Only one of the three project-plan tools appears for a given approval.
+The server defines 24 tools. Initial discovery lists five read tools. Grants still control their results. Other tools appear according to current permissions and plans. Refresh `tools/list` after changes. Only one of the three project-plan tools appears for a given approval.
 
 These are `arguments` for `tools/call`. A question mark denotes a schema-optional field that an action may still require. Omit the question mark when sending. Use `{}` for no arguments. Avoid unknown fields, nulls and duplicate keys. Use handles issued to this connection and generate new request IDs as 32 lowercase hexadecimal characters.
 
@@ -10,7 +10,7 @@ These are `arguments` for `tools/call`. A question mark denotes a schema-optiona
 |---|---|---|
 | `library_status` | `{}` | Read grants, modes, index coverage and plan handles. Check pairing state. |
 | `list_packs` | `cursor?` · `limit?` | Page through approved packs. |
-| `search_assets` | `query` · `mode?` · `pack_ids?` · `kind?` · `max_width_mm?` · `max_height_mm?` · `main_color?` · `file_format?` · `without?` · `action?` · `asset_id?` · `revision?` · `cursor?` · `limit?` | Return matches and review items. See the query page for actions and filters. |
+| `search_assets` | `query` · `mode?` · `project_id?` · `pack_ids?` · `kind?` · `max_width_mm?` · `max_height_mm?` · `main_color?` · `file_format?` · `without?` · `action?` · `asset_id?` · `revision?` · `cursor?` · `limit?` | Return matches and review items. See the query page for actions and filters. |
 | `get_asset` | `asset_id` · `revision` · `action?` | Read a listed revision. Use links for dependencies or usage for confirmed history. |
 | `get_preview` | `asset_id` · `revision` · `view_id?` | Requires preview permission. Returns one PNG up to 512 px per side and 512 KiB. |
 
@@ -42,3 +42,21 @@ These are `arguments` for `tools/call`. A question mark denotes a schema-optiona
 Ordinary successful calls return a JSON object in `structuredContent` with a text representation. Previews return image content. Approved file parts use an embedded resource and structured metadata. Check `isError`, `error` and `message` for tool failures. Malformed protocol messages can end a session.
 
 [Search and paging](queries.md) · [Edits and retries](changes.md) · [Files and tasks](grants.md) · [Errors](errors.md)
+
+
+## Business tools and project scope
+
+The server defines 24 tools. Refresh `tools/list` after changing grants. Consult the returned action schemas for member limits and option names. Each operation checks the client, library, packs and revisions.
+
+| Tool | Purpose |
+|---|---|
+| `studio_query` | Read business data and job state |
+| `studio_edit` | Run authorized edits and organization actions |
+| `studio_view` | Use approved preview and inspection capabilities |
+| `studio_manage` | Management actions with additional full-scope requirements |
+| `workspace_request` | Submit with request and check status using the same request_id. The owner handles permissions and high-risk decisions |
+| `studio_ue` | Separately granted project scope and bidirectional navigation. Routine approved navigation runs directly |
+
+Connect the project in the desktop first. Grant UE navigation only to trusted clients. Call `studio_ue` with action `ue_projects`. Use a returned `project_id` with `query` in `search_assets`, including on subsequent pages. Only the intersection of approved packs and that live project is searchable. Do not combine with across or pass filesystem paths.
+
+Use `ue_locate` to select 1–24 results in a single project, `ue_show` to reveal one asset in SceneTrove or `ue_pack` for its pack. Each takes `options.id` set to the project reference, `members` containing asset_id and revision pairs, and a new 32-character lowercase hexadecimal `request_id`. Retry an identical call with the original request ID. Get fresh handles and cursors after reconnecting.

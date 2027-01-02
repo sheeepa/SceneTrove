@@ -1,6 +1,34 @@
-1.0.0
+1.1.0-beta.1
 
-# 拾景 SceneTrove 1.0.0 · 版本变更 / Release notes
+# 拾景 SceneTrove · 1.1.0-beta.1
+
+**1.1.0-beta.1 · 未签名预发行版**　拾景可以按已连接 UE 工程搜索，按 Alt+B 选中已有资产，也可以从内容浏览器返回资产或资产包。新增本地规则识别资产包、分项授权的 MCP 操作和工程搜索范围。建议解压到新目录并新建测试库，保留正式版和独立备份。
+
+**1.1.0-beta.1 · Unsigned prerelease**  Search a connected UE project, press Alt+B to select saved assets and navigate back to an asset or pack. This beta adds local pack detection rules, granular MCP grants and project-scoped search. Use a fresh directory and test library. Keep the stable build and independent backups.
+
+## 在拾景搜工程，在 UE 选中资产
+
+1. 在单独的测试工程中启用本版 SceneTroveBridge。GitHub 提供 UE 5.9.0 Win64 插件源码，需自行编译。先备份，不要覆盖已有插件。
+2. 在拾景中新建测试资料库，链接工程目录或 Content 目录并完成扫描。名称搜索无需模型。语义检索需要兼容的本地模型和索引，深搜由用户主动触发。
+3. 在 UE 控制台运行 `SceneTrove.Connect`，选择工程外的独立交换目录并确认。在拾景底部 UE 菜单选择「连接 UE 交换目录…」，选同一目录。连接不会自动授权新来源。
+4. 从 UE 菜单选择工程。多个工程同名时核对会话短码。搜索范围只包含已链接、已扫描的可用资产，没有命中时范围保持不变。选「全部已链接来源」可退出工程范围。
+5. 选择同一工程的 1–24 个已保存资产，点击「→ UE」或按 Alt+B。在内容浏览器核对选中结果。此操作不重新导入，也不保存工程。支持工程 Content 及已挂载的工程插件 Content 中的 .uasset 和 .umap。仅有磁盘文件但尚未在 UE 注册的对象、重定向器及身份不明确的包不能定位。
+6. 在 UE 内容浏览器中右键单个资产，选择「在拾景中定位」或「在拾景查看所属资产包」。文件被改名、移动或替换后请刷新扫描。断开用 `SceneTrove.Disconnect`，拾景端可停止工程定位。
+
+**验证范围**　UE 5.9 隔离测试工程已验证插件加载、资产注册和选中回读。自动化联调用测试插件和进程间报文中继。普通桌面原版直连、菜单点击、窗口焦点及两个同时可见的编辑器仍需交互验证。
+
+## Search in SceneTrove and select in Unreal Editor
+
+1. Build the UE 5.9.0 Win64 SceneTroveBridge source and enable it in a separate test project. Back up first. Keep existing plug-ins intact.
+2. Create a test library, link the project or its Content directory, then scan it. Name search works without models. Semantic search needs a compatible local index. Start deep search explicitly.
+3. Run `SceneTrove.Connect` in the editor console and approve a private exchange folder outside the project. Choose that same folder under UE → Connect UE exchange folder in SceneTrove. Connecting grants no new source access.
+4. Choose a project in the UE menu. Use the short session identifier for duplicate names. Only scanned, available assets from linked sources are eligible. Empty results stay in scope. Choose All linked sources to reset.
+5. Select 1–24 saved assets from one project and click → UE or press Alt+B. Check the selection in the Content Browser. Navigation imports nothing and does not save the project. Supported files include .uasset and .umap in project Content or mounted project plug-in Content. Unregistered files, redirectors and ambiguous packages cannot be selected.
+6. Right-click one asset in the Content Browser and choose Show in SceneTrove or Show pack in SceneTrove. Rescan after renaming, moving or replacing files. End the session with `SceneTrove.Disconnect` or stop navigation in SceneTrove.
+
+**Test coverage**  Isolated UE 5.9 projects verified plug-in loading, asset registration and selection readback. Automated integration used a test module and a message relay. Direct interaction between unmodified apps, menu clicks, window focus and two visible editors still need interactive verification.
+
+## 1.0.0 · 历史版本 / Previous version
 
 **拾景 SceneTrove · Windows 1.0.0 正式版**
 **全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。

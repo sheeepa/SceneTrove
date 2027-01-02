@@ -16,6 +16,9 @@ namespace SceneTrove.Host;
 public sealed class ReadServices(ILibraryVersion versions, ICatalogReader catalog, ISearchReader search,
     IThumbnailSource images, IPreviewEncoder encoder, TimeProvider clock)
 {
+    public static StudioAccess BindStudio(StudioGrant grants,StudioServices services)=>
+        new StudioExecutor(services).Bind(grants);
+
     public Func<string,CatalogStamp,CancellationToken,Task>? Backup { get; init; }
     public Func<string,string,CatalogStamp,IReadOnlySet<PackKey>,ApprovedSheet>? BindSheet {get;private set;}
     public Func<string,string,CatalogStamp,IReadOnlySet<PackKey>,ApprovedProject>? BindProject {get;init;}
@@ -81,7 +84,8 @@ public sealed class ReadServices(ILibraryVersion versions, ICatalogReader catalo
         return new(snapshot, scope, catalog, search,
             new PreviewQuery(snapshot, images, new PicturePolicy(), encoder,approval.Previews?MatchedPicture:null), clock,
             Operations?.Bind(snapshot,scope,approval),approval.Backup ? RunBackup : null,References,move,sheet,build,project,HostHistory,approval.DeepReview,
-            approval.ModelJobs?ModelJobs:null,approval.ReferenceImage,approval.Comparison);
+            approval.ModelJobs?ModelJobs:null,approval.ReferenceImage,approval.Comparison,approval.Review==null ? null :
+                new WorkspaceRequests(approval.Review,code,clock,token,approval.Automatic),approval.Studio);
     }
 
 }

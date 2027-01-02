@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using SceneTrove.ApplicationContracts;
@@ -13,9 +12,6 @@ namespace SceneTrove.Studio;
 
 internal static class QualityDialogs
 {
-    static readonly string[] Fields=["widthMm","depthMm","heightMm","triangles","slots","widthPx","heightPx"];
-    static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,WriteIndented=true};
-
     static async Task EditAsync(Window owner,StudioShell model,CheckEntry? old,bool copy=false)
     {
         var desk=model.Desk;
@@ -28,7 +24,7 @@ internal static class QualityDialogs
             Text(Say("上限","Maximum")),Text(Say("必填","Required")));
         for(int i=0;i<4;i++)header.Children[i].Width=i==0?202:103;
         body.Children.Add(header);
-        foreach(string field in Fields)
+        foreach(string field in Workspace.PresetFields)
         {
             var row=old?.Info?.Rules.SingleOrDefault(r=>r.Field==field);
             var picked=new CheckBox {Content=Workspace.Measurement(field),IsChecked=row!=null,Width=202};
@@ -70,9 +66,8 @@ internal static class QualityDialogs
         }
         if(!await ShowAsync(owner,Say("编辑检查预设","Edit preset"),body,Say("核对内容","Review"),660,597,Valid))return;
         bool editing=old!=null && !copy;
-        string text=JsonSerializer.Serialize(new PresetFile(1,id.Text!,editing?old!.Info!.Publisher:"local",
-            editing?checked(old!.Version+1):1,final),Json);
-        var preview=(await desk.PreviewDocumentAsync(text)).Info;
+        var (preview,text)=await desk.PreparePresetAsync(id.Text!,
+            final.Select(r=>new NumericRule(r.Field,r.Min,r.Max,r.Required)).ToArray(),editing?old:null);
         var notice=Stack(Text($"{preview.Id}   v{preview.Version}"),
             Text(Say("保存后请在检查预设中启用。替换已有版本会取消其默认状态。",
                 "Enable after saving. Replacing a preset clears its previous default."),true));

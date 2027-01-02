@@ -8,7 +8,7 @@ namespace SceneTrove.Studio;
 
 public static class RightsDialogs
 {
-    public static async Task EditAsync(Window owner,IAssetRights rights,AssetReference[] assets)
+    public static async Task<bool> EditAsync(Window owner,IAssetRights rights,AssetReference[] assets,Func<Task>? verify=null)
     {
         if (assets.Length is 0 or >128) throw new ReadFailure("invalid_input");
         var prior=new List<UsageRights?>();
@@ -39,7 +39,7 @@ public static class RightsDialogs
         }
         var content=Stack(notice,source,author,license,proof,Text(Say("项目使用","Project use")),use,
             Text(Say("制作与修复副本","Processing and repairs")),edit,Text(Say("再分发","Redistribution")),distribute,approval,error);
-        if (!await ShowAsync(owner,Say("来源与许可","Source and license"),content,Say("登记","Record"),620,745,Ready)) return;
+        if (!await ShowAsync(owner,Say("来源与许可","Source and license"),content,Say("登记","Record"),620,745,Ready)) return false;
         int applied=0;
         try
         {
@@ -47,6 +47,7 @@ public static class RightsDialogs
             {
                 var item=new UsageRights(assets[i],source.Text??"",author.Text??"",license.Text??"",proof.Text??"",
                     values[use.SelectedIndex],values[edit.SelectedIndex],values[distribute.SelectedIndex]);
+                if(verify!=null)await verify();
                 await rights.SaveAsync(item,prior[i],Guid.NewGuid().ToString("N"),default);
                 applied++;
             }
@@ -55,6 +56,9 @@ public static class RightsDialogs
         {
             await AskAsync(owner,Say("登记中断","Update interrupted"),
                 Say($"已确认 {applied} 份。请重新核对剩余文件的记录。",$"{applied} changes confirmed. Review remaining records."));
+            if(verify!=null)throw;
+            return false;
         }
+        return true;
     }
 }

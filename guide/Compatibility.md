@@ -1,8 +1,8 @@
 # Windows 兼容范围 · Compatibility
 
-**集成预览**　模块、命令、归档和回执标识已更新。既有宿主实测记录来自更名前的版本。新插件仅完成源码和桌面协议核对，尚未在宿主内复验。请使用配套版本和独立测试工程。
 
-**Integration preview**  Module, command, archive and receipt identifiers changed. Host results refer to earlier builds. This revision has source and desktop protocol checks only. Use the matching plug-in in a separate test project.
+
+
 
 版本见同目录 VERSION。请用外部 ReleaseManifest.json 核实来源、签名状态与共同载荷。下表区分桌面验收和独立插件已核实的历史范围。插件实测来自更名前的历史版本，不能推及所有宿主版本或当前组合。
 

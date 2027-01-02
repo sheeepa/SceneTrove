@@ -163,6 +163,9 @@ public sealed class AccessManager(ReadServices services, string library) : IClie
         var allowed = data.Packs.Where(p => packIds.Contains(p.Key.PackId)).Select(p => p.Key).ToHashSet();
         if(approval.Comparison is {} compare && (compare.Client!=pairCode || compare.Library!=data.Stamp.LibraryId ||
             allowed.Count!=data.Packs.Length))throw new ReadFailure("not_available");
+        if(approval.Automatic && approval.Review==null)throw new ReadFailure("not_available");
+        if(approval.Studio is {} studio)
+            StudioPolicy.Validate(studio.Grants,approval.Previews,allowed.Count==data.Packs.Length);
         if(approval.ModelJobs && (services.ModelJobs==null || allowed.Count!=data.Packs.Length))
             throw new ReadFailure("not_available");
         if (approval.Backup && (services.Backup==null || allowed.Count!=data.Packs.Length))

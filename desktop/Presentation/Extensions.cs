@@ -1,9 +1,29 @@
+using System.Text.Json;
+using SceneTrove.Kernel;
 using SceneTrove.ApplicationContracts;
 using SceneTrove.Contracts;
 namespace SceneTrove.Presentation;
 
 public sealed partial class Workspace
 {
+    public static IReadOnlyList<string> PresetFields {get;}=Array.AsReadOnly<string>(
+        ["widthMm","depthMm","heightMm","triangles","slots","widthPx","heightPx"]);
+    static readonly JsonSerializerOptions PresetJson=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,WriteIndented=true};
+
+    public async Task<(CheckPackage Preview,string Document)> PreparePresetAsync(
+        string id,NumericRule[] rules,CheckEntry? previous=null)
+    {
+        if(rules.Length is <1 or >7 || rules.Any(r=>r==null || r.High>int.MaxValue || r.Low>r.High ||
+            !PresetFields.Contains(r.Field)) || rules.Select(r=>r.Field).Distinct().Count()!=rules.Length ||
+            previous!=null && previous.Id!=id)throw new ReadFailure("invalid_input");
+        var definition=new PresetFile(1,id,previous?.Info?.Publisher??"local",
+            previous==null?1:checked(previous.Version+1),rules.Select(r=>
+                new PresetThreshold(r.Field,PresetFile.Unit(r.Field),r.Low,r.High,r.Required)).ToArray());
+        var document=JsonSerializer.Serialize(definition,PresetJson);
+        var preview=(await PreviewDocumentAsync(document)).Info;
+        return (preview,document);
+    }
+
     public INumericChecks? NumericChecks { get; init; }
     public bool UseManagedChecks { get; set; } = true;
     public bool CanUseExtensions=>Local && (ports?.Presets ?? client as IExtensions) is IExtensions;

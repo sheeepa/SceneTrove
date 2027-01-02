@@ -1,5 +1,39 @@
 # 拾景 · 本机客户端访问
 
+## 业务工具与 UE 工程范围
+
+共 24 个工具，按授权动态发现。用 `tools/list` 读取当前操作、字段和成员数量限制。工具可见性随授权变化。操作执行时会再次核对客户端、资料库、资产包和修订。
+
+| 工具 | 用途 |
+|---|---|
+| `studio_query` | 查看业务数据与任务状态 |
+| `studio_edit` | 执行已授权的整理和编辑操作 |
+| `studio_view` | 使用已批准的预览与查看功能 |
+| `studio_manage` | 管理操作还需满足完整范围等前提 |
+| `workspace_request` | 用 request 提交桌面请求，用 status 查询同一 request_id。高风险和权限变更由用户处理 |
+| `studio_ue` | 单独授权连接工程范围和双向定位。授权范围内的常规定位可直接执行 |
+
+先在桌面连接 UE，向受信客户端单独授予 UE 定位权限。用 `studio_ue` 的 `ue_projects` 获取当前连接的 `project_id`。调用 `search_assets` 时传 `query` 和 `project_id`，翻页保留同一范围。不与 across 混用，不能传磁盘路径。客户端只能查到工程与获准包的交集。
+
+用 `studio_ue` 的 `ue_locate` 在 UE 选中同一工程的 1–24 个结果。用 `ue_show` 和 `ue_pack` 在拾景显示一个资产或所属包。三者均传 `options.id`（工程引用）、`members`（每项含 asset_id 和 revision）及新的 32 位小写十六进制 `request_id`。同一调用重试时保持参数与请求号不变。断开后重新连接并获取引用，不能沿用旧游标。
+
+## Business tools and project scope
+
+The server defines 24 tools. Refresh `tools/list` after changing grants. Consult the returned action schemas for member limits and option names. Each operation checks the client, library, packs and revisions.
+
+| Tool | Purpose |
+|---|---|
+| `studio_query` | Read business data and job state |
+| `studio_edit` | Run authorized edits and organization actions |
+| `studio_view` | Use approved preview and inspection capabilities |
+| `studio_manage` | Management actions with additional full-scope requirements |
+| `workspace_request` | Submit with request and check status using the same request_id. The owner handles permissions and high-risk decisions |
+| `studio_ue` | Separately granted project scope and bidirectional navigation. Routine approved navigation runs directly |
+
+Connect the project in the desktop first. Grant UE navigation only to trusted clients. Call `studio_ue` with action `ue_projects`. Use a returned `project_id` with `query` in `search_assets`, including on subsequent pages. Only the intersection of approved packs and that live project is searchable. Do not combine with across or pass filesystem paths.
+
+Use `ue_locate` to select 1–24 results in a single project, `ue_show` to reveal one asset in SceneTrove or `ue_pack` for its pack. Each takes `options.id` set to the project reference, `members` containing asset_id and revision pairs, and a new 32-character lowercase hexadecimal `request_id`. Retry an identical call with the original request ID. Get fresh handles and cursors after reconnecting.
+
 **全新安装。** 从 Shijing 版本切换时，先完成未决任务、退出并独立备份旧库、原件和工程。安装版可先在 Windows「已安装的应用」卸载旧程序，再安装 SceneTrove。便携版完整解压到新目录。新建资料库，重新链接原件、配置模型并为 MCP 重新授权。旧库、标签、索引、设置和宿主回执不会自动迁入。不要改名套用旧库或覆盖旧工程，回退时使用匹配的旧程序和旧备份。
 
 **Fresh installation.** Coming from Shijing? Finish pending work, exit and back up the catalog, originals and projects separately. You can uninstall the old app in Windows Installed apps before installing SceneTrove. Extract portable builds to a new folder. Create a new library, relink originals, set up models and authorize MCP again. Catalogs, tags, indexes, settings and editor receipts do not transfer automatically. Keep old projects separate. Never rename a library marker to force it open. To roll back, use the matching old app and backup.

@@ -1,6 +1,6 @@
 # Build from source
 
-Extract the complete `SceneTrove-1.0.0-Source.zip` source archive and start in the root folder containing `build.py`. The documentation download alone does not contain build inputs.
+Extract the complete `SceneTrove-1.1.0-beta.1-Source.zip` source archive and start in the root folder containing `build.py`. The documentation download alone does not contain build inputs.
 
 ## Requirements
 

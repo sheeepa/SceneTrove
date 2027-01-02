@@ -74,7 +74,7 @@ public static class SecondLibrary
             var tx = new Tx(db, null, id, "");
             tx.Exec("PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;");
             if (tx.Number("PRAGMA query_only") != 1 || tx.Number("PRAGMA trusted_schema") != 0 ||
-                tx.Number("PRAGMA user_version") is not (1 or 2 or 3 or 4) ||
+                !Schema.Supports(tx.Number("PRAGMA user_version")) ||
                 tx.Number("""
                     SELECT count(*) FROM sqlite_schema WHERE type='table' AND name
                     IN ('profile','roots','packs','files','events') AND upper(sql) LIKE 'CREATE TABLE %'

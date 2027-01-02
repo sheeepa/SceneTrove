@@ -19,7 +19,7 @@ UE_CODE = {
 UE_FILES = UE_CODE | {'LICENSE','NOTICE','README.md','BUILD.md'}
 
 NAMES = {UE_ZIP,'SceneTroveSetup.exe','SceneTrovePortable.zip','SceneTrove-Guide.zip','Third-Party-Notices.zip',
-         'SceneTrove-1.0.0.cdx.json','Payload.json','Components.csv','SceneTrove-1.0.0-Source.zip',
+         'SceneTrove-1.1.0-beta.1.cdx.json','Payload.json','Components.csv','SceneTrove-1.1.0-beta.1-Source.zip',
          'SceneTroveBlender.zip','ReleaseManifest.json'}
 
 
@@ -94,9 +94,9 @@ def verify(folder,expected):
         rows[name]=value
     check(set(rows)==NAMES,'Incomplete release')
     info=json.loads(file('ReleaseManifest.json').read_bytes())
-    check(info['product']=='SceneTrove' and info['version']=='1.0.0' and info['platform']=='win-x64' and info['signed'] is False and
-          info['channel']=='unsigned-stable' and info['systemInstallTested'] is False and
-          info['repository']=='https://github.com/sheeepa/SceneTrove' and info['publicUpdate'] is False and info['tag']=='v1.0.0','Unexpected release scope')
+    check(info['product']=='SceneTrove' and info['version']=='1.1.0-beta.1' and info['platform']=='win-x64' and info['signed'] is False and
+          info['channel']=='unsigned-beta' and info['systemInstallTested'] is False and
+          info['repository']=='https://github.com/sheeepa/SceneTrove' and info['publicUpdate'] is False and info['tag']=='v1.1.0-beta.1','Unexpected release scope')
     check(info['files']=={k:v for k,v in rows.items() if k!='ReleaseManifest.json'},'Manifest drift')
     payload=json.loads(file('Payload.json').read_bytes())
     check(payload['common']==info['common']==323 and payload['installer']==rows['SceneTroveSetup.exe'] and
@@ -108,7 +108,7 @@ def verify(folder,expected):
     check(info['payload']==payload['manifest']==sha256(ledger).hexdigest() and
           members=={**common,'Payload.sha256':info['payload'],**payload['portableOnly']} and len(members)==324,
           'Portable payload changed')
-    source=contents(file('SceneTrove-1.0.0-Source.zip'))
+    source=contents(file('SceneTrove-1.1.0-beta.1-Source.zip'))
     check('build.py' in source and 'desktop/SceneWorker/SceneWorker.csproj' in source and 'LICENSE' in source and
           'tools/native_encoder.py' in source and len(source)==info['sourceFiles'] and
           all(not k.startswith(('Plugins/','.git/')) for k in source),'Source archive incomplete')

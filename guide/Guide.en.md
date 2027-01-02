@@ -20,7 +20,7 @@ Link one parent folder after checking its scope. Source files stay in place. Pac
 ## Versions, data and recovery
 
 - **Portable**  Extract all of SceneTrovePortable.zip into a new folder. Keep Portable.json beside App. UserData stores settings and the default library. Cache holds temporary inference data. Models is the location for optional components of new libraries. You can choose another library and reuse verified models. Keep components still in use.
-- **Installer**  Run `SceneTroveSetup.exe` to install for the current user under `%LOCALAPPDATA%\Programs\SceneTrove-stable\1.0.0`. Open SceneTrove from Start. For an optional desktop shortcut, pass `SceneTroveDesktop=1` when starting Setup. This build uses separate folders for libraries, settings, cache and models under `%LOCALAPPDATA%\SceneTrove\Windows`. This location is separate from earlier installations.
+- **Installer**  Run `SceneTroveSetup.exe` to install for the current user under `%LOCALAPPDATA%\Programs\SceneTrove-beta\1.1.0-beta.1`. Open SceneTrove from Start. For an optional desktop shortcut, pass `SceneTroveDesktop=1` when starting Setup. This build uses separate folders for libraries, settings, cache and models under `%LOCALAPPDATA%\SceneTroveCandidates\1.1.0-beta.1`. This location is separate from earlier installations.
 - **Verify**  The outer ReleaseManifest.json lists the build and its limits. SHA256SUMS.txt covers the handoff. Payload.sha256 inside both distributions lists the common files. In More → Version and recovery, check program files and guides, then preview diagnostics. Review the version, mode and architecture before saving JSON to a separate location. There is no automatic upload or online update.
 - **Switch builds**  Stop jobs and resolve pending receipts. Close connections and exit. Keep the old program, library and models. Verify the new package separately. If interrupted, keep both folders and verify what completed. For rollback use the older program and its independent pre-upgrade backup. Preserve the upgraded library.
 - **Remove**  The installer targets Windows Installed apps. For portable use, keep UserData, Models, Cache and libraries. Remove only verified program files. Keep components in use by other versions, edited client settings and independent backups. Manage host integrations separately.
@@ -232,3 +232,32 @@ Pause background work to retain scan progress at a batch boundary and request a 
 - Minimize keeps a taskbar button. More → Hide in tray keeps active grants and tasks running. In the tray open SceneTrove, view progress, pause, resume or request exit.
 - Close exits directly when there is no pending work. Otherwise check the listed tasks and recovery details. Cancel or dismiss the prompt to keep working. Keep running hides the window in the tray. Quit SceneTrove stops new requests, waits for safe completion and releases the library.
 - On reopening check Sources & tasks or Offline models. Reconcile uncertain file and project operations before sending again.
+
+
+## Search in SceneTrove and select in Unreal Editor
+
+1. Build the UE 5.9.0 Win64 SceneTroveBridge source and enable it in a separate test project. Back up first. Keep existing plug-ins intact.
+2. Create a test library, link the project or its Content directory, then scan it. Name search works without models. Semantic search needs a compatible local index. Start deep search explicitly.
+3. Run `SceneTrove.Connect` in the editor console and approve a private exchange folder outside the project. Choose that same folder under UE → Connect UE exchange folder in SceneTrove. Connecting grants no new source access.
+4. Choose a project in the UE menu. Use the short session identifier for duplicate names. Only scanned, available assets from linked sources are eligible. Empty results stay in scope. Choose All linked sources to reset.
+5. Select 1–24 saved assets from one project and click → UE or press Alt+B. Check the selection in the Content Browser. Navigation imports nothing and does not save the project. Supported files include .uasset and .umap in project Content or mounted project plug-in Content. Unregistered files, redirectors and ambiguous packages cannot be selected.
+6. Right-click one asset in the Content Browser and choose Show in SceneTrove or Show pack in SceneTrove. Rescan after renaming, moving or replacing files. End the session with `SceneTrove.Disconnect` or stop navigation in SceneTrove.
+
+**Test coverage**  Isolated UE 5.9 projects verified plug-in loading, asset registration and selection readback. Automated integration used a test module and a message relay. Direct interaction between unmodified apps, menu clicks, window focus and two visible editors still need interactive verification.
+
+## Business tools and project scope
+
+The server defines 24 tools. Refresh `tools/list` after changing grants. Consult the returned action schemas for member limits and option names. Each operation checks the client, library, packs and revisions.
+
+| Tool | Purpose |
+|---|---|
+| `studio_query` | Read business data and job state |
+| `studio_edit` | Run authorized edits and organization actions |
+| `studio_view` | Use approved preview and inspection capabilities |
+| `studio_manage` | Management actions with additional full-scope requirements |
+| `workspace_request` | Submit with request and check status using the same request_id. The owner handles permissions and high-risk decisions |
+| `studio_ue` | Separately granted project scope and bidirectional navigation. Routine approved navigation runs directly |
+
+Connect the project in the desktop first. Grant UE navigation only to trusted clients. Call `studio_ue` with action `ue_projects`. Use a returned `project_id` with `query` in `search_assets`, including on subsequent pages. Only the intersection of approved packs and that live project is searchable. Do not combine with across or pass filesystem paths.
+
+Use `ue_locate` to select 1–24 results in a single project, `ue_show` to reveal one asset in SceneTrove or `ue_pack` for its pack. Each takes `options.id` set to the project reference, `members` containing asset_id and revision pairs, and a new 32-character lowercase hexadecimal `request_id`. Retry an identical call with the original request ID. Get fresh handles and cursors after reconnecting.

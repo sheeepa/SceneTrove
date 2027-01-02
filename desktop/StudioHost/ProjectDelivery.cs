@@ -82,7 +82,7 @@ internal sealed partial class ProjectDelivery(ManagedSession owner,LibraryScope 
 
     public async Task CloseAsync()
     {
-        lock(sync){closed=true;connections.Clear();hostOffers.Clear();offers.Clear();targets.Clear();finished.Clear();undos.Clear();approved.Clear();}
+        lock(sync){closed=true;StopWatching();connections.Clear();hostOffers.Clear();offers.Clear();targets.Clear();finished.Clear();undos.Clear();approved.Clear();}
         await prepare.WaitAsync();
         try {storage?.Dispose();}
         finally {prepare.Release();}

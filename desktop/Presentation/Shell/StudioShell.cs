@@ -110,6 +110,7 @@ public sealed partial class StudioShell : ObservableObject, IDisposable
 
     public async Task StartAsync()
     {
+        Desk.Editors=Projects as IEditorNavigation;
         Loading = true;
         try
         {
@@ -121,6 +122,14 @@ public sealed partial class StudioShell : ObservableObject, IDisposable
                 "全局选材篮暂时无法打开。请保留原数据并检查用户数据位置，资料库仍可使用。");
         }
         finally { Loading = false; Refresh(); }
+    }
+
+    public async Task RefreshCoverAsync(Action invalidate)
+    {
+        invalidate();
+        await Desk.PollAsync();
+        await Desk.RefreshAsync(false);
+        await Gallery.ReadPacksAsync();
     }
 
     public void Inform(string value)
@@ -141,6 +150,8 @@ public sealed partial class StudioShell : ObservableObject, IDisposable
         {
             Inform(e.Code switch
             {
+                "host_disconnected" => IsEnglish?"The UE session ended. Reconnect the editor.":"UE 会话已断开，请在编辑器重新连接。",
+                "timeout" => IsEnglish?"UE did not confirm selection. Check editor activity.":"UE 未确认定位，请检查编辑器是否忙碌。",
                 "overlap" => IsEnglish ? "This folder overlaps an existing source or the library. Unlink the parent first." : "目录与当前来源或资料库重叠。请先解除父目录链接。",
                 "invalid_input" or "invalid_condition" or "invalid_collection" => IsEnglish ? "Check the conditions, units and values." : "请核对条件、数值与单位。",
                 "no_changes" => IsEnglish ? "No changes." : "没有需要更改的项目。",

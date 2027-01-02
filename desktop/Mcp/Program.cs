@@ -65,7 +65,7 @@ internal static class Program
                 return new() {StructuredContent=info,Content=[new EmbeddedResourceBlock {
                     Resource=BlobResourceContents.FromBytes(part,uri,"application/octet-stream")} ]};
             }
-            if (call.Tool == "get_preview")
+            if (call.Tool == "get_preview" || call is {Tool:"studio_view",Action:"render_mesh" or "render_texture"})
             {
                 if (reply.Png is not { } bytes || !IsThumbnail(bytes)) return Error("no_preview");
                 return new() { Content = [ImageContentBlock.FromBytes(bytes, "image/png")] };

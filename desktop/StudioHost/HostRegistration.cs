@@ -96,6 +96,7 @@ internal sealed partial class ProjectDelivery : IHostSessions
     {
         FileTransfer.Protect(FileIdentity.Plain(directory));
         var peers=HostRegistration.Discover(directory,ct);
+        if(peers.Any(p=>p.Endpoint.Host=="ue" && EditorMailbox.Exists(p)))Watch(directory);
         lock(sync)
         {
             if(closed)throw Unavailable();

@@ -3,9 +3,12 @@
 <p align="center"><strong>新一代开源数字资产管理系统</strong></p>
 
 <p align="center">
-  <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrovePortable.zip"><strong>下载便携版</strong></a>　·　<a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveSetup.exe">Windows 安装版</a>　·　<a href="PRODUCT.md#start">快速开始</a>　·　<a href="README.en.md">English</a><br>
-  <sub>Windows 11 x64　·　1.0.0 正式版（未签名）　·　免费使用，无需账号</sub>
+  <a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrovePortable.zip"><strong>下载便携版</strong></a>　·　<a href="https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveSetup.exe">Windows 安装版</a>　·　<a href="PRODUCT.md#start">快速开始</a>　·　<a href="README.en.md">English</a><br>
+  <sub>Windows 11 x64　·　1.1.0-beta.1 预发行版（未签名）　·　免费使用，无需账号</sub>
 </p>
+
+**1.1.0-beta.1 · 未签名预发行版**　拾景可以按已连接 UE 工程搜索，按 Alt+B 选中已有资产，也可以从内容浏览器返回资产或资产包。新增本地规则识别资产包、分项授权的 MCP 操作和工程搜索范围。建议解压到新目录并新建测试库，保留正式版和独立备份。 [UE 双向定位](docs/zh/unreal.md) · [MCP 工具](docs/zh/tools.md)
+
 
 ![拾景桌面主界面，包含资料库导航、资产图库、检索工具与资产档案](media/gallery-zh.png)
 
@@ -103,13 +106,13 @@
 - **独立构建**　提供构建指南、依赖清单、第三方声明与发行文件校验工具。
 - **许可透明**　Blender 插件采用 [GPL-3.0-or-later](integrations/Blender/scenetrove_bridge/COPYING)。品牌、第三方组件与可选模型另有[适用条款](TERMS.md)。
 
-[完整源码 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTrove-1.0.0-Source.zip)　·　[构建指南](BUILD.md)　·　[UE 插件源码](integrations/UnrealEngine/SceneTroveBridge/README.md)　·　[Blender 插件源码](integrations/Blender/scenetrove_bridge/README.md)　·　[参与贡献](CONTRIBUTING.md)
+[完整源码 ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTrove-1.1.0-beta.1-Source.zip)　·　[构建指南](BUILD.md)　·　[UE 插件源码](integrations/UnrealEngine/SceneTroveBridge/README.md)　·　[Blender 插件源码](integrations/Blender/scenetrove_bridge/README.md)　·　[参与贡献](CONTRIBUTING.md)
 
-[UE 5.9 源码包](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBridge-UE5.9-Source.zip) · [Blender ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.0.0/SceneTroveBlender.zip)
+[UE 5.9 源码包](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBridge-UE5.9-Source.zip) · [Blender ZIP](https://github.com/sheeepa/SceneTrove/releases/download/v1.1.0-beta.1/SceneTroveBlender.zip)
 
 ---
 
 <p align="center">
-  <a href="https://github.com/sheeepa/SceneTrove/releases/tag/v1.0.0"><strong>下载拾景与校验文件</strong></a>　·　<a href="PRODUCT.md">产品手册</a>　·　<a href="https://github.com/sheeepa/SceneTrove/issues/new/choose">问题反馈</a><br>
+  <a href="https://github.com/sheeepa/SceneTrove/releases/tag/v1.1.0-beta.1"><strong>下载拾景与校验文件</strong></a>　·　<a href="PRODUCT.md">产品手册</a>　·　<a href="https://github.com/sheeepa/SceneTrove/issues/new/choose">问题反馈</a><br>
   <sub>从旧版切换时请先备份，再<a href="guide/Changes.md">全新安装</a>。Windows 可能提示未知发布者。</sub>
 </p>

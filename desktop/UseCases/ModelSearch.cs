@@ -61,6 +61,11 @@ public sealed partial class ModelCenter
             throw new ReadFailure("invalid_input");
         var picture = query.ReferenceToken == null ? null : await RequirePicture(query.ReferenceToken, query.Text, stamp, ct);
         var items = await CollectAsync(stamp, query.PackIds, exact, ct,conditions?.InputPacks,conditions?.MainColor!=null);
+        if(conditions?.ProjectItems is {} projectItems)
+        {
+            var included=projectItems.ToHashSet(StringComparer.Ordinal);
+            items=items.Where(item=>included.Contains(item.AssetId)).ToArray();
+        }
         if (query.Include != null)
         {
             var set = query.Include.ToHashSet();

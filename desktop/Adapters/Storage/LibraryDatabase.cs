@@ -56,7 +56,7 @@ public sealed class LibraryDatabase : ILibraryVersion, IDisposable
                 connection.Open();
                 var init = new Tx(connection,null,library,instance);
                 init.Exec("PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;");
-                if (!create && (init.Number("PRAGMA user_version") is not (1 or 2 or 3 or 4) ||
+                if (!create && (!Schema.Supports(init.Number("PRAGMA user_version")) ||
                     init.Text("SELECT library_id FROM profile WHERE singleton=1") != library ||
                     init.Text("PRAGMA quick_check(1)") != "ok")) throw new ReadFailure("invalid_library");
                 if (init.Text("PRAGMA journal_mode=WAL") != "wal") throw new ReadFailure("unsupported_volume");
@@ -64,7 +64,8 @@ public sealed class LibraryDatabase : ILibraryVersion, IDisposable
                 Write(tx =>
                 {
                     if (create) Schema.Create(tx, library);
-                    if(tx.Number("PRAGMA user_version")<4)return 0;
+                    if(tx.Number("PRAGMA user_version")<Schema.Latest)return 0;
+                    Schema.VerifyTables(tx,"invalid_library");
                     int pending = tx.Exec("UPDATE scans SET phase='paused' WHERE phase='scanning'");
                     if (pending > 0)
                     {
@@ -100,31 +101,26 @@ public sealed class LibraryDatabase : ILibraryVersion, IDisposable
 
     public CatalogStamp Stamp => Read(tx => tx.Stamp());
 
-    public bool RequiresUpgrade=>Read(tx=>tx.Number("PRAGMA user_version")<4);
+    public static int CurrentFormat=>Schema.Latest;
+    public bool RequiresUpgrade=>Read(tx=>tx.Number("PRAGMA user_version")<Schema.Latest);
 
     public void UpgradeMetadata(CatalogStamp expected,string backupId,SnapshotFacts proof,CancellationToken ct)=>Write(tx=>
     {
         ct.ThrowIfCancellationRequested();
         tx.Require(expected);
-        if(tx.Number("PRAGMA user_version") is not (1 or 2 or 3) || proof.Sequence!=tx.Number("SELECT max(seq) FROM events") ||
+        var format=tx.Number("PRAGMA user_version");
+        if(!Schema.Supports(format) || format>=Schema.Latest || proof.Sequence!=tx.Number("SELECT max(seq) FROM events") ||
             proof.Revision.ToString()!=expected.CatalogRev ||
             tx.Number("SELECT count(*) FROM operations WHERE id=$p0 AND kind='manual-backup-v1' AND result<>'intent'",backupId)!=1)
             throw new ReadFailure("invalid_backup");
         var current=MetadataRows.Read(tx,ct);
-        if(tx.Number("PRAGMA user_version")==1)
-        {
-            MetadataRows.Create(tx);
-            if(current.Version>0)MetadataRows.Upgrade(tx,current,ct);
-        }
-        if(tx.Number("PRAGMA user_version")<3)Schema.AddProducts(tx);
-        else _=DocumentStore.Products(tx);
-        Schema.AddVocabulary(tx);
+        Schema.Advance(tx,current,ct);
         var reopened=MetadataRows.Read(tx,ct);
         if(reopened.Version!=current.Version || reopened.Rows.Length!=current.Rows.Length ||
             Tx.Encode(reopened with {Rows=current.Rows})!=Tx.Encode(current))throw new ReadFailure("invalid_metadata");
         if(tx.Exec("UPDATE scans SET phase='paused' WHERE phase='scanning'")>0)
             tx.Exec("UPDATE roots SET phase='paused' WHERE phase='scanning'");
-        tx.Emit("library","metadata-v4");
+        tx.Emit("library","metadata-v"+Schema.Latest);
         ct.ThrowIfCancellationRequested();
         return 0;
     });

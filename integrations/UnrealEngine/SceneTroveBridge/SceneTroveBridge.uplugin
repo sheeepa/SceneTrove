@@ -1,15 +1,22 @@
 {
     "FileVersion": 3,
-    "Version": 100,
-    "VersionName": "1.0.0",
+    "Version": 11001,
+    "VersionName": "1.1.0-beta.1",
     "FriendlyName": "SceneTrove Bridge · 拾景",
-    "Description": "Project-local verified asset exchange. No startup import or project discovery.",
+    "Description": "Project-local asset exchange and bidirectional navigation. Connecting requires user approval.",
     "Category": "Editor",
     "CreatedBy": "SceneTrove",
     "CanContainContent": false,
     "EnabledByDefault": false,
     "IsBetaVersion": true,
     "Modules": [
-        { "Name": "SceneTroveBridge", "Type": "Editor", "LoadingPhase": "PostEngineInit", "PlatformAllowList": ["Win64"] }
+        {
+            "Name": "SceneTroveBridge",
+            "Type": "Editor",
+            "LoadingPhase": "PostEngineInit",
+            "PlatformAllowList": [
+                "Win64"
+            ]
+        }
     ]
 }

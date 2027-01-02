@@ -1,10 +1,15 @@
 # Unreal Engine project plug-in
 
-**Integration preview**  Module, command, archive and receipt identifiers changed. Host observations refer to earlier builds. This revision has source and desktop protocol checks only. Use the matching plug-in in a separate test project.
+## Search in SceneTrove and select in Unreal Editor
 
-## Search a project folder only
+1. Build the UE 5.9.0 Win64 SceneTroveBridge source and enable it in a separate test project. Back up first. Keep existing plug-ins intact.
+2. Create a test library, link the project or its Content directory, then scan it. Name search works without models. Semantic search needs a compatible local index. Start deep search explicitly.
+3. Run `SceneTrove.Connect` in the editor console and approve a private exchange folder outside the project. Choose that same folder under UE → Connect UE exchange folder in SceneTrove. Connecting grants no new source access.
+4. Choose a project in the UE menu. Use the short session identifier for duplicate names. Only scanned, available assets from linked sources are eligible. Empty results stay in scope. Choose All linked sources to reset.
+5. Select 1–24 saved assets from one project and click → UE or press Alt+B. Check the selection in the Content Browser. Navigation imports nothing and does not save the project. Supported files include .uasset and .umap in project Content or mounted project plug-in Content. Unregistered files, redirectors and ambiguous packages cannot be selected.
+6. Right-click one asset in the Content Browser and choose Show in SceneTrove or Show pack in SceneTrove. Rescan after renaming, moving or replacing files. End the session with `SceneTrove.Disconnect` or stop navigation in SceneTrove.
 
-On the desktop choose Link folder for the project or its Content directory, avoiding overlapping parents. After scanning, enter the relevant pack or subfolder before searching. Semantic queries also need a compatible index built when resources are available. Linking covers approved files on disk, not unsaved editor state. Version 1.0.0 has no in-editor semantic search panel. Connecting a plug-in does not grant source access.
+**Test coverage**  Isolated UE 5.9 projects verified plug-in loading, asset registration and selection readback. Automated integration used a test module and a message relay. Direct interaction between unmodified apps, menu clicks, window focus and two visible editors still need interactive verification.
 
 ## Scope
 

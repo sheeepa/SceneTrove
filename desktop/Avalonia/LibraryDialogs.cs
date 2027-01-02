@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Media;
 using SceneTrove.Contracts;
+using SceneTrove.ApplicationContracts;
 using SceneTrove.Presentation;
 using SceneTrove.Presentation.Shell;
 using static SceneTrove.Studio.Dialogs;
@@ -176,23 +177,24 @@ internal sealed partial class LibraryDialogs(Window owner, StudioShell model)
         var packs = (await Desk.ReadPacksAsync()).Items.Where(p => p.SourceId == source.SourceId).ToArray();
         var changes = new List<(string Title, string Key, string[] Paths)>();
         var roots = packs.Select(x => x.Path).ToArray();
-        void Add(string title, string key, string[]? paths = null)
+        void Add(string key,string[]? paths = null)
         {
-            if (paths is not { Length: 0 }) changes.Add((title, key, paths ?? [""]));
+            var rule=WorkspaceAction.Find(key);
+            if (paths is not { Length: 0 }) changes.Add((Say(rule.Chinese,rule.English),key,paths ?? [""]));
         }
-        Add(settings.Watch ? Say("停止自动检查", "Stop watching") : Say("自动检查变更", "Watch for changes"), settings.Watch ? "manual" : "watch");
-        Add(Say("更改显示名", "Rename pack"), "rename", roots);
-        Add(Say("拆为独立包", "Split into a pack"), "split", settings.Folders);
-        if (packs.Length >= 2) Add(Say("合入其他包", "Merge into another pack"), "merge", roots);
-        Add(Say("排除子目录", "Exclude subfolder"), "exclude", settings.Folders);
-        Add(Say("恢复已排除目录", "Restore excluded folder"), "restore", settings.Rules.Where(r => r.Action == "exclude").Select(r => r.Path).ToArray());
-        Add(Say("暂停包的更新", "Pause a pack"), "pause", packs.Where(p => !p.Paused).Select(p => p.Path).ToArray());
-        Add(Say("继续包的更新", "Resume a pack"), "resume", packs.Where(p => p.Paused).Select(p => p.Path).ToArray());
-        Add(Say("收起资产包", "Hide pack on home"), "hide", packs.Where(p => !p.Hidden).Select(p => p.Path).ToArray());
-        Add(Say("显示资产包", "Show pack"), "show", packs.Where(p => p.Hidden).Select(p => p.Path).ToArray());
-        Add(Say("合为一个包", "Group into one pack"), "single");
-        Add(Say("重新自动分包", "Restore automatic packs"), "automatic");
-        if (settings.CanUndo) Add(L.Undo, "undo");
+        Add(settings.Watch?"manual":"watch");
+        Add("rename",roots);
+        Add("split",settings.Folders);
+        if(packs.Length>=2)Add("merge",roots);
+        Add("exclude",settings.Folders);
+        Add("restore",settings.Rules.Where(r=>r.Action=="exclude").Select(r=>r.Path).ToArray());
+        Add("pause",packs.Where(p=>!p.Paused).Select(p=>p.Path).ToArray());
+        Add("resume",packs.Where(p=>p.Paused).Select(p=>p.Path).ToArray());
+        Add("hide",packs.Where(p=>!p.Hidden).Select(p=>p.Path).ToArray());
+        Add("show",packs.Where(p=>p.Hidden).Select(p=>p.Path).ToArray());
+        Add("single");
+        Add("automatic");
+        if(settings.CanUndo)Add("undo");
         var option = new ComboBox { ItemsSource = changes.Select(c => c.Title).ToArray(), SelectedIndex = 0 };
         var from = new ComboBox();
         var to = new ComboBox { ItemsSource = roots, SelectedIndex = 0 };
@@ -209,8 +211,28 @@ internal sealed partial class LibraryDialogs(Window owner, StudioShell model)
         }
         option.SelectionChanged += (_, _) => Change();
         Change();
-        if (!await ShowAsync(owner, L.Group, Stack(Text(source.Name), option, from, name, to),
-                Say("预览影响", "Review impact"), height: 412) || option.SelectedIndex < 0 || from.SelectedIndex < 0) return;
+        var basis=Text("",true);
+        void Explain()
+        {
+            var pack=packs.FirstOrDefault(p=>p.Path==from.SelectedItem?.ToString() ||
+                p.Path=="" && from.SelectedItem?.ToString()==source.Name);
+            basis.Text=from.IsVisible ? pack?.Layout switch
+            {
+                "ue_sections"=>Say("分包依据：同级多个目录各有网格与材质或贴图。","Peer folders each contain mesh and surface assets."),
+                "model_variants"=>Say("分包依据：不同格式目录中有同名模型，并含贴图目录。","Matching model names across format folders with textures."),
+                "manual"=>Say("分包依据：已保存的人工设置。","Saved manual settings."),
+                "ue_project"=>Say("分包依据：工程或插件描述文件。","Project or plugin descriptor."),
+                "model"=>Say("分包依据：模型所在目录。","Model folder."),
+                "content"=>Say("分包依据：Content 的上级目录。","Parent of Content."),
+                "folder"=>Say("分包依据：来源下的一级目录或根目录。","First folder or source root."),
+                _=>""
+            }:"";
+        }
+        from.SelectionChanged+=(_,_)=>Explain();
+        option.SelectionChanged+=(_,_)=>Explain();
+        Explain();
+        if (!await ShowAsync(owner, L.Group, Stack(Text(source.Name), option, from, name, to,basis),
+                Say("预览影响", "Review impact"), height: 478) || option.SelectedIndex < 0 || from.SelectedIndex < 0) return;
         var chosen = changes[option.SelectedIndex];
         var value = chosen.Key switch { "rename" => name.Text?.Trim(), "merge" => roots[to.SelectedIndex], _ => "" };
         var command = Workspace.PackEdit(settings, chosen.Key, chosen.Paths[from.SelectedIndex], value ?? "");
